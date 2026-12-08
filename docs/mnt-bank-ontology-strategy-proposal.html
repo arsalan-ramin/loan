@@ -1,0 +1,1407 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Draft MNT Bank enterprise ontology strategy covering a bank-wide core concept model, line-of-business extensions, a phased roadmap, multi-agent integration, knowledge placement, context enrichment, MCP tools, FDE delivery, and evaluation with Microsoft Foundry and a golden dataset.">
+  <title>MNT Bank | Enterprise Ontology Strategy Proposal</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1c2927;
+      --muted: #596663;
+      --deep: #102b27;
+      --green: #dce9df;
+      --green-strong: #315d49;
+      --gold: #f0dfb8;
+      --gold-strong: #a27424;
+      --purple: #e5dfef;
+      --line: #cbd2cd;
+      --paper: #fff;
+      --canvas: #edf0ed;
+      --red-soft: #f4e3df;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px; color: var(--ink); background: var(--canvas); font: 14px/1.5 Arial, Helvetica, sans-serif; }
+    .proposal-layout { max-width: 1120px; margin: 0 auto; }
+    main { min-width: 0; padding: 46px 54px 34px; background: var(--paper); border: 1px solid #d5dad6; box-shadow: 0 12px 38px #1c292712; }
+    header { padding-bottom: 24px; border-bottom: 3px solid var(--deep); }
+    .eyebrow, .section-label { color: #53625c; text-transform: uppercase; letter-spacing: 1.6px; font-size: 10px; font-weight: 700; }
+    .eyebrow { margin: 0 0 10px; }
+    h1 { max-width: 780px; margin: 0; font-size: clamp(30px, 5vw, 46px); line-height: 1.05; letter-spacing: -1px; }
+    h2 { margin: 0 0 12px; color: var(--deep); font-size: 21px; line-height: 1.2; }
+    h3 { margin: 0 0 6px; font-size: 14px; }
+    p { margin: 0 0 10px; }
+    .subtitle { max-width: 790px; margin: 13px 0 18px; color: var(--muted); font-size: 17px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { padding: 5px 9px; border: 1px solid var(--line); background: #f7f8f6; color: #43504b; font-size: 10px; }
+    .draft { border-color: #dfc58e; background: #fbf5e8; color: #75571e; font-weight: 700; }
+    section { padding: 22px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 12px; }
+    .section-label { margin: 0 0 7px; }
+    .lead { max-width: 900px; color: #35423d; font-size: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .card { padding: 14px; border: 1px solid var(--line); background: #f8f9f7; }
+    .card p, .card li { color: #46534d; font-size: 12px; }
+    .card ul { margin: 7px 0 0; padding-left: 18px; }
+    .card li + li { margin-top: 5px; }
+    .callout { margin-top: 12px; padding: 13px 15px; border-left: 4px solid var(--green-strong); background: #f0f5f0; }
+    .callout p { margin: 0; color: #36463e; }
+    .caution { border-left-color: var(--gold-strong); background: #fbf5e8; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { padding: 9px 10px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+    thead th { background: var(--deep); color: white; }
+    tbody th { width: 19%; background: #e9ece9; }
+    td { background: #fafbf9; }
+    .flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+    .step { padding: 12px; border: 1px solid var(--line); background: #f5f7f4; }
+    .step b { display: block; margin-bottom: 5px; color: var(--deep); font-size: 12px; }
+    .step span { color: #53605a; font-size: 11px; }
+    .metric { display: block; margin-bottom: 4px; color: var(--green-strong); font-size: 19px; font-weight: 700; }
+    .small { color: var(--muted); font-size: 11px; }
+    .code { font-family: Consolas, "Courier New", monospace; font-size: 11px; }
+    pre { margin: 12px 0; padding: 14px; border: 1px solid var(--line); background: #f5f7f4; white-space: pre-wrap; overflow-wrap: anywhere; font: 11px/1.6 Consolas, "Courier New", monospace; }
+    .detailed, .detailed table { break-inside: auto; }
+    .contents { margin-bottom: 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); box-shadow: 0 4px 18px #1c29270d; }
+    .contents summary { padding: 13px 16px; color: var(--deep); font-weight: 700; cursor: pointer; }
+    .contents summary::marker { color: var(--green-strong); }
+    .contents nav { padding: 4px 12px 12px; border-top: 1px solid var(--line); }
+    .contents .eyebrow { margin: 12px 4px 4px; }
+    .contents ul { margin: 0; padding: 0; list-style: none; }
+    .contents a { display: block; padding: 4px 8px; border-radius: 5px; color: var(--deep); font-size: 13px; text-decoration: none; }
+    .contents a:hover, .contents a:focus-visible { background: var(--green); text-decoration: underline; }
+    .diagram { margin: 18px 0; }
+    .diagram figcaption { margin-bottom: 8px; }
+    .diagram-view { overflow-x: auto; border: 1px solid var(--line); background: var(--paper); }
+    .diagram-view svg { display: block; width: 100%; min-width: 800px; height: auto; }
+    .diagram-scroll-note { display: none; }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 8px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 11px; }
+    .legend li { display: flex; align-items: center; gap: 6px; }
+    .swatch { width: 14px; height: 14px; border: 1.5px solid; border-radius: 3px; flex: none; }
+    .swatch.green { background: #dce9df; border-color: #315d49; }
+    .swatch.purple { background: #e5dfef; border-color: #71628a; }
+    .swatch.gold { background: #fbf5e8; border-color: #a27424; }
+    .swatch.dark { background: #102b27; border-color: #102b27; }
+    .swatch.light { background: #f5f7f4; border-color: #cbd2cd; }
+    .line-swatch { width: 22px; border-top: 2px solid #43504b; flex: none; }
+    .line-swatch.dashed { border-top-style: dashed; }
+    a { color: var(--green-strong); }
+    a:focus-visible, summary:focus-visible { outline: 2px solid var(--gold-strong); outline-offset: 2px; }
+    footer { display: flex; justify-content: space-between; gap: 16px; padding-top: 16px; color: #68736e; font-size: 10px; }
+    @media (max-width: 760px) {
+      body { padding: 10px; }
+      main { padding: 28px 20px; }
+      .grid, .grid.two { grid-template-columns: 1fr; }
+      .flow { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 900px) {
+      .diagram-scroll-note { display: block; }
+    }
+    @media screen and (min-width: 1060px) {
+      .proposal-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 20px; max-width: 1360px; align-items: start; }
+      .contents { position: sticky; top: 28px; max-height: calc(100vh - 56px); margin: 0; overflow: auto; }
+    }
+    @media print {
+      body { padding: 0; background: white; }
+      .proposal-layout { max-width: none; }
+      .contents { display: none; }
+      main { padding: 22px; border: 0; box-shadow: none; }
+      section, .card, table, .step { break-inside: avoid; }
+      #concept-model, #concept-model table { break-inside: auto; }
+      #concept-model .table-wrap { overflow: visible; }
+      #concept-model tr { break-inside: avoid; }
+      .detailed .table-wrap { overflow: visible; }
+      .detailed tr { break-inside: avoid; }
+      .diagram { break-inside: avoid; }
+      .swatch, .line-swatch { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .diagram-view { overflow: visible; }
+      .diagram-view svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="proposal-layout">
+  <details class="contents" open>
+    <summary>Table of contents</summary>
+    <nav aria-label="Table of contents">
+      <p class="eyebrow">Proposal</p>
+      <ul role="list">
+        <li><a href="#executive-proposal">Executive proposal</a></li>
+        <li><a href="#why-now">Why now</a></li>
+        <li><a href="#objectives">Strategic objectives</a></li>
+        <li><a href="#scope">Proposed scope</a></li>
+        <li><a href="#domain-extensions">Line-of-business extensions</a></li>
+        <li><a href="#walkthrough">Example walkthrough</a></li>
+      </ul>
+      <p class="eyebrow">Ontology &amp; architecture</p>
+      <ul role="list">
+        <li><a href="#concept-model">Core concept model</a></li>
+        <li><a href="#design-principles">Design principles</a></li>
+        <li><a href="#operating-model">Who does what</a></li>
+        <li><a href="#build-approach">How we'd build it</a></li>
+        <li><a href="#architecture-ground-rules">Architecture ground rules</a></li>
+      </ul>
+      <p class="eyebrow">Agent platform</p>
+      <ul role="list">
+        <li><a href="#agent-platform">Multi-agent platform</a></li>
+        <li><a href="#foundry">Microsoft Foundry</a></li>
+        <li><a href="#ingestion">Ingestion zones</a></li>
+        <li><a href="#tenancy">Tenant separation</a></li>
+        <li><a href="#knowledge-placement">Knowledge placement</a></li>
+        <li><a href="#capture-templates">Capture templates</a></li>
+        <li><a href="#context-enrichment">Context enrichment</a></li>
+        <li><a href="#agent-coordination">Multi-agent coordination</a></li>
+        <li><a href="#mcp-contracts">MCP tools</a></li>
+        <li><a href="#decisioning">Rules &amp; decisioning</a></li>
+        <li><a href="#fde-delivery">FDE delivery</a></li>
+        <li><a href="#agent-evaluation">Agent evaluation</a></li>
+        <li><a href="#golden-dataset">Golden dataset</a></li>
+        <li><a href="#foundry-evaluation">Evaluation in Foundry</a></li>
+      </ul>
+      <p class="eyebrow">Roadmap &amp; delivery</p>
+      <ul role="list">
+        <li><a href="#roadmap">Phased roadmap</a></li>
+        <li><a href="#domain-selection">Choosing domains</a></li>
+        <li><a href="#workstreams">Workstreams and deliverables</a></li>
+        <li><a href="#governance">How changes get made</a></li>
+        <li><a href="#success-measures">How we'll measure success</a></li>
+        <li><a href="#risks">Risks and mitigations</a></li>
+        <li><a href="#decisions-requested">What we're asking for</a></li>
+      </ul>
+    </nav>
+  </details>
+  <script>
+    const contents = document.querySelector('.contents');
+    const wideLayout = matchMedia('(min-width: 1060px)');
+    contents.open = wideLayout.matches;
+    wideLayout.addEventListener('change', (event) => { contents.open = event.matches; });
+  </script>
+  <main>
+    <header>
+      <p class="eyebrow">MNT Bank · Data, Analytics &amp; AI</p>
+      <h1>Enterprise Ontology Strategy</h1>
+      <p class="subtitle">How we propose to give business, data and AI teams one shared language for the whole bank: a small core that every line of business builds on, delivered in phases.</p>
+      <div class="meta">
+        <span class="tag draft">DRAFT FOR DISCUSSION</span>
+      </div>
+    </header>
+
+    <section id="executive-proposal">
+      <p class="section-label">Executive proposal</p>
+      <h2>One agreed meaning for the things the bank cares about most</h2>
+      <p class="lead">Ask three teams what a "customer", an "active account" or a "product" is and you will often get three answers. An ontology fixes that. It is a shared, machine-readable model of the bank's key concepts, what they mean, and how they relate. We recommend building one for MNT Bank as a small bank-wide core that each line of business extends with its own domain pack. A "big bang" model of the whole bank tends to stall before anyone uses it, so we'd add domains one at a time, each with a real use case.</p>
+      <div class="callout">
+        <p><strong>Our recommendation:</strong> Fund Phase 0 and Phase 1, about six months. In that time we would set up the operating model, publish the first version of the core ontology, connect it to the existing catalog and data platform, and put the shared agent foundations in place: ingestion zones, tenant separation, MCP tool patterns and evaluation in Microsoft Foundry. Domains are then onboarded in priority order against criteria we agree up front. The ontology sits on top of existing systems. It does not replace core banking, the data platform, or any current control.</p>
+      </div>
+      <p style="margin-top:12px">We also want to show what this means for AI. Every domain we onboard comes with at least one read-only, agent-assisted journey that pulls its context from the ontology and is judged by the people who do that work today. Later sections describe the full multi-agent design; we'd build it up across the phases, not all at once.</p>
+    </section>
+
+    <section id="why-now">
+      <p class="section-label">Why now</p>
+      <div class="grid">
+        <article class="card">
+          <h3>Words mean different things</h3>
+          <p>Customer, account, product, active and balance are used differently across teams and systems. Reports disagree and every new project re-learns the differences.</p>
+        </article>
+        <article class="card">
+          <h3>Evidence is scattered</h3>
+          <p>Opening an account, approving an exception or closing a complaint draws on several systems and a pile of documents. Working out which document supports which decision usually means asking someone who was there.</p>
+        </article>
+        <article class="card">
+          <h3>AI projects start from scratch</h3>
+          <p>Each new product, report or AI use case rebuilds its own mappings and context. A shared model lets the next team pick up where the last one finished.</p>
+        </article>
+      </div>
+      <p class="small" style="margin-top:10px">These are our starting assumptions. We'll test them in discovery; they are not findings about MNT Bank's systems today.</p>
+    </section>
+
+    <section id="objectives">
+      <p class="section-label">Strategic objectives</p>
+      <div class="grid two">
+        <article class="card"><h3>A shared vocabulary</h3><p>Agree definitions, synonyms and owners for the concepts that matter most, and how each one changes over its life.</p></article>
+        <article class="card"><h3>Relationships you can follow</h3><p>Follow a customer to their roles, offers, applications, decisions, agreements and accounts, and to the documents behind each one.</p></article>
+        <article class="card"><h3>Something teams can reuse</h3><p>Make the concepts easy to find and use in reports, analytics, workflows and AI tools, so nobody has to reinvent them.</p></article>
+        <article class="card"><h3>Controls built in</h3><p>Lineage, data classification, access rules and review steps go in from day one rather than being bolted on later.</p></article>
+      </div>
+    </section>
+
+    <section id="scope">
+      <p class="section-label">Proposed scope</p>
+      <h2>A small bank-wide core, extended by each line of business</h2>
+      <p>The core holds the handful of concepts that almost every part of the bank uses: who we deal with, what we sell, what we agree, and where the activity is recorded. Each line of business then adds its own concepts in a domain pack that builds on the core.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Core group</th><th>Core concepts</th><th>Example relationships</th></tr></thead>
+          <tbody>
+            <tr><th>Party &amp; customer</th><td>Party, party role, customer, identity verification (KYC)</td><td>Party <em>acts as</em> customer; identity verification <em>verifies</em> party; party <em>is related to</em> party</td></tr>
+            <tr><th>The bank itself</th><td>Organizational unit, employee</td><td>Unit <em>offers</em> product; employee <em>approves</em> decision within delegated authority</td></tr>
+            <tr><th>Product &amp; offer</th><td>Product, product version, offer, offer version</td><td>Product version <em>defines</em> standard terms; offer version <em>proposes</em> terms to a customer</td></tr>
+            <tr><th>Requests, cases &amp; decisions</th><td>Application, case, decision, policy version</td><td>Customer <em>submits</em> application; decision <em>applies to</em> application and <em>references</em> a policy version</td></tr>
+            <tr><th>Agreements, accounts &amp; activity</th><td>Agreement, account, transaction, balance snapshot, interaction</td><td>Agreement <em>governs</em> account; account <em>records</em> transactions; interaction <em>involves</em> customer</td></tr>
+            <tr><th>Collateral &amp; securities</th><td>Collateral asset, security interest, financial instrument</td><td>Security interest <em>relates to</em> an asset and <em>secures</em> obligations under an agreement; account <em>holds positions in</em> an instrument</td></tr>
+            <tr><th>Evidence</th><td>Evidence item, extracted fact, source</td><td>Evidence <em>supports</em> a decision or check; a fact <em>is derived from</em> evidence</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 id="domain-extensions" style="margin-top:16px">Line-of-business extensions</h3>
+      <p>Each domain pack adds the concepts only that domain needs and reuses the core for everything else. The examples below show the pattern. Each domain owner would decide the real contents when their domain is onboarded.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Domain</th><th>Adds concepts such as</th><th>Reuses from the core</th></tr></thead>
+          <tbody>
+            <tr><th>Retail banking &amp; deposits</th><td>Deposit features, interest accrual, standing order, overdraft arrangement</td><td>Customer, product version, agreement, account, balance snapshot</td></tr>
+            <tr><th>Cards &amp; payments</th><td>Card, card authorization, payment instruction, merchant, dispute</td><td>Account, transaction, party, case</td></tr>
+            <tr><th>Wealth &amp; investments</th><td>Portfolio, holding, mandate, suitability assessment</td><td>Financial instrument, account, customer, policy version</td></tr>
+            <tr><th>Financial crime &amp; compliance</th><td>Screening result, alert, investigation, regulatory report</td><td>Party, identity verification, transaction, case</td></tr>
+            <tr><th>Customer service</th><td>Complaint, service request, resolution, service level</td><td>Case, interaction, customer, account</td></tr>
+            <tr><th>Lending</th><td>Loan facility, repayment schedule, arrears, covenant</td><td>Agreement, account, decision, collateral asset, security interest</td></tr>
+            <tr><th>Treasury &amp; markets</th><td>Trade, counterparty limit, position</td><td>Party, financial instrument, balance snapshot</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout caution">
+        <p><strong>Keeping the core small:</strong> A concept only goes into the core when at least two domains need it and agree on what it means. Everything else stays in a domain pack. We are not modeling the whole bank up front, replacing master data or decision engines, interpreting policy automatically, or letting anything make customer decisions on its own. Domains are added in the order the <a href="#roadmap">roadmap</a> sets, not all at once.</p>
+      </div>
+    </section>
+
+    <section id="walkthrough">
+      <p class="section-label">Example walkthrough</p>
+      <h2>Following one customer request across the bank</h2>
+      <p class="lead">Picture an existing small-business customer who accepts a bundle offer: a business savings account at a promotional rate plus a business card. The request touches CRM, product, onboarding, card and core banking systems. The ontology should make it easy to find and trace the facts behind it. It won't make the decisions; people and the rules engine still do that.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Step</th><th>What happens</th><th>What the ontology adds</th><th>What we keep track of</th></tr></thead>
+          <tbody>
+            <tr><th>1. Identify</th><td>Find the customer, the people connected to it (owners, authorized signers) and its existing records.</td><td>Treat the party as one thing, separate from its many system records, with agreed IDs and role types.</td><td>How each match was made, where it came from, when it applies, and any matches we couldn't resolve.</td></tr>
+            <tr><th>2. Verify</th><td>Check that identity and due diligence checks on the business and its signers are current.</td><td>Link each identity verification to the party, the evidence used and the policy version it followed.</td><td>Check date, review due date, outcome and who did it.</td></tr>
+            <tr><th>3. Offer</th><td>Look up the offer the customer accepted and the product versions behind it.</td><td>Link the offer version to the product versions and to any decision behind it. The promotional rate lives on the offer, not the product.</td><td>The exact version, issue and expiry dates, and the channel it went through.</td></tr>
+            <tr><th>4. Decide</th><td>Run the eligibility rules and send anything referred to the right person.</td><td>Link the decision to the application, the rule-set and policy versions, the evidence and the approver.</td><td>The decision itself stays in the system that owns it, along with its access and approval controls.</td></tr>
+            <tr><th>5. Agree &amp; open</th><td>Record the signed agreement and open the two accounts.</td><td>Link the agreement to the accepted offer version and to each account it governs.</td><td>Acceptance, signing, opening and first use are separate events. We keep the exact terms and dates for each.</td></tr>
+            <tr><th>6. Service &amp; monitor</th><td>Track transactions, balances, contacts, complaints and periodic reviews.</td><td>Link accounts to their transactions and balance snapshots, and link cases and interactions to the customer and account.</td><td>Source and effective date for every balance, status and case.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <p><strong>What "done" looks like:</strong> A reviewer picks a decision and can trace it to the application, the customer, the offer and product versions, the policy version and the documents it relied on. They can see the offered, accepted and booked terms side by side. Where a link is missing, the system says so instead of guessing. The same pattern works for a complaint, a card dispute or a periodic KYC review; only the domain pack changes.</p>
+      </div>
+    </section>
+
+    <section id="concept-model">
+      <p class="section-label">Core concept model (first cut)</p>
+      <h2>Keep different things separate, even when systems blur them</h2>
+      <p>Source systems often squash several ideas into one record. We keep them apart where they are different things or different events. A party is a person or organization. A customer is a party the bank has a relationship with. A product is what the bank sells, and an offer is what it puts in front of one customer. An agreement is what both sides sign, and an account is where the resulting activity is recorded.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Concept</th><th scope="col">Working definition</th><th scope="col">Key attributes / rules</th><th scope="col">Example relationships</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Party</th><td>A person or organization the bank deals with or needs to know about.</td><td>Stable internal party ID, party type, status, valid-from and valid-to. A party isn't the same as any one customer, account or application record.</td><td>Party <em>acts as</em> Customer, guarantor, beneficial owner or supplier; Party <em>is related to</em> Party.</td></tr>
+            <tr><th scope="row">Party role</th><td>The capacity in which a party takes part in a relationship or process.</td><td>Role type, context, effective dates, source. The same party can be an account holder on one agreement and an authorized signer on another.</td><td>Party <em>acts as</em> account holder on an Account or signer on an Agreement.</td></tr>
+            <tr><th scope="row">Customer</th><td>A party the bank has, or is setting up, a relationship with.</td><td>Customer ID, segment, relationship status, onboarding date, servicing unit. Prospect and former customer are statuses, not separate concepts.</td><td>Customer <em>holds</em> Accounts, <em>receives</em> Offers and <em>submits</em> Applications.</td></tr>
+            <tr><th scope="row">Identity verification (KYC)</th><td>A check that confirms who a party is and records the due diligence done on them.</td><td>Check type, outcome, risk rating, completed date, review due date, evidence used, who did it. A check is a dated event, not a permanent property of the party.</td><td>Identity Verification <em>verifies</em> Party and <em>uses</em> Evidence.</td></tr>
+            <tr><th scope="row">Organizational unit</th><td>A part of MNT Bank: a legal entity, business line, branch or team.</td><td>Unit ID, type, parent unit, jurisdiction, effective dates. Needed for ownership, tenancy and delegated authority.</td><td>Organizational Unit <em>offers</em> Product; Employee <em>belongs to</em> Organizational Unit.</td></tr>
+            <tr><th scope="row">Employee</th><td>A person acting on behalf of the bank.</td><td>Employee ID, role, unit, delegated authorities with effective dates.</td><td>Employee <em>approves</em> a Decision within their delegated authority.</td></tr>
+            <tr><th scope="row">Product</th><td>A catalog definition of something the bank sells, such as a savings account, a credit card or a payment service.</td><td>Product ID, family, owner, lifecycle status. A product isn't a specific account or offer.</td><td>Product <em>has</em> Product Versions.</td></tr>
+            <tr><th scope="row">Product version</th><td>An effective-dated version of a product's standard terms, fees, features and eligibility rules.</td><td>Version ID, effective dates, currencies, standard pricing and limits. Keep the version that applied at the time.</td><td>Product Version <em>provides the basis for</em> terms in an Offer Version.</td></tr>
+            <tr><th scope="row">Offer</th><td>A proposal made to one customer or a defined group, such as a personalized rate or a product bundle.</td><td>Offer ID, recipient or segment, channel, status, expiry. Issued, accepted, expired, declined and withdrawn are tracked separately.</td><td>Offer <em>is made to</em> Customer and <em>has</em> Offer Versions.</td></tr>
+            <tr><th scope="row">Offer version</th><td>The exact terms in one version of an offer.</td><td>Rate or price, fees, features, conditions, issue and expiry dates. Record which version was accepted and when.</td><td>Offer Version <em>references</em> Product Version and any Decision behind it.</td></tr>
+            <tr><th scope="row">Application</th><td>A request from a customer for a product, a service or a change.</td><td>Application ID, type, channel, received date, status. One application can cover several products.</td><td>Application <em>requests</em> a Product and may <em>respond to</em> an Offer.</td></tr>
+            <tr><th scope="row">Case</th><td>A unit of work, such as a service request, complaint, periodic review or investigation.</td><td>Case ID, type, status, owner, service level, linked entities. Workflows and agents use the case to scope what they may see.</td><td>Case <em>concerns</em> a Customer, Account or Application.</td></tr>
+            <tr><th scope="row">Decision</th><td>An authorized outcome on an application, exception or case.</td><td>Decision ID, outcome, date, authority, conditions, rule-set and policy versions. An approval isn't an offer or an acceptance.</td><td>Decision <em>applies to</em> an Application or Case and <em>is supported by</em> Evidence.</td></tr>
+            <tr><th scope="row">Policy version</th><td>The version of a bank policy or standard that applied on a given date.</td><td>Policy ID, owner, version, effective dates, linked rules and procedures.</td><td>Decision <em>references</em> Policy Version; Product Version <em>must comply with</em> Policy Version.</td></tr>
+            <tr><th scope="row">Agreement</th><td>A contract between the bank and one or more parties that sets out terms and obligations.</td><td>Agreement ID, parties, version or amendment, signed and effective dates, document reference. Draft and signed are different statuses.</td><td>Agreement <em>governs</em> Accounts and may <em>reference</em> an accepted Offer Version.</td></tr>
+            <tr><th scope="row">Account</th><td>The record where balances and activity under an agreement are kept: a deposit, card, loan or investment account.</td><td>Account ID, source system, currency, status, opening and closing dates. An account number isn't a customer ID.</td><td>Account <em>is held by</em> Customer and <em>records</em> Transactions.</td></tr>
+            <tr><th scope="row">Transaction</th><td>A single movement of value or posting on an account.</td><td>Transaction ID, amount and currency, booking and value dates, channel, counterparty, status.</td><td>Transaction <em>posts to</em> Account and may <em>involve</em> a counterparty Party.</td></tr>
+            <tr><th scope="row">Balance snapshot</th><td>A balance or position for an account or customer at a stated date and on a stated basis.</td><td>As-of date, currency, basis (ledger, available, average over a period). A balance is a measurement, not a fixed attribute of the account.</td><td>Balance Snapshot <em>measures</em> an Account or Customer.</td></tr>
+            <tr><th scope="row">Interaction</th><td>A contact between a customer and the bank through any channel: branch, phone, digital or adviser.</td><td>Interaction ID, channel, time, purpose, outcome, employee or agent involved.</td><td>Interaction <em>involves</em> Customer and may <em>open</em> an Application or Case.</td></tr>
+            <tr><th scope="row">Collateral asset</th><td>Property pledged or proposed as security for an obligation, such as real estate, deposits or investments.</td><td>Asset ID, type, owner, description, status. Identifying an asset doesn't establish a security interest.</td><td>Collateral Asset may <em>be subject to</em> a Security Interest.</td></tr>
+            <tr><th scope="row">Security interest</th><td>A legal right over collateral that secures specified obligations, such as a lien or charge.</td><td>Grantor, secured party, scope, effective and release dates, and registration status where there is evidence for it.</td><td>Security Interest <em>relates to</em> Collateral Asset and <em>secures</em> obligations under an Agreement.</td></tr>
+            <tr><th scope="row">Financial instrument</th><td>A tradable instrument such as a share, bond or fund unit that the bank holds or trades for customers.</td><td>Instrument ID (an ISIN, for example), type, issuer, currency, status.</td><td>Account <em>holds positions in</em> Financial Instrument; Party <em>issues</em> Financial Instrument.</td></tr>
+            <tr><th scope="row">Evidence item</th><td>A document or recorded fact that may support a check, assessment or decision.</td><td>Source reference, document or fact type, capture time, effective period, provenance, classification, quality status.</td><td>Evidence <em>supports</em> a Decision or Identity Verification; an extracted Fact <em>is derived from</em> Evidence.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <p><strong>Worked example:</strong> A small-business customer already holds a current account with MNT Bank. The bank sends it a bundle offer: a business savings account at a promotional rate plus a business card. The customer accepts version 2 of the offer in the app, which creates an application. The identity checks on the business and its two signers are still current. The eligibility rules refer the card for approval, and a branch manager approves it. The customer signs one agreement that covers both products, and the bank opens two accounts. The promotional rate sits on the offer version, not on the savings product.</p>
+      </div>
+      <div class="callout caution">
+        <p><strong>A note on words:</strong> "Security" means three different things in a bank: the bank's legal rights over collateral (a security interest), a tradable investment (a financial instrument), and information security. Each gets its own concept and ID so nobody mixes them up. Legal and regulatory terms need sign-off from the bank's legal and compliance owners. We also keep the bank's own concepts separate from raw source fields and extracted values, and we keep every mapped value traceable to where and when it came from. When two sources disagree, we show both rather than quietly picking one.</p>
+      </div>
+    <figure class="diagram">
+        <figcaption id="core-diagram-caption"><strong>1. Core concept model.</strong> How parties, customers, products, offers, applications, decisions, agreements, accounts and collateral relate. See the <a href="#concept-model">concept definitions</a>. Download the <a href="mnt-bank-ontology-strategy.drawio" download>editable draw.io source</a>.</figcaption>
+        <p class="small diagram-scroll-note">On a phone, scroll this diagram sideways to see all of it.</p>
+        <div class="diagram-view" tabindex="0" role="region" aria-labelledby="core-diagram-caption">
+          <!-- drawio:core-model -->
+          <svg viewBox="0 0 1160 660" role="img" aria-label="1. Core concept model" font-family="Arial, Helvetica, sans-serif">
+            <defs><marker id="arrow-core-model" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 10 5 0 10z" fill="#43504b"/></marker></defs>
+            <path d="M195 167.5 L270 167.5" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-core-model)"/>
+            <path d="M500 167.5 L425 167.5" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-core-model)"/>
+            <path d="M655 167.5 L730 167.5" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-core-model)"/>
+            <path d="M960 167.5 L885 167.5" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-core-model)"/>
+            <path d="M347.5 195 L347.5 300" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-core-model)"/>
+            <path d="M410 300 L515 195" fill="none" stroke="#43504b" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrow-core-model)"/>
+            <path d="M577.5 195 L577.5 300" fill="none" stroke="#43504b" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrow-core-model)"/>
+            <path d="M195 327.5 L270 327.5" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-core-model)"/>
+            <path d="M655 327.5 L730 327.5" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-core-model)"/>
+            <path d="M885 327.5 L960 327.5" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-core-model)"/>
+            <path d="M117.5 465 L117.5 355" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-core-model)"/>
+            <path d="M180 355 L300 465" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-core-model)"/>
+            <path d="M730 492.5 L655 492.5" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-core-model)"/>
+            <path d="M760 465 L610 355" fill="none" stroke="#43504b" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrow-core-model)"/>
+            <path d="M850 355 L1000 465" fill="none" stroke="#43504b" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrow-core-model)"/>
+            <text text-anchor="start" dominant-baseline="central" font-size="25" font-weight="700" fill="#102b27"><tspan x="48" y="46">MNT Bank | Enterprise core concept model</tspan></text>
+            <text text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#46534d"><tspan x="48" y="90">A party is not a customer record; an offer is not an agreement; an account is not a product.</tspan></text>
+            <rect x="40" y="140" width="155" height="55" rx="9" fill="#dce9df" stroke="#315d49"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="117.5" y="167.5">Party</tspan></text>
+            <rect x="270" y="140" width="155" height="55" rx="9" fill="#dce9df" stroke="#315d49"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="347.5" y="167.5">Customer</tspan></text>
+            <rect x="500" y="140" width="155" height="55" rx="9" fill="#dce9df" stroke="#315d49"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="577.5" y="167.5">Offer / Offer Version</tspan></text>
+            <rect x="730" y="140" width="155" height="55" rx="9" fill="#dce9df" stroke="#315d49"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="807.5" y="167.5">Product Version</tspan></text>
+            <rect x="960" y="140" width="155" height="55" rx="9" fill="#dce9df" stroke="#315d49"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="1037.5" y="167.5">Product</tspan></text>
+            <rect x="40" y="300" width="155" height="55" rx="9" fill="#e5dfef" stroke="#71628a"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="117.5" y="327.5">Decision</tspan></text>
+            <rect x="270" y="300" width="155" height="55" rx="9" fill="#dce9df" stroke="#315d49"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="347.5" y="327.5">Application</tspan></text>
+            <rect x="500" y="300" width="155" height="55" rx="9" fill="#dce9df" stroke="#315d49"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="577.5" y="327.5">Agreement</tspan></text>
+            <rect x="730" y="300" width="155" height="55" rx="9" fill="#dce9df" stroke="#315d49"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="807.5" y="327.5">Account</tspan></text>
+            <rect x="960" y="300" width="155" height="55" rx="9" fill="#dce9df" stroke="#315d49"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="1037.5" y="327.5">Transaction</tspan></text>
+            <rect x="40" y="465" width="155" height="55" rx="9" fill="#f5f7f4" stroke="#71628a"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="117.5" y="492.5">Evidence Item</tspan></text>
+            <rect x="270" y="465" width="155" height="55" rx="9" fill="#e5dfef" stroke="#71628a"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="347.5" y="492.5">Policy Version</tspan></text>
+            <rect x="500" y="465" width="155" height="55" rx="9" fill="#fbf5e8" stroke="#a27424"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="577.5" y="492.5">Collateral Asset</tspan></text>
+            <rect x="730" y="465" width="155" height="55" rx="9" fill="#fbf5e8" stroke="#a27424"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="807.5" y="492.5">Security Interest</tspan></text>
+            <rect x="960" y="465" width="155" height="55" rx="9" fill="#dce9df" stroke="#315d49"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="1037.5" y="492.5">Financial Instrument</tspan></text>
+            <rect x="40" y="570" width="1075" height="50" rx="9" fill="#f5f7f4" stroke="#cbd2cd"/>
+            <text text-anchor="start" dominant-baseline="central" font-size="13" font-weight="400" fill="#1c2927"><tspan x="54" y="595">Dashed links depend on the case. Keep the exact product, offer and agreement versions. Line-of-business packs extend these concepts but can't redefine them.</tspan></text>
+            <g><rect x="204.1" y="157.94" width="56.8" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="232.5" y="167.5">acts as</tspan></text></g>
+            <g><rect x="434.1" y="157.94" width="56.8" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="462.5" y="167.5">made to</tspan></text></g>
+            <g><rect x="660.9" y="157.94" width="63.2" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="692.5" y="167.5">based on</tspan></text></g>
+            <g><rect x="906.9" y="157.94" width="31.2" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="922.5" y="167.5">has</tspan></text></g>
+            <g><rect x="319.1" y="237.94" width="56.8" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="347.5" y="247.5">submits</tspan></text></g>
+            <g><rect x="411.7" y="237.94" width="101.6" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="462.5" y="247.5">may respond to</tspan></text></g>
+            <g><rect x="536.3" y="237.94" width="82.4" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="577.5" y="247.5">if accepted</tspan></text></g>
+            <g><rect x="194.5" y="317.94" width="76" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="232.5" y="327.5">applies to</tspan></text></g>
+            <g><rect x="664.1" y="317.94" width="56.8" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="692.5" y="327.5">governs</tspan></text></g>
+            <g><rect x="894.1" y="317.94" width="56.8" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="922.5" y="327.5">records</tspan></text></g>
+            <g><rect x="85.9" y="400.44" width="63.2" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="117.5" y="410">supports</tspan></text></g>
+            <g><rect x="202" y="400.44" width="76" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="240" y="410">references</tspan></text></g>
+            <g><rect x="654.5" y="482.94" width="76" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="692.5" y="492.5">relates to</tspan></text></g>
+            <g><rect x="624.6" y="392.88" width="120.8" height="34.24" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="685" y="402.44">secures</tspan><tspan x="685" y="417.56">obligations under</tspan></text></g>
+            <g><rect x="893.4" y="400.44" width="63.2" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="925" y="410">may hold</tspan></text></g>
+          </svg>
+        </div>
+        <ul class="legend" aria-label="Legend">
+          <li><span class="swatch green" aria-hidden="true"></span>Party, product, contract and account concepts</li>
+          <li><span class="swatch purple" aria-hidden="true"></span>Decisions and policy</li>
+          <li><span class="swatch gold" aria-hidden="true"></span>Collateral and security interests</li>
+          <li><span class="swatch light" aria-hidden="true"></span>Evidence</li>
+          <li><span class="line-swatch solid" aria-hidden="true"></span>Relationship that always applies</li>
+          <li><span class="line-swatch dashed" aria-hidden="true"></span>Relationship that depends on the case</li>
+        </ul>
+      </figure>
+    </section>
+
+    <section id="design-principles">
+      <p class="section-label">Design principles</p>
+      <div class="grid">
+        <article class="card"><h3>Business owns the meaning</h3><p>Business owners in each line of business decide what a term means. Architects and engineers turn that into a versioned model.</p></article>
+        <article class="card"><h3>Small core, room to extend</h3><p>A small set of bank-wide concepts that every domain shares. Domains can add their own, but can't redefine the core.</p></article>
+        <article class="card"><h3>Always show the source</h3><p>Every fact carries where it came from, when it applied and how it was transformed.</p></article>
+        <article class="card"><h3>Don't assume two records are the same thing</h3><p>A company and its five customer records are different things. Records get linked through agreed matching rules, not guesswork.</p></article>
+        <article class="card"><h3>Access rules follow the data</h3><p>Source permissions, classification, purpose limits and retention apply wherever the data ends up.</p></article>
+        <article class="card"><h3>Model what's needed</h3><p>If no decision, workflow, report or test needs a concept yet, we leave it out.</p></article>
+      </div>
+    </section>
+
+    <section id="operating-model">
+      <p class="section-label">Who does what</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Role</th><th>Responsible for</th><th>Likely people</th></tr></thead>
+          <tbody>
+            <tr><th>Executive sponsor</th><td>Mandate, funding, settling priorities across business lines, escalations</td><td>A senior executive from data, operations or transformation</td></tr>
+            <tr><th>Ontology council</th><td>Signs off bank-wide concepts, standards, exceptions and major versions</td><td>Leaders from business, data, architecture, risk, compliance and technology</td></tr>
+            <tr><th>Domain owner / steward</th><td>Owns definitions, quality rules, issue resolution and domain extensions</td><td>Named experts from each line of business with authority to decide</td></tr>
+            <tr><th>Ontology product team</th><td>Builds the core model, helps domain teams build their packs, maps sources, publishes changes</td><td>Product lead, data/knowledge architect, engineer, analyst, steward</td></tr>
+            <tr><th>Control partners</th><td>Review privacy, security, model risk, records and regulatory impact</td><td>MNT Bank's existing control functions; we'll confirm which apply during discovery</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small" style="margin-top:9px">We'd rather use existing governance forums than create new ones. Approval thresholds and escalation paths need to be settled before anything goes to production.</p>
+    </section>
+
+    <section id="build-approach">
+      <p class="section-label">How we'd build it</p>
+      <h2>Add a shared layer of meaning without touching the systems of record</h2>
+      <div class="flow">
+        <div class="step"><b>1 · Author</b><span>Write the glossary, the core ontology and each domain pack, all under version control.</span></div>
+        <div class="step"><b>2 · Map</b><span>Map the ontology to the source fields, document types and IDs we actually use.</span></div>
+        <div class="step"><b>3 · Resolve</b><span>Link records using agreed matching rules, keeping every source ID and its lineage.</span></div>
+        <div class="step"><b>4 · Publish</b><span>Make it available through views or APIs that carry access and source information.</span></div>
+        <div class="step"><b>5 · Use</b><span>Put it to work in a real workflow or report for each domain, measure the result, and adjust.</span></div>
+      </div>
+      <p class="small" style="margin-top:10px">Apart from assuming Microsoft Foundry for the agent and evaluation layer (see <a href="#foundry">where Foundry fits</a>), we haven't picked any tools, and we shouldn't until the architecture and security review is done. Wherever the bank's existing catalog, metadata, data platform and API tools do the job, we'll use them.</p>
+    </section>
+
+    <section id="architecture-ground-rules">
+      <p class="section-label">Architecture ground rules</p>
+      <div class="grid two">
+        <article class="card">
+          <h3>Systems of record stay in charge</h3>
+          <ul>
+            <li>Core banking, CRM, product and origination, card and payment, risk and document systems keep owning their records.</li>
+            <li>The ontology adds shared meaning and links. It is not a second ledger and it doesn't make decisions.</li>
+            <li>We expose only the fields and links a given consumer needs, and we don't copy sensitive content unless there's a reason to.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Four separate layers</h3>
+          <ul>
+            <li><strong>Model:</strong> concepts, IDs, relationships, definitions and versions.</li>
+            <li><strong>Mapping:</strong> how source fields map to concepts, plus transformations, lineage and quality rules.</li>
+            <li><strong>Serving:</strong> catalog entries, views or APIs built for specific consumers.</li>
+            <li><strong>Controls:</strong> identity, access, audit, retention and change management on every path in.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Be precise about identity and time</h3>
+          <ul>
+            <li>A real-world customer or account has its own ID, separate from the IDs in each source system. We keep all the source keys.</li>
+            <li>Matching rules, confidence thresholds, which record wins, and the manual review queue are written down before we link anything.</li>
+            <li>When a fact was recorded and the period it describes are two different dates. We'll agree time zones and date conventions up front.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Use the data platform we already have</h3>
+          <ul>
+            <li>The ontology is applied through the metadata catalog, source mappings and linked views in the bank's existing data platform. We aren't adding a new database for it.</li>
+            <li>Linked views are two plain tables: one that cross-references each real-world entity to its IDs in every source, and one that records the links between records. Views and APIs sit on top.</li>
+            <li>Model files must be exportable and version-controlled. No proprietary features without a way out.</li>
+          </ul>
+        </article>
+      </div>
+      <p class="small" style="margin-top:10px">End to end, data flows from the source systems, through ingestion and mapping, into the ontology, then out through access-checked views or APIs to the workflow, report or AI tool that needs it. Lineage and audit records travel with it at every step.</p>
+    </section>
+
+
+    <section id="agent-platform" class="detailed">
+      <p class="section-label">Multi-agent platform · Where we want to get to</p>
+      <h2>Give agents a shared map of the business, not a longer prompt</h2>
+      <p class="lead">If several agents work on the same customer case, they need to agree on what an account is, which ID refers to which customer, and which documents count as evidence. The ontology gives them that common ground. In short: the ontology supplies meaning, search finds the evidence, the source systems provide current facts, and the workflow engine decides who does what and when a human steps in.</p>
+      <div class="flow" aria-label="Agent request and knowledge flow">
+        <div class="step"><b>1 · Request</b><span>Confirm who is asking, which case, for what purpose, what they may do and as of what date.</span></div>
+        <div class="step"><b>2 · Coordinate</b><span>A set workflow breaks the job into small tasks and hands them to the right agents.</span></div>
+        <div class="step"><b>3 · Enrich</b><span>A context service gathers the definitions, relationships, current facts and documents the task needs.</span></div>
+        <div class="step"><b>4 · Execute</b><span>Agents call narrow, read-only tools through MCP servers or APIs.</span></div>
+        <div class="step"><b>5 · Verify</b><span>Claims are checked against evidence, and the result comes back with gaps and the next human step.</span></div>
+      </div>
+      <div class="grid two" style="margin-top:12px">
+        <article class="card"><h3>Shared platform services</h3><p>Identity and access, a registry of agents and tools, the ontology and metadata catalog, search, context assembly, workflow state, evaluation and tracing. Every agent uses these. We don't want each agent quietly building its own copy of the bank's knowledge.</p></article>
+        <article class="card"><h3>Configuring each agent</h3><p>Each agent declares its job, the concepts it handles, the tools it may call, the evidence it needs, its output format, when it must escalate, and how it is tested. It points to versioned knowledge instead of pasting whole policies into its prompt.</p></article>
+      </div>
+      <h3 id="foundry" style="margin-top:16px">Where Microsoft Foundry fits</h3>
+      <p>If MNT Bank builds on Azure, we'd use Microsoft Foundry (formerly Azure AI Foundry) as the agent runtime and, above all, as the evaluation and monitoring layer. Foundry runs the agents and measures them. The ontology, the rules engine and the systems of record stay where they are. We'd confirm this in the architecture and security review, including which regions and features MNT Bank is allowed to use.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Platform need</th><th scope="col">Foundry piece we'd use</th><th scope="col">What stays outside Foundry</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Agent runtime</th><td>Foundry Agent Service to host the coordinator and specialist agents, with versioned instructions and tool lists.</td><td>Workflow state and human approval steps if the bank already has a workflow engine.</td></tr>
+            <tr><th scope="row">Models</th><td>Model deployments in Foundry, pinned to specific versions, with content filters switched on.</td><td>Any model used in a customer-affecting decision still goes through model risk management.</td></tr>
+            <tr><th scope="row">Tools</th><td>Agents call our MCP servers and APIs as tools. Foundry records each call.</td><td>The MCP servers, access checks and business services. They're ours, and other clients use them too.</td></tr>
+            <tr><th scope="row">Search</th><td>Azure AI Search for keyword, vector and hybrid indexes over the Serving zone, with tenant and access filters.</td><td>The ontology, linked views, the metadata catalog and the source documents.</td></tr>
+            <tr><th scope="row">Identity</th><td>Microsoft Entra ID and managed identities, with a separate identity for each agent.</td><td>Who is allowed to see which case is still decided by the bank's own access rules.</td></tr>
+            <tr><th scope="row">Tracing and monitoring</th><td>OpenTelemetry tracing into Azure Monitor Application Insights, plus the Foundry monitoring dashboard.</td><td>The long-term audit record lives in the bank's audit store, under its retention rules.</td></tr>
+            <tr><th scope="row">Evaluation</th><td>Built-in and custom evaluators, versioned evaluation datasets, cloud evaluation runs, the AI red teaming agent, and continuous evaluation in production. See <a href="#foundry-evaluation">evaluation in Foundry</a>.</td><td>The golden dataset's labels and sign-off belong to the business. Deterministic access and tenant tests run in our own test pipeline.</td></tr>
+            <tr><th scope="row">Tenants</th><td>One Foundry project per tenant for partitioned tenants. A separate Foundry resource, possibly in a separate subscription, for siloed ones.</td><td>Deciding what a tenant is. That's a business and legal call.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout caution"><p><strong>Only use multiple agents where they earn their keep.</strong> We'd start with one read-only journey per domain. A separate specialist agent makes sense when it needs different tools, permissions or skills. Otherwise a plain workflow or a single agent is simpler and easier to test. This is a proposed design; we are not claiming MNT Bank has any of it today.</p></div>
+    <figure class="diagram">
+        <figcaption id="platform-diagram-caption"><strong>2. Multi-agent platform.</strong> Workflow orchestration, context service, tools with access checks, and where knowledge lives. See the <a href="#agent-platform">platform blueprint</a>.</figcaption>
+        <p class="small diagram-scroll-note">On a phone, scroll this diagram sideways to see all of it.</p>
+        <div class="diagram-view" tabindex="0" role="region" aria-labelledby="platform-diagram-caption">
+          <!-- drawio:platform -->
+          <svg viewBox="0 0 1160 730" role="img" aria-label="2. Multi-agent platform" font-family="Arial, Helvetica, sans-serif">
+            <defs><marker id="arrow-platform" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 10 5 0 10z" fill="#43504b"/></marker></defs>
+            <path d="M245 135 L320 135" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-platform)"/>
+            <path d="M540 135 L615 135" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-platform)"/>
+            <path d="M835 135 L910 135" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-platform)"/>
+            <path d="M430 170 L430 235" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-platform)"/>
+            <path d="M725 170 L726.1 235" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-platform)"/>
+            <path d="M290 320 L290.56 375" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-platform)"/>
+            <path d="M867.5 320 L867.28 375" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-platform)"/>
+            <path d="M122.51 430 L122.5 490" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-platform)"/>
+            <path d="M305.46 430 L305.5 490" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-platform)"/>
+            <path d="M488.52 430 L488.5 490" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-platform)"/>
+            <path d="M671.48 430 L671.5 490" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-platform)"/>
+            <path d="M854.54 430 L854.5 490" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-platform)"/>
+            <path d="M1037.49 430 L1037.5 490" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-platform)"/>
+            <text text-anchor="start" dominant-baseline="central" font-size="25" font-weight="700" fill="#102b27"><tspan x="48" y="46.5">Multi-agent platform | Shared access to bank knowledge</tspan></text>
+            <rect x="40" y="100" width="205" height="70" rx="9" fill="#f5f7f4" stroke="#315d49"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="142.5" y="135">Business user</tspan></text>
+            <rect x="320" y="100" width="220" height="70" rx="9" fill="#dce9df" stroke="#315d49"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="400" fill="#1c2927"><tspan x="430" y="117.36">Workflow coordinator</tspan><tspan x="430" y="135">Scope, state, budgets and</tspan><tspan x="430" y="152.64">routing</tspan></text>
+            <rect x="615" y="100" width="220" height="70" rx="9" fill="#dce9df" stroke="#315d49"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="400" fill="#1c2927"><tspan x="725" y="117.36">Bounded specialist agents</tspan><tspan x="725" y="135">Product / Customer / Policy /</tspan><tspan x="725" y="152.64">Decision prep</tspan></text>
+            <rect x="910" y="100" width="210" height="70" rx="9" fill="#fbf5e8" stroke="#a27424"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="400" fill="#1c2927"><tspan x="1015" y="126.18">Verify and return</tspan><tspan x="1015" y="143.82">Citations, gaps, human review</tspan></text>
+            <rect x="40" y="235" width="500" height="85" rx="9" fill="#e5dfef" stroke="#71628a"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="400" fill="#1c2927"><tspan x="290" y="268.68">Context service</tspan><tspan x="290" y="286.32">Resolve entities; select facts and evidence; assemble bounded context</tspan></text>
+            <rect x="615" y="235" width="505" height="85" rx="9" fill="#e5dfef" stroke="#71628a"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="400" fill="#1c2927"><tspan x="867.5" y="268.68">MCP or approved API</tspan><tspan x="867.5" y="286.32">Typed read-only tools, backed by governed services</tspan></text>
+            <rect x="40" y="375" width="1080" height="55" rx="9" fill="#102b27" stroke="#102b27"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#ffffff"><tspan x="580" y="402.5">Approved data routes | Check tenant, caller + agent permissions, purpose, and case scope before returning content</tspan></text>
+            <rect x="40" y="490" width="165" height="95" rx="9" fill="#dce9df" stroke="#315d49"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="400" fill="#1c2927"><tspan x="122.5" y="521.12">Ontology</tspan><tspan x="122.5" y="537.5">Definitions and rules of</tspan><tspan x="122.5" y="553.88">meaning</tspan></text>
+            <rect x="223" y="490" width="165" height="95" rx="9" fill="#dce9df" stroke="#315d49"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="400" fill="#1c2927"><tspan x="305.5" y="521.12">Linked views</tspan><tspan x="305.5" y="537.5">IDs and links between</tspan><tspan x="305.5" y="553.88">records</tspan></text>
+            <rect x="406" y="490" width="165" height="95" rx="9" fill="#dce9df" stroke="#315d49"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="400" fill="#1c2927"><tspan x="488.5" y="521.12">Metadata catalog</tspan><tspan x="488.5" y="537.5">Mappings, lineage,</tspan><tspan x="488.5" y="553.88">labels, policy refs</tspan></text>
+            <rect x="589" y="490" width="165" height="95" rx="9" fill="#dce9df" stroke="#315d49"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="400" fill="#1c2927"><tspan x="671.5" y="521.12">Vector / keyword indexes</tspan><tspan x="671.5" y="537.5">Versioned passages from</tspan><tspan x="671.5" y="553.88">approved repositories</tspan></text>
+            <rect x="772" y="490" width="165" height="95" rx="9" fill="#fbf5e8" stroke="#a27424"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="400" fill="#1c2927"><tspan x="854.5" y="521.12">Rules / decision service</tspan><tspan x="854.5" y="537.5">Versioned, deterministic</tspan><tspan x="854.5" y="553.88">business rules</tspan></text>
+            <rect x="955" y="490" width="165" height="95" rx="9" fill="#dce9df" stroke="#315d49"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="400" fill="#1c2927"><tspan x="1037.5" y="521.12">Systems of record</tspan><tspan x="1037.5" y="537.5">Authoritative business</tspan><tspan x="1037.5" y="553.88">facts and decisions</tspan></text>
+            <rect x="40" y="625" width="1080" height="65" rx="9" fill="#f5f7f4" stroke="#cbd2cd"/>
+            <text text-anchor="start" dominant-baseline="central" font-size="13" font-weight="400" fill="#1c2927"><tspan x="54" y="649.31">Cross-cutting controls: workload identity, trace IDs, source freshness, scoped workflow state, evaluation and revocation. These boxes are logical responsibilities, not required</tspan><tspan x="54" y="665.69">products.</tspan></text>
+            <g><rect x="398.5" y="192.94" width="63" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="430" y="202.5">assemble</tspan></text></g>
+            <g><rect x="702.55" y="192.94" width="46" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="725.55" y="202.5">invoke</tspan></text></g>
+          </svg>
+        </div>
+        <ul class="legend" aria-label="Legend">
+          <li><span class="swatch green" aria-hidden="true"></span>Agents, knowledge stores and systems of record</li>
+          <li><span class="swatch purple" aria-hidden="true"></span>Context assembly and tool access</li>
+          <li><span class="swatch gold" aria-hidden="true"></span>Checks and decisions made outside the LLM</li>
+          <li><span class="swatch dark" aria-hidden="true"></span>Access gateway (tenant and caller checks)</li>
+          <li><span class="swatch light" aria-hidden="true"></span>User and controls that apply everywhere</li>
+        </ul>
+      </figure>
+    </section>
+
+    <section id="ingestion" class="detailed">
+      <p class="section-label">Ingestion · How content gets in</p>
+      <h2>Nothing reaches an agent until it has passed through every zone</h2>
+      <p class="lead">Files and data move through a series of zones, from a raw landing area to a serving layer agents can use. Each zone has one job, its own access rules, and a check that must pass before anything moves on. Agents only ever see the serving zone, and only through the agreed tools. We load what agents need to find, link and cite. Balances, limits and decisions are still read live from the systems that own them.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Zone</th><th scope="col">What it holds</th><th scope="col">Key controls</th><th scope="col">Moves on when</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">0. Sources and connectors</th><td>Core banking, CRM, product and origination systems, card and payment platforms, document management, customer or staff uploads, and external feeds such as identity checks or company registry searches.</td><td>Register each source in the metadata catalog first: owner, authority, classification, tenant, retention, and what it may be used for. Each connector uses its own tenant-scoped workload identity.</td><td>The source is signed off and registered; the connector is tested and monitored.</td></tr>
+            <tr><th scope="row">1. Landing (raw)</th><td>Immutable, as-received files and records, plus a manifest: tenant ID, source, source version, checksum, received time, and classification hint.</td><td>Write-only for connectors; no agent, model, or general user access. Encrypted with the tenant's key. Short retention per records policy. Items without a valid tenant tag go to quarantine.</td><td>Manifest is complete and the checksum is recorded.</td></tr>
+            <tr><th scope="row">2. Validation and quarantine</th><td>Technical and policy checks: malware scan, file type and size, schema conformance, duplicate detection, tenant and classification checks, and sensitive-data detection.</td><td>Failed items are quarantined with a reason code and routed to the source owner. Quarantined content is never processed downstream or indexed.</td><td>All mandatory checks pass, or a signed-off exception is recorded.</td></tr>
+            <tr><th scope="row">3. Extraction and parsing</th><td>OCR, layout and table extraction, document classification (for example, account opening form, ID document, proof of address, signed agreement), field and clause extraction, and section-aware chunking.</td><td>Record parser or model version, page and offset locators, and field-level confidence. Text inside documents is treated as data, never as instructions. Outputs are candidates, not facts.</td><td>Extraction meets the per-document-type quality threshold; otherwise it goes to human review.</td></tr>
+            <tr><th scope="row">4. Standardization and enrichment</th><td>Normalize dates, units, and currencies; map fields and clauses to ontology concept IDs; resolve entities (customer, account, product); link to source records; apply data-quality rules.</td><td>No merges based on name similarity alone. Conflicts with the system of record are flagged, not overwritten. Low-confidence or conflicting items go to a human review queue.</td><td>Mappings validated against the current ontology and mapping versions; quality rules pass.</td></tr>
+            <tr><th scope="row">5. Curated (trusted)</th><td>Validated facts, assertions, and evidence records with lineage, verification status, effective dates, and handling labels.</td><td>Published in versions; changes are traceable to the source and reviewer. Read access is limited to platform services.</td><td>Required provenance, classification, and review status are present.</td></tr>
+            <tr><th scope="row">6. Serving (knowledge)</th><td>Linked views, metadata catalog updates, keyword and vector indexes, rule-input views, and evaluation datasets.</td><td>Rebuildable from Curated plus versions. Tenant-scoped indexes and partitions. Accessed only through the agreed data routes and MCP/API tools.</td><td>Index and view builds pass retrieval and access regression tests before switching over.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid two" style="margin-top:12px">
+        <article class="card">
+          <h3>Ingestion patterns</h3>
+          <ul>
+            <li><strong>Documents:</strong> event-driven on upload or document-management change, so new versions are processed promptly.</li>
+            <li><strong>System-of-record data:</strong> change data capture or scheduled extracts, limited to the attributes needed for linking and search.</li>
+            <li><strong>External feeds:</strong> scheduled pulls with contract and licence terms recorded in metadata.</li>
+            <li>Every run is idempotent, keyed on source ID, version, and checksum, so retries do not create duplicates.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Reprocessing, correction, and deletion</h3>
+          <ul>
+            <li>Reprocess affected items when the parser, mapping, ontology, chunking, or embedding version changes. Build new indexes alongside old ones and switch after tests pass.</li>
+            <li>Source corrections, revocations, and deletions propagate to Curated, linked views, indexes, caches, and saved context references.</li>
+            <li>Retention and legal holds follow the source's records policy, and the lineage ID links every derived item to its raw origin.</li>
+          </ul>
+        </article>
+      </div>
+      <h3 style="margin-top:14px">Example ingestion manifest</h3>
+      <p class="small">Synthetic example. Platform services set the tenant ID from the connector's identity, not from file content.</p>
+      <pre aria-label="Example ingestion manifest"><code>{
+  "lineage_id": "LIN-EXAMPLE-204",
+  "tenant_id": "TENANT-A",
+  "source": {"system": "document-management", "document_id": "DOC-8",
+             "version": "2", "checksum": "sha256:EXAMPLE"},
+  "received_at": "2026-11-28T14:05:00Z",
+  "zones": [
+    {"zone": "landing", "status": "stored"},
+    {"zone": "validation", "status": "passed", "checks": ["malware", "type", "tenant", "duplicate"]},
+    {"zone": "extraction", "status": "passed", "parser_version": "doc-parse-3.1",
+     "document_type": "proof_of_address", "min_field_confidence": 0.93},
+    {"zone": "standardization", "status": "needs_review",
+     "issue": "Address does not match the customer record"}
+  ],
+  "ontology_version": "core-v1", "mapping_version": "onboarding-map-4",
+  "classification": "confidential", "retention_policy": "customer-file"
+}</code></pre>
+      <div class="callout caution"><p><strong>Extracted values are evidence, not truth:</strong> A rate parsed from an offer letter can be cited and compared, but it does not replace the rate on the account in the system of record. Mismatches are reported as findings for review.</p></div>
+    <figure class="diagram">
+        <figcaption id="ingestion-diagram-caption"><strong>6. Ingestion zones.</strong> Landing, validation, extraction, standardization, curated, and serving zones with quarantine and review paths. See the <a href="#ingestion">ingestion layer</a>.</figcaption>
+        <p class="small diagram-scroll-note">On a phone, scroll this diagram sideways to see all of it.</p>
+        <div class="diagram-view" tabindex="0" role="region" aria-labelledby="ingestion-diagram-caption">
+          <!-- drawio:ingestion -->
+          <svg viewBox="0 0 1160 660" role="img" aria-label="6. Ingestion zones" font-family="Arial, Helvetica, sans-serif">
+            <defs><marker id="arrow-ingestion" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 10 5 0 10z" fill="#43504b"/></marker></defs>
+            <path d="M122.51 150 L122.5 210" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-ingestion)"/>
+            <path d="M205 285 L223 285" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-ingestion)"/>
+            <path d="M388 285 L406 285" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-ingestion)"/>
+            <path d="M571 285 L589 285" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-ingestion)"/>
+            <path d="M754 285 L772 285" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-ingestion)"/>
+            <path d="M937 285 L955 285" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-ingestion)"/>
+            <path d="M305.5 360 L305.5 430" fill="none" stroke="#43504b" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrow-ingestion)"/>
+            <path d="M671.5 360 L671.5 430" fill="none" stroke="#43504b" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrow-ingestion)"/>
+            <path d="M716.66 430 L783.2 360" fill="none" stroke="#43504b" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrow-ingestion)"/>
+            <path d="M1037.5 360 L1037.51 430" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-ingestion)"/>
+            <text text-anchor="start" dominant-baseline="central" font-size="24" font-weight="700" fill="#102b27"><tspan x="48" y="47.5">Ingestion layer | From received bytes to governed, agent-ready knowledge</tspan></text>
+            <rect x="40" y="95" width="1080" height="55" rx="9" fill="#f5f7f4" stroke="#cbd2cd"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="400" fill="#1c2927"><tspan x="580" y="122.5">Registered sources: core banking, CRM, product and origination systems, cards and payments, document management, customer uploads, and external feeds</tspan></text>
+            <rect x="40" y="210" width="165" height="150" rx="9" fill="#dce9df" stroke="#315d49"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="400" fill="#1c2927"><tspan x="122.5" y="252.24">1. Landing</tspan><tspan x="122.5" y="268.62">Immutable raw copy and</tspan><tspan x="122.5" y="285">manifest: tenant, source,</tspan><tspan x="122.5" y="301.38">checksum, received</tspan><tspan x="122.5" y="317.76">time. No agent access.</tspan></text>
+            <rect x="223" y="210" width="165" height="150" rx="9" fill="#dce9df" stroke="#315d49"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="400" fill="#1c2927"><tspan x="305.5" y="252.24">2. Validation</tspan><tspan x="305.5" y="268.62">Malware scan, file type,</tspan><tspan x="305.5" y="285">schema, duplicates,</tspan><tspan x="305.5" y="301.38">tenant and classification</tspan><tspan x="305.5" y="317.76">check</tspan></text>
+            <rect x="406" y="210" width="165" height="150" rx="9" fill="#dce9df" stroke="#315d49"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="400" fill="#1c2927"><tspan x="488.5" y="244.05">3. Extraction / parsing</tspan><tspan x="488.5" y="260.43">OCR, layout, tables,</tspan><tspan x="488.5" y="276.81">document type, fields,</tspan><tspan x="488.5" y="293.19">clauses and chunks, with</tspan><tspan x="488.5" y="309.57">parser version and</tspan><tspan x="488.5" y="325.95">confidence</tspan></text>
+            <rect x="589" y="210" width="165" height="150" rx="9" fill="#dce9df" stroke="#315d49"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="400" fill="#1c2927"><tspan x="671.5" y="252.24">4. Standardize and enrich</tspan><tspan x="671.5" y="268.62">Units, currency, dates;</tspan><tspan x="671.5" y="285">ontology concept</tspan><tspan x="671.5" y="301.38">mapping; entity</tspan><tspan x="671.5" y="317.76">resolution; quality rules</tspan></text>
+            <rect x="772" y="210" width="165" height="150" rx="9" fill="#e5dfef" stroke="#71628a"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="400" fill="#1c2927"><tspan x="854.5" y="252.24">5. Curated</tspan><tspan x="854.5" y="268.62">Validated facts and</tspan><tspan x="854.5" y="285">assertions with lineage,</tspan><tspan x="854.5" y="301.38">verification status and</tspan><tspan x="854.5" y="317.76">effective dates</tspan></text>
+            <rect x="955" y="210" width="165" height="150" rx="9" fill="#e5dfef" stroke="#71628a"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="400" fill="#1c2927"><tspan x="1037.5" y="252.24">6. Serving</tspan><tspan x="1037.5" y="268.62">Linked views, catalog,</tspan><tspan x="1037.5" y="285">keyword / vector indexes,</tspan><tspan x="1037.5" y="301.38">rule-input views.</tspan><tspan x="1037.5" y="317.76">Rebuildable.</tspan></text>
+            <rect x="223" y="430" width="165" height="95" rx="9" fill="#fbf5e8" stroke="#a27424"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="400" fill="#1c2927"><tspan x="305.5" y="452.93">Quarantine</tspan><tspan x="305.5" y="469.31">Held with a reason;</tspan><tspan x="305.5" y="485.69">source owner fixes or</tspan><tspan x="305.5" y="502.07">rejects</tspan></text>
+            <rect x="589" y="430" width="165" height="95" rx="9" fill="#fbf5e8" stroke="#a27424"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="400" fill="#1c2927"><tspan x="671.5" y="461.12">Human review queue</tspan><tspan x="671.5" y="477.5">Low-confidence or</tspan><tspan x="671.5" y="493.88">conflicting extractions</tspan></text>
+            <rect x="840" y="430" width="280" height="95" rx="9" fill="#102b27" stroke="#102b27"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="400" fill="#ffffff"><tspan x="980" y="461.12">Agents read only the Serving zone, through</tspan><tspan x="980" y="477.5">approved tools. Authoritative balances and</tspan><tspan x="980" y="493.88">limits are still read from systems of record.</tspan></text>
+            <rect x="40" y="570" width="1080" height="60" rx="9" fill="#f5f7f4" stroke="#cbd2cd"/>
+            <text text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#1c2927"><tspan x="54" y="591.18">Every zone: tenant ID, lineage ID and versions travel with each item. Re-process when parser, mapping, ontology or embedding versions change. Propagate</tspan><tspan x="54" y="608.82">corrections and deletions downstream.</tspan></text>
+            <g><rect x="269" y="385.44" width="73" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="305.5" y="395">fails checks</tspan></text></g>
+            <g><rect x="630" y="385.44" width="83" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="671.5" y="395">needs review</tspan></text></g>
+            <g><rect x="718.93" y="385.44" width="62" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="749.93" y="395">approved</tspan></text></g>
+            <g><rect x="992.01" y="385.44" width="91" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="1037.51" y="395">approved tools</tspan></text></g>
+          </svg>
+        </div>
+        <ul class="legend" aria-label="Legend">
+          <li><span class="swatch green" aria-hidden="true"></span>Processing zones (no agent access)</li>
+          <li><span class="swatch purple" aria-hidden="true"></span>Trusted zones: curated and serving</li>
+          <li><span class="swatch gold" aria-hidden="true"></span>Exception paths: quarantine and human review</li>
+          <li><span class="swatch dark" aria-hidden="true"></span>Where agents are allowed in</li>
+          <li><span class="swatch light" aria-hidden="true"></span>Sources and rules for every zone</li>
+          <li><span class="line-swatch dashed" aria-hidden="true"></span>Exception or review path</li>
+        </ul>
+      </figure>
+    </section>
+
+    <section id="tenancy" class="detailed">
+      <p class="section-label">Tenant separation · Multi-tenant design</p>
+      <h2>Share the design and code; keep each tenant's data, context, and rules separate</h2>
+      <p class="lead">A tenant is a boundary with its own data ownership, regulatory obligations, and access policy. For MNT Bank, it could be a legal entity, a regulated subsidiary or jurisdiction, or a business line that must be kept separate. The tenant is the outer boundary; role-, case-, and purpose-based access still applies within it. MNT Bank should confirm its tenant definition during discovery.</p>
+      <div class="grid three">
+        <article class="card"><h3>Pooled</h3><p>Shared runtime and stores with tenant-keyed logical isolation. Lowest cost. Suitable only for lower-sensitivity, non-residency-restricted data, with strong tested controls.</p></article>
+        <article class="card"><h3>Partitioned (proposed default)</h3><p>Shared platform services, but separate storage containers, data schemas, index namespaces, encryption keys, caches, and logs per tenant.</p></article>
+        <article class="card"><h3>Siloed</h3><p>Dedicated deployment, region, keys, and model endpoint for tenants with residency, regulatory, or contractual separation requirements.</p></article>
+      </div>
+      <div class="table-wrap" style="margin-top:12px">
+        <table>
+          <thead><tr><th scope="col">Layer</th><th scope="col">Separation control</th><th scope="col">Shared across tenants</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Identity and entitlements</th><td>The tenant claim comes from the identity provider and workload identity. It is never accepted from prompts, documents, or tool arguments. Admin and FDE access is just-in-time, tenant-scoped, and logged.</td><td>Identity provider and policy engine.</td></tr>
+            <tr><th scope="row">Ingestion zones and storage</th><td>Separate landing-to-serving containers or prefixes per tenant, encrypted with tenant keys. Items without a valid tenant tag are quarantined.</td><td>Pipeline code, parsers, and quality rules, deployed as versioned releases.</td></tr>
+            <tr><th scope="row">Ontology and domain packs</th><td>Tenant extensions and source mappings live in a tenant namespace. Changes to the shared core go through cross-tenant review.</td><td>Core bank ontology and reference vocabularies.</td></tr>
+            <tr><th scope="row">Linked views</th><td>One schema or database per tenant. Links between records in different tenants aren't allowed by default.</td><td>Read-only reference data, such as industry or country codes.</td></tr>
+            <tr><th scope="row">Metadata catalog</th><td>Tenant assets are visible only to that tenant's principals; lineage stays within the tenant.</td><td>Concept definitions, standards, and the schema registry.</td></tr>
+            <tr><th scope="row">Keyword and vector indexes</th><td>A separate index or namespace per tenant. A metadata filter alone is not enough for regulated separation. Embedding and reranking caches are tenant-scoped.</td><td>Embedding model versions and index configuration.</td></tr>
+            <tr><th scope="row">MCP / API tools</th><td>Each call is scoped to the tenant in the authenticated session. Siloed tenants have their own tool endpoints and connections.</td><td>Tool contracts and schemas.</td></tr>
+            <tr><th scope="row">Agents, context, and memory</th><td>One tenant per workflow run and context envelope. Caches, memory, handoffs, and few-shot examples are keyed by tenant.</td><td>Agent definitions, prompts, and workflow templates.</td></tr>
+            <tr><th scope="row">Rules and decision service</th><td>Tenant-specific rule sets, thresholds, and delegated authorities, each with its own version.</td><td>Optional rule libraries that each tenant chooses to adopt.</td></tr>
+            <tr><th scope="row">Model endpoints</th><td>No training on tenant data without approval; provider data retention disabled; regional endpoints where residency applies.</td><td>Approved model catalog.</td></tr>
+            <tr><th scope="row">Logs, traces, and evaluation</th><td>Tenant-tagged and access-restricted. Evaluation datasets and golden cases belong to the tenant.</td><td>Evaluation harness; aggregate, de-identified platform metrics.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid two" style="margin-top:12px">
+        <article class="card">
+          <h3>Cross-tenant needs</h3>
+          <p>Some group-level needs are legitimate, such as a single view of one customer across several legal entities. We handle these through a dedicated service, built for that one purpose, that uses aggregated or contractually agreed data, with its own owner, access review, and audit trail. Agents must not combine tenant contexts on their own.</p>
+        </article>
+        <article class="card">
+          <h3>Starting approach</h3>
+          <p>Start in a single tenant, but build with tenant IDs, scoped stores, and tenant-aware tools from day one. Add a second synthetic tenant in test to prove isolation before any scale-out.</p>
+        </article>
+      </div>
+    <figure class="diagram">
+        <figcaption id="tenancy-diagram-caption"><strong>7. Tenant separation.</strong> A shared control plane with pooled, partitioned, or siloed tenant data planes. See <a href="#tenancy">tenant separation</a>.</figcaption>
+        <p class="small diagram-scroll-note">On a phone, scroll this diagram sideways to see all of it.</p>
+        <div class="diagram-view" tabindex="0" role="region" aria-labelledby="tenancy-diagram-caption">
+          <!-- drawio:tenancy -->
+          <svg viewBox="0 0 1160 680" role="img" aria-label="7. Tenant separation" font-family="Arial, Helvetica, sans-serif">
+            <defs><marker id="arrow-tenancy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 10 5 0 10z" fill="#43504b"/></marker></defs>
+            <path d="M580 175 L580 240" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-tenancy)"/>
+            <path d="M209.99 290 L210 350" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-tenancy)"/>
+            <path d="M580 290 L580 350" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-tenancy)"/>
+            <path d="M950.01 290 L950 350" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-tenancy)"/>
+            <text text-anchor="start" dominant-baseline="central" font-size="24" font-weight="700" fill="#102b27"><tspan x="48" y="47.5">Tenant separation | Shared control plane, isolated tenant data planes</tspan></text>
+            <rect x="40" y="95" width="1080" height="80" rx="9" fill="#e5dfef" stroke="#71628a"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="400" fill="#1c2927"><tspan x="580" y="126.18">Shared control plane (no tenant data)</tspan><tspan x="580" y="143.82">Core ontology, pipeline code, agent and tool registry, rule libraries, evaluation harness and security policies; versioned and deployed to each tenant</tspan></text>
+            <rect x="40" y="240" width="1080" height="50" rx="9" fill="#102b27" stroke="#102b27"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#ffffff"><tspan x="580" y="265">Tenant resolved from authenticated identity | Never taken from prompts, documents or tool arguments</tspan></text>
+            <rect x="40" y="350" width="340" height="170" rx="9" fill="#dce9df" stroke="#315d49"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="400" fill="#1c2927"><tspan x="210" y="399.72">Tenant A · pooled / partitioned</tspan><tspan x="210" y="417.36">e.g., retail banking entity</tspan><tspan x="210" y="435">Own ingestion zones, data schema, index</tspan><tspan x="210" y="452.64">namespace, encryption key, tenant ontology</tspan><tspan x="210" y="470.28">extensions, rule thresholds, caches and logs</tspan></text>
+            <rect x="410" y="350" width="340" height="170" rx="9" fill="#dce9df" stroke="#315d49"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="400" fill="#1c2927"><tspan x="580" y="408.54">Tenant B · pooled / partitioned</tspan><tspan x="580" y="426.18">e.g., another business line or entity</tspan><tspan x="580" y="443.82">Same pattern; no shared indexes, views, caches,</tspan><tspan x="580" y="461.46">agent memory or evaluation data with Tenant A</tspan></text>
+            <rect x="780" y="350" width="340" height="170" rx="9" fill="#fbf5e8" stroke="#a27424"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="400" fill="#1c2927"><tspan x="950" y="399.72">Tenant C · siloed</tspan><tspan x="950" y="417.36">e.g., residency-restricted subsidiary</tspan><tspan x="950" y="435">Dedicated deployment, region, keys and model</tspan><tspan x="950" y="452.64">endpoint; control-plane releases applied, not</tspan><tspan x="950" y="470.28">shared runtime</tspan></text>
+            <rect x="40" y="570" width="1080" height="70" rx="9" fill="#fbf5e8" stroke="#a27424"/>
+            <text text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#1c2927"><tspan x="54" y="596.18">Cross-tenant access is blocked by default. Group-level views, such as a group customer view, use an approved, purpose-bound service with aggregated or agreed</tspan><tspan x="54" y="613.82">data and full audit.</tspan></text>
+            <g><rect x="503" y="197.94" width="154" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="580" y="207.5">deploy versioned releases</tspan></text></g>
+          </svg>
+        </div>
+        <ul class="legend" aria-label="Legend">
+          <li><span class="swatch purple" aria-hidden="true"></span>Shared control plane (no tenant data)</li>
+          <li><span class="swatch dark" aria-hidden="true"></span>Tenant check on every request</li>
+          <li><span class="swatch green" aria-hidden="true"></span>Pooled or partitioned tenant</li>
+          <li><span class="swatch gold" aria-hidden="true"></span>Siloed tenant and cross-tenant restrictions</li>
+        </ul>
+      </figure>
+    </section>
+
+    <section id="knowledge-placement" class="detailed">
+      <p class="section-label">Knowledge placement · What goes where</p>
+      <h2>Meaning, facts, documents, search and actions each have their own home</h2>
+      <p>These are seven jobs, not seven new products. One platform can do several of them, as long as it's clear who owns each one and how access, versions and deletion work.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Layer</th><th scope="col">What we keep here</th><th scope="col">Example, and what it isn't for</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Domain knowledge / ontology</th><td>Definitions, synonyms, relationships, roles, ID conventions, valid states, units, business rules of thumb, evidence requirements and workflow guidance. Each item has an owner and a version.</td><td>What separates a party from a customer, a product from an offer, or a security interest from a financial instrument. The policy documents themselves stay in the policy repository. We link to them, and executable rules live in the rules service.</td></tr>
+            <tr><th scope="row">Linked views</th><td>Selected real instances and the links between them: IDs from the bank and from each source, where each link came from, when it was true, when we recorded it, and whether anyone has verified it.</td><td>Offer O-17 version 2 was made to customer P-12; agreement A-4 points to that version; accounts AC-1 and AC-2 sit under A-4. These are tables in the existing data platform, not a separate database. We don't copy every transaction into them, and an extracted link isn't treated as verified.</td></tr>
+            <tr><th scope="row">Metadata catalog</th><td>What each source and field is, how it maps to the ontology, who owns it, its classification, access rules, lineage, freshness, retention and quality. Also which agents and tools exist and what version they're on.</td><td>Where the real account balance lives, who owns it, how often it updates and which service exposes it. The catalog helps with access decisions, but live permissions are still checked against the actual access policy.</td></tr>
+            <tr><th scope="row">Document store + search indexes</th><td>The documents stay in their repository. The index holds excerpts or pointers, embeddings, keywords, concept and entity tags, document version, page or section, and access and validity details.</td><td>Finding the right policy clause or the exact wording of an accepted offer. A similarity match tells you where to look; it doesn't prove a fact or a legal status. Indexes can always be rebuilt; they're never the master copy.</td></tr>
+            <tr><th scope="row">Source systems and rules services</th><td>Current and historical business facts in the systems that own them, plus calculations, eligibility checks and rules in controlled services.</td><td>An account balance, a decision or a KYC outcome as of a given date. Calculated figures, such as an average balance, come from a tested calculation service. We never ask search or an LLM for a balance.</td></tr>
+            <tr><th scope="row">MCP server / API layer</th><td>The tools, and where useful the resources and prompt templates, that agents can call. Each has a typed contract, scopes, limits, audit behaviour and error codes.</td><td>Tools to fetch an offer, walk a case's relationships, or search policy. MCP is a way to connect to these services. It doesn't store knowledge, run workflows or guarantee access control on its own.</td></tr>
+            <tr><th scope="row">Workflow state and evaluation stores</th><td>Per-run plans, task status, evidence references, agent outputs, approvals, trace IDs and expiry. Test cases and reusable knowledge are kept separately.</td><td>"Waiting for reviewer" and which document versions a draft relied on. Chat history, agent reasoning and generated summaries don't become bank knowledge just because they were saved.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout"><p><strong>One policy, five views of it:</strong> The product eligibility policy lives in the document repository. The catalog records its owner, version, dates and handling rules. The search index helps find the right clause. The linked views connect it to the concepts and decisions it affects. An MCP tool fetches the passage an agent is allowed to see. Shared IDs tie these together, and the original document stays the real policy.</p></div>
+    </section>
+
+    <section id="capture-templates" class="detailed">
+      <p class="section-label">Capture templates · The minimum we record</p>
+      <h2>Give delivery teams a clear template for each kind of record</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Record</th><th scope="col">What it must contain</th><th scope="col">Before it's published</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Domain knowledge record</th><td>Concept ID, preferred name, aliases, definition, examples and counter-examples, owner, version, effective dates, relationships, constraints, links to policy, and review status.</td><td>The domain owner signs off the meaning. If it's going to become an executable rule, that goes through its own build, test and release process.</td></tr>
+            <tr><th scope="row">Linked entity / relationship</th><td>Entity and source IDs. For a relationship: subject, predicate, object, the period it was true, when we recorded it, source and version, how it was extracted, and review status. Confidence, if we use it, is kept apart from verification.</td><td>Entity matching and relationship types are checked. Extracted or inferred links are labelled as such until the right evidence or a reviewer confirms them.</td></tr>
+            <tr><th scope="row">Source / field metadata</th><td>Source and field IDs, schema and mapping versions, the concept it maps to, who owns it, data type, units and currency, lineage, classification, access policy, freshness and retention.</td><td>The source owner agrees to its use. If classification, access route or lineage is missing, it goes to quarantine rather than being published open.</td></tr>
+            <tr><th scope="row">Searchable document chunk</th><td>Chunk and document IDs, exact version or checksum, location in the source, page, section or offsets, text or a pointer, concept and entity tags, product and jurisdiction, effective dates, approval status, sensitivity, access policy, when it was indexed, and which embedding and chunking versions were used.</td><td>The source is signed off, the excerpt can be traced, handling labels are valid and search filters have been tested. Tags help search; they don't grant access or decide whether a policy applies.</td></tr>
+            <tr><th scope="row">Agent / tool registration</th><td>Owner, identity, environment, purpose, concepts it handles, sources and actions it may use, input and output schema versions, whether it reads or writes, dependencies, limits, timeout behaviour, escalation path, and test evidence.</td><td>The platform owner and relevant control owners approve it. Credentials live in the secrets vault, never in metadata, prompts or tool descriptions.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid two" style="margin-top:12px">
+        <article class="card"><h3>Capture the workflow, not just the nouns</h3><p>Write down the inputs, the states and transitions, what evidence is needed at each step, who can act, the usual exceptions, the approval points and what "finished" means. An accepted offer isn't a signed agreement, and neither one proves the account has been opened or the identity checks are complete.</p></article>
+        <article class="card"><h3>Publishing, and un-publishing</h3><p>The usual path is: approve the source, extract and classify, tag concepts, check mappings and lineage, review new relationships, then publish a version. When a source changes, is withdrawn or is deleted, that change has to flow through to the linked views, indexes, caches and any saved context. Audit records are kept as policy requires.</p></article>
+      </div>
+    </section>
+
+    <section id="context-enrichment" class="detailed">
+      <p class="section-label">Context enrichment · At run time</p>
+      <h2>Give each task the smallest set of facts it needs, with sources</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Stage</th><th scope="col">What happens</th><th scope="col">Safeguard</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1. Scope the request</th><td>Work out the tenant, the user, the agent, their authority, the case, the purpose, the action, the product, the jurisdiction if it matters, and the as-of date.</td><td>Identity and scope come from the platform, never from anything the model generated. If the case or customer is ambiguous, ask.</td></tr>
+            <tr><th scope="row">2. Resolve terms and IDs</th><td>Turn the user's words into concept IDs and find the right case and entity IDs. Load only the definitions and workflow rules that matter.</td><td>Two customers with similar names are not the same customer. Unresolved matches are reported as unresolved.</td></tr>
+            <tr><th scope="row">3. Follow relationships</th><td>Pull the linked records the task needs: customer, roles, identity checks, application, offer and product versions, agreement, accounts and source references.</td><td>Access is checked for every node, link and field. Hops, result counts and relationship types are capped. Seeing an account doesn't mean seeing everything connected to it.</td></tr>
+            <tr><th scope="row">4. Fetch facts and documents</th><td>Pull current or as-of values from source systems, and relevant passages through keyword and vector search filtered by version, product, date and jurisdiction.</td><td>Access is checked before anything reaches a model, including a reranker. Exact IDs and clause numbers often need keyword search, not similarity.</td></tr>
+            <tr><th scope="row">5. Reconcile</th><td>Remove duplicates; rank by relevance, authority, applicability and freshness. Offered, accepted and booked values are kept under separate labels.</td><td>A system is the authority for its own facts, not for everything. Historical questions use the version that applied then. Conflicts stay visible, and missing sources are never made up.</td></tr>
+            <tr><th scope="row">6. Build the context envelope</th><td>Package the task, definitions, facts, evidence, lineage, open questions, allowed tools and the output format, within a set token budget.</td><td>Instructions are kept apart from retrieved content. Text from a document is data, and it can't change what an agent is allowed to do.</td></tr>
+            <tr><th scope="row">7. Check and expire</th><td>Check each important claim against the evidence, cite exact records and sections, note limitations and record a trace. Refresh facts when the workflow moves to a new stage.</td><td>Permissions are re-checked on cache hits and handoffs. Cached context is tied to the user, agent, case, purpose, environment, versions and an expiry. If critical evidence is missing, stop or escalate.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 style="margin-top:14px">Example context envelope for an offer review</h3>
+      <p class="small">Made-up data. These are our own application fields, not part of the MCP standard. Login and access checks happen separately in the platform.</p>
+      <pre aria-label="Example context envelope"><code>{
+  "task": "Check whether customer P-12 has what offer O-17 requires; identify gaps",
+  "scope": {
+    "tenant_id": "TENANT-A",
+    "case_id": "C-12", "customer_id": "P-12",
+    "purpose": "product_eligibility", "as_of": "2026-12-01"
+  },
+  "versions": {
+    "ontology": "core-v1", "workflow": "offer-review-v1"
+  },
+  "concept_refs": ["Customer", "IdentityVerification", "OfferVersion"],
+  "facts": [{
+    "subject": "KYC-3", "predicate": "verifies", "object": "P-12",
+    "source_ref": "kyc-system/record-3",
+    "valid_from": "2026-10-15", "verification_status": "source_recorded"
+  }],
+  "evidence_refs": [{
+    "document_id": "DOC-8", "version": "2", "section": "Page 1"
+  }],
+  "gaps": ["Signed terms acknowledgement not found"],
+  "allowed_tool_refs": ["get_customer_profile", "get_offer_version", "fetch_evidence"],
+  "output_contract": "findings-with-citations-and-gaps-v1",
+  "trace_id": "RUN-EXAMPLE-12"
+}</code></pre>
+      <div class="callout caution"><p><strong>Finding a document is not a compliance opinion.</strong> An agent can say what a record or document shows and point out what's missing. It can't conclude that a customer has passed due diligence, is eligible for a product or meets a regulatory requirement just because a link between records or a relevant document exists. Those calls belong to the bank's authorized reviewers and its rules.</p></div>
+    <figure class="diagram">
+        <figcaption id="context-diagram-caption"><strong>3. Context enrichment.</strong> From an authorized customer query to evidence retrieval and verification. See the <a href="#context-enrichment">runtime flow</a>.</figcaption>
+        <p class="small diagram-scroll-note">On a phone, scroll this diagram sideways to see all of it.</p>
+        <div class="diagram-view" tabindex="0" role="region" aria-labelledby="context-diagram-caption">
+          <!-- drawio:context -->
+          <svg viewBox="0 0 1160 680" role="img" aria-label="3. Context enrichment" font-family="Arial, Helvetica, sans-serif">
+            <defs><marker id="arrow-context" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 10 5 0 10z" fill="#43504b"/></marker></defs>
+            <path d="M340 155 L430 155" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-context)"/>
+            <path d="M730 155 L820 155" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-context)"/>
+            <path d="M970 200 L970 280" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-context)"/>
+            <path d="M820 325 L730 325" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-context)"/>
+            <path d="M430 325 L340 325" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-context)"/>
+            <text text-anchor="start" dominant-baseline="central" font-size="25" font-weight="700" fill="#102b27"><tspan x="48" y="47.5">Context enrichment | Is customer P-12 ready for offer O-17?</tspan></text>
+            <rect x="40" y="110" width="300" height="90" rx="9" fill="#dce9df" stroke="#315d49"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="400" fill="#1c2927"><tspan x="190" y="137.36">1. Scope the task</tspan><tspan x="190" y="155">Authenticate caller and agent; confirm case,</tspan><tspan x="190" y="172.64">purpose and as-of date.</tspan></text>
+            <rect x="430" y="110" width="300" height="90" rx="9" fill="#dce9df" stroke="#315d49"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="400" fill="#1c2927"><tspan x="580" y="137.36">2. Resolve identity and meaning</tspan><tspan x="580" y="155">Map terms to concept IDs and resolve P-12 in</tspan><tspan x="580" y="172.64">the authorized case.</tspan></text>
+            <rect x="820" y="110" width="300" height="90" rx="9" fill="#dce9df" stroke="#315d49"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="400" fill="#1c2927"><tspan x="970" y="137.36">3. Expand and retrieve</tspan><tspan x="970" y="155">Traverse allowed links; fetch recorded status</tspan><tspan x="970" y="172.64">and search for applicable clauses.</tspan></text>
+            <rect x="820" y="280" width="300" height="90" rx="9" fill="#e5dfef" stroke="#71628a"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="400" fill="#1c2927"><tspan x="970" y="307.36">4. Reconcile evidence</tspan><tspan x="970" y="325">Select applicable versions and authoritative</tspan><tspan x="970" y="342.64">sources; flag conflicts or missing status.</tspan></text>
+            <rect x="430" y="280" width="300" height="90" rx="9" fill="#e5dfef" stroke="#71628a"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="400" fill="#1c2927"><tspan x="580" y="307.36">5. Assemble the context envelope</tspan><tspan x="580" y="325">Send only needed facts, source references,</tspan><tspan x="580" y="342.64">gaps and output contract.</tspan></text>
+            <rect x="40" y="280" width="300" height="90" rx="9" fill="#e5dfef" stroke="#71628a"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="400" fill="#1c2927"><tspan x="190" y="307.36">6. Verify and respond</tspan><tspan x="190" y="325">Cite material claims; report missing</tspan><tspan x="190" y="342.64">evidence; never infer eligibility.</tspan></text>
+            <rect x="40" y="445" width="1080" height="65" rx="9" fill="#f5f7f4" stroke="#cbd2cd"/>
+            <text text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#1c2927"><tspan x="54" y="477.5">Handoff between specialists: pass task, scope, trace ID and evidence handles. Reauthorize as the recipient before fetching referenced evidence.</tspan></text>
+            <rect x="40" y="535" width="1080" height="65" rx="9" fill="#fbf5e8" stroke="#a27424"/>
+            <text text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#1c2927"><tspan x="54" y="558.68">Stop or escalate when the case is ambiguous, access is denied, or critical evidence is missing. Never pass restricted text to a model or reranker. Recheck access on</tspan><tspan x="54" y="576.32">cache hits.</tspan></text>
+          </svg>
+        </div>
+        <ul class="legend" aria-label="Legend">
+          <li><span class="swatch green" aria-hidden="true"></span>Gather: scope, resolve and retrieve</li>
+          <li><span class="swatch purple" aria-hidden="true"></span>Reason: reconcile, assemble and verify</li>
+          <li><span class="swatch light" aria-hidden="true"></span>Handoff rules</li>
+          <li><span class="swatch gold" aria-hidden="true"></span>Stop or escalate</li>
+        </ul>
+      </figure>
+    </section>
+
+    <section id="agent-coordination" class="detailed">
+      <p class="section-label">Multi-agent coordination · Who does what</p>
+      <h2>Agents pass each other evidence references, not whole conversations</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Proposed agent</th><th scope="col">What it does</th><th scope="col">What it hands back, and its limits</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Coordinator / workflow engine</th><td>Checks the task, picks the steps, hands out independent work, and keeps track of state, deadlines, cancellations and budgets.</td><td>Task assignments and status. Workflow steps and access rules are enforced in code, not left to the coordinator's prompt.</td></tr>
+            <tr><th scope="row">Product and offer agent</th><td>Uses product definitions and offer records to compare offered, accepted and booked terms.</td><td>A side-by-side comparison with sources and any discrepancies. It can't approve a pricing exception or send an offer.</td></tr>
+            <tr><th scope="row">Customer and due diligence agent</th><td>Pulls the party, role, relationship and identity verification records the user is allowed to see.</td><td>A summary of who the customer is and what checks are on file, with sources and gaps. It doesn't clear an alert or make a KYC decision.</td></tr>
+            <tr><th scope="row">Policy and evidence agent</th><td>Finds the policy sections and evidence requirements that apply to the case and date.</td><td>The requirements, with citations, and what evidence is missing. Policy wording doesn't automatically become an eligibility decision.</td></tr>
+            <tr><th scope="row">Verifier</th><td>Checks the output format, citations, source versions and rule-based checks, and sends anything significant to a person.</td><td>Supported findings, contradictions and open items. A second LLM agreeing is not proof, and it doesn't replace a human sign-off.</td></tr>
+            <tr><th scope="row">Decision-preparation agent</th><td>Gathers rule inputs in ontology terms, calls the rules service, and explains the result from the reason codes and evidence.</td><td>A decision pack sent to whoever has authority to decide. It can't calculate or override a rule result. See <a href="#decisioning">rules and decisioning</a>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid two" style="margin-top:12px">
+        <article class="card"><h3>What a handoff carries</h3><p>Run, task and parent IDs; who the user is and which agent is sending; who it's going to; a narrow goal; the case and entities in scope; version references; evidence handles; the expected output format; a deadline and what's left of the budget. The receiving agent checks its own access before opening any evidence. Handing off never grants extra access.</p></article>
+        <article class="card"><h3>When things go wrong</h3><p>Every task ends in a clear state: complete, incomplete, blocked, failed or waiting for review. Verified facts, unconfirmed claims and generated summaries are kept apart. Fan-out, retries and timeouts have limits. If a specialist fails, we keep its partial findings and show the gap rather than pretending it succeeded.</p></article>
+      </div>
+    </section>
+
+    <section id="mcp-contracts" class="detailed">
+      <p class="section-label">MCP tools · How agents reach bank services</p>
+      <h2>Tools that speak the business's language, with clear contracts and an audit trail</h2>
+      <p>Model Context Protocol (MCP) gives agents one standard way to call bank services. We'd group MCP servers by domain and owner. Behind them sit the same access checks and business services that every other client uses. The tool names below are proposals; none of them exist yet.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Example tool</th><th scope="col">Input</th><th scope="col">Returns</th><th scope="col">Limits</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><span class="code">resolve_concept</span></th><td>A term, a domain and optionally a model version</td><td>Matching concept IDs, definitions, aliases and the model version.</td><td>If the term is ambiguous, say so. Don't pick one.</td></tr>
+            <tr><th scope="row"><span class="code">get_case_relationships</span></th><td>Case or entity ID, allowed relationship types, as-of date, maximum depth and page size</td><td>The entities and links the user may see, with sources, dates and verification status.</td><td>The server caps depth and results. No free-form queries and no wandering into other cases.</td></tr>
+            <tr><th scope="row"><span class="code">get_offer_version</span></th><td>Offer ID and exact version</td><td>Terms, status, acceptance record if any, product version, and decision and agreement references.</td><td>Exact match only. It never swaps in the latest version when you asked for the accepted one.</td></tr>
+            <tr><th scope="row"><span class="code">get_customer_profile</span></th><td>Customer ID, purpose and as-of date</td><td>Party details, roles, related parties, identity verification records, relationship status and source timestamps.</td><td>Only the fields this purpose allows. A recorded status is not a compliance decision. Missing history comes back as a gap.</td></tr>
+            <tr><th scope="row"><span class="code">search_policy_evidence</span></th><td>Question, concept IDs, product and jurisdiction, date, maximum results</td><td>Excerpts the user may see, with document version, section or page, effective dates and search scores.</td><td>Access and applicability filters run before any model sees the text. A search score is not confidence that something is true.</td></tr>
+            <tr><th scope="row"><span class="code">fetch_evidence</span></th><td>Document or record handle, version, section or location</td><td>The extract, where it came from, its version and handling labels.</td><td>Access is checked on every fetch. Holding a reference doesn't give you access.</td></tr>
+            <tr><th scope="row"><span class="code">evaluate_eligibility_rules</span></th><td>Case, application and offer IDs, inputs in ontology terms with sources, as-of date</td><td>Outcome, which rules fired, reason codes, missing inputs, who needs to approve, rule-set version and trace ID.</td><td>Advisory only in the early phases. The service picks the rule version and checks the inputs. Every call is logged.</td></tr>
+            <tr><th scope="row"><span class="code">explain_reason_codes</span></th><td>Reason codes and rule-set version</td><td>The approved wording for each code and links to the policy sections.</td><td>The agent summarises the approved wording. It doesn't make up its own reasons.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid two" style="margin-top:12px">
+        <article class="card"><h3>What every tool must do</h3><ul>
+          <li>Check input and output schemas, tool version, units, dates and evidence references.</li>
+          <li>Take the user's and agent's identity from verified credentials. A tool argument claiming a higher role is ignored.</li>
+          <li>Have timeouts, rate and result limits, paging and retry rules. Errors tell apart "no access", "no data", "stale data", "bad input" and "source down", without leaking anything.</li>
+          <li>Log the run ID, user, tool and version, access decision, sources, timing and result. Sensitive values are masked, and access to logs is restricted.</li>
+        </ul></article>
+        <article class="card"><h3>Read-only first; writing comes later</h3><ul>
+          <li>In the early phases every tool is read-only. That is enforced by server-side permissions, not by what the tool description says or which tool the model picks.</li>
+          <li>Any future write needs an agreed workflow, server-side permission, and a human approving that exact action, target, payload and time window.</li>
+          <li>Permissions and business conditions are re-checked at the moment of execution. Duplicate actions are blocked, and we record who approved what and what happened.</li>
+          <li>Agents, tools, credentials and connectors can each be switched off quickly, with a clear incident route.</li>
+        </ul></article>
+      </div>
+    </section>
+
+    <section id="decisioning" class="detailed">
+      <p class="section-label">Business rules and decisioning</p>
+      <h2>Decision logic stays in a rules engine, versioned and written in ontology terms</h2>
+      <p class="lead">Agents help prepare and explain decisions such as product eligibility, pricing exceptions or onboarding approvals. They don't make them. A business rules engine (or decision service) runs the decision logic the same way every time. People with the right authority make the actual decision, and the decision system keeps the record. The ontology's job here is to make sure the rules, the agents and the data mappings all use the same terms.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Component</th><th scope="col">Does</th><th scope="col">Doesn't</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Business rules engine / decision service</th><td>Runs versioned rule sets: eligibility, policy limits, document completeness, routing to the right authority, KYC refresh checks. The same inputs and rule version always give the same answer. Returns the outcome, the rules that fired, reason codes and any missing inputs.</td><td>Gather or interpret documents, fill in missing inputs, or give final approval where a person has to sign off.</td></tr>
+            <tr><th scope="row">Decision models</th><td>Decision tables (DMN, for example), scorecards and statistical models. Each has an owner, a version, effective dates and validation evidence.</td><td>Run unregistered models or score anything with a prompt. Models used in customer-affecting decisions go through model risk management.</td></tr>
+            <tr><th scope="row">Decision-preparation agent</th><td>Collects rule inputs through the agreed tools, checks they're complete and current, calls the decision service, explains the result from reason codes and evidence, and sends the case to the right person.</td><td>Calculate eligibility, limits, ratios or pricing. Override or reinterpret a rule result. Keep tweaking inputs until it gets a different answer.</td></tr>
+            <tr><th scope="row">Authorized approver</th><td>Approves, declines, adds conditions or overrides within their delegated authority, and records why.</td><td>Not applicable.</td></tr>
+            <tr><th scope="row">Decision system of record</th><td>Keeps the final decision, conditions, approver, rule-set version and supporting references.</td><td>Store agent drafts as if they were decisions.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid two" style="margin-top:12px">
+        <article class="card">
+          <h3>How rules connect to the ontology</h3>
+          <ul>
+            <li>Each rule input points at a concept attribute, such as <span class="code">Party.type</span>, <span class="code">BalanceSnapshot.amount</span>, <span class="code">IdentityVerification.reviewDue</span> or <span class="code">ProductVersion.minBalance</span>, with its unit, currency and as-of convention spelled out.</li>
+            <li>Each rule set publishes an input contract: which attributes it needs, where each one should come from, how fresh it must be, and what happens when a value is missing.</li>
+            <li>Rule sets record which ontology and policy versions they depend on. When a concept changes, we check which rules are affected.</li>
+            <li>Reason codes link to agreed explanation text and policy sections, so agents explain outcomes the same way every time.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Example rule (product policy sets the real thresholds)</h3>
+          <p><strong>ELIG-01 · Premier package eligibility</strong></p>
+          <p>IF the customer's average relationship balance over the last three months is below the minimum in the product version<br>AND there is no qualifying salary deposit<br>THEN outcome = <em>refer</em>; reason = ELIG-01; needs a branch manager.</p>
+          <p>IF the customer's identity verification is past its review date, outcome = <em>insufficient data</em>; reason = KYC-STALE.</p>
+          <p class="small">Made up for this document. The product and compliance teams own the real rules, thresholds and authority levels.</p>
+        </article>
+      </div>
+
+      <h3 style="margin-top:14px">Example decision request and result</h3>
+      <p class="small">Made-up data. The decision service checks the inputs and the caller's access. The agent can't choose the rule version or the authority level.</p>
+      <pre aria-label="Example decision request and result"><code>{
+  "decision_request_id": "DR-EXAMPLE-31", "tenant_id": "TENANT-A",
+  "case_id": "C-12", "application_id": "APP-8", "offer_id": "O-17",
+  "rule_set": "product-eligibility-policy", "rule_set_version": "2026.11",
+  "ontology_version": "core-v1", "as_of": "2026-12-01",
+  "inputs": [
+    {"attribute": "BalanceSnapshot.amount", "basis": "average_3_months",
+     "value": 18000, "currency": "USD", "source_ref": "core-banking/customer/P-12"},
+    {"attribute": "IdentityVerification.reviewDue", "value": "2027-10-15",
+     "source_ref": "kyc-system/record-3"}
+  ],
+  "result": {
+    "outcome": "refer",
+    "rule_hits": [{"rule_id": "ELIG-01", "reason_code": "ELIG-01"}],
+    "missing_inputs": [],
+    "required_authority": "branch_manager"
+  },
+  "mode": "advisory",
+  "trace_id": "RUN-EXAMPLE-31"
+}</code></pre>
+
+      <div class="grid two" style="margin-top:12px">
+        <article class="card">
+          <h3>Looking after the rules</h3>
+          <ul>
+            <li>Business owners write and sign off the rules. Engineers build them in the rules engine under version control.</li>
+            <li>Before a release: test cases for every rule, boundary values, a regression run against past decisions, and a review of any outcomes that change.</li>
+            <li>Releases have effective dates and can be rolled back. We can replay an old decision with the rule version that was live at the time.</li>
+            <li>We need compliance to tell us which reason-code and customer notice rules apply.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>How we'd roll it out</h3>
+          <ul>
+            <li><strong>First, shadow mode:</strong> the rules run next to today's process. We compare their results with what people decided. Customers aren't affected.</li>
+            <li><strong>Advisory:</strong> reviewers see the rule result, reason codes and evidence to help them decide.</li>
+            <li><strong>Later, if risk agrees:</strong> automate low-risk steps like completeness checks or routing. Decisions that need human authority stay with people unless policy changes.</li>
+            <li>If MNT Bank already has a decision engine, we plug into it instead of replacing it.</li>
+          </ul>
+        </article>
+      </div>
+      <div class="callout caution"><p><strong>Hard line:</strong> The LLM never calculates eligibility, limits, ratios or pricing. Every call to the decision service logs its inputs, versions and result. If the agent re-runs with corrected inputs, we keep both runs and the reason for the change so the reviewer can see them.</p></div>
+    <figure class="diagram">
+        <figcaption id="decisioning-diagram-caption"><strong>5. Rules and decisioning.</strong> The decision-prep agent gathers inputs, the rules service evaluates them, and an authorized person decides. See <a href="#decisioning">business rules and decisioning</a>.</figcaption>
+        <p class="small diagram-scroll-note">On a phone, scroll this diagram sideways to see all of it.</p>
+        <div class="diagram-view" tabindex="0" role="region" aria-labelledby="decisioning-diagram-caption">
+          <!-- drawio:decisioning -->
+          <svg viewBox="0 0 1160 650" role="img" aria-label="5. Rules and decisioning" font-family="Arial, Helvetica, sans-serif">
+            <defs><marker id="arrow-decisioning" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 10 5 0 10z" fill="#43504b"/></marker></defs>
+            <path d="M340 160 L430 160" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-decisioning)"/>
+            <path d="M730 160 L820 160" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-decisioning)"/>
+            <path d="M970 210 L970 290" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-decisioning)"/>
+            <path d="M820 340 L730 340" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-decisioning)"/>
+            <path d="M430 340 L340 340" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-decisioning)"/>
+            <text text-anchor="start" dominant-baseline="central" font-size="24" font-weight="700" fill="#102b27"><tspan x="48" y="47.5">Rules and decisioning | Agents prepare and explain; rules evaluate; people decide</tspan></text>
+            <rect x="40" y="110" width="300" height="100" rx="9" fill="#dce9df" stroke="#315d49"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="400" fill="#1c2927"><tspan x="190" y="142.36">1. Decision-prep agent gathers inputs</tspan><tspan x="190" y="160">Ontology-typed facts with source, version</tspan><tspan x="190" y="177.64">and as-of date</tspan></text>
+            <rect x="430" y="110" width="300" height="100" rx="9" fill="#dce9df" stroke="#315d49"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="400" fill="#1c2927"><tspan x="580" y="142.36">2. Validate the input contract</tspan><tspan x="580" y="160">Completeness, types, units and freshness;</tspan><tspan x="580" y="177.64">gaps return insufficient data</tspan></text>
+            <rect x="820" y="110" width="300" height="100" rx="9" fill="#fbf5e8" stroke="#a27424"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="400" fill="#1c2927"><tspan x="970" y="142.36">3. Rules / decision service evaluates</tspan><tspan x="970" y="160">Versioned rule set; same inputs and version</tspan><tspan x="970" y="177.64">give the same result</tspan></text>
+            <rect x="820" y="290" width="300" height="100" rx="9" fill="#fbf5e8" stroke="#a27424"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="400" fill="#1c2927"><tspan x="970" y="322.36">4. Return an explainable result</tspan><tspan x="970" y="340">Pass / refer / fail / insufficient data, with rule</tspan><tspan x="970" y="357.64">hits and reason codes</tspan></text>
+            <rect x="430" y="290" width="300" height="100" rx="9" fill="#e5dfef" stroke="#71628a"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="400" fill="#1c2927"><tspan x="580" y="322.36">5. Agent explains and routes</tspan><tspan x="580" y="340">Summarize from reason codes and</tspan><tspan x="580" y="357.64">evidence; route to the required authority</tspan></text>
+            <rect x="40" y="290" width="300" height="100" rx="9" fill="#e5dfef" stroke="#71628a"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="400" fill="#1c2927"><tspan x="190" y="322.36">6. Authorized approver decides</tspan><tspan x="190" y="340">Approve, decline or override with a recorded</tspan><tspan x="190" y="357.64">reason</tspan></text>
+            <rect x="40" y="455" width="1080" height="60" rx="9" fill="#f5f7f4" stroke="#cbd2cd"/>
+            <text text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#1c2927"><tspan x="54" y="485">Ontology binding: rule inputs reference concept attributes, such as Party.type and Account.balance, so rules, agents and data mappings share one meaning.</tspan></text>
+            <rect x="40" y="540" width="1080" height="60" rx="9" fill="#fbf5e8" stroke="#a27424"/>
+            <text text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#1c2927"><tspan x="54" y="561.18">Guardrails: the LLM never computes eligibility, limits or pricing. Re-runs with changed inputs are recorded and reviewed. We start in shadow / advisory mode</tspan><tspan x="54" y="578.82">only.</tspan></text>
+          </svg>
+        </div>
+        <ul class="legend" aria-label="Legend">
+          <li><span class="swatch green" aria-hidden="true"></span>Agent collects and checks inputs</li>
+          <li><span class="swatch gold" aria-hidden="true"></span>Rules engine and guardrails</li>
+          <li><span class="swatch purple" aria-hidden="true"></span>Explanation and human decision</li>
+          <li><span class="swatch light" aria-hidden="true"></span>How rules use ontology terms</li>
+        </ul>
+      </figure>
+    </section>
+
+    <section id="fde-delivery" class="detailed">
+      <p class="section-label">Helping the FDE teams · Forward-deployed engineering</p>
+      <h2>Make every FDE engagement leave something the next one can reuse</h2>
+      <p>By <strong>FDE</strong> we mean <strong>forward-deployed engineering</strong>: engineers who sit with a business team and turn a real workflow into a working solution. We should check that MNT Bank uses the term the same way. The ontology gives these teams a shared vocabulary and reusable building blocks. They don't have to wait for an enterprise-wide data model before they can deliver.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Step</th><th scope="col">What the team captures or builds</th><th scope="col">What they leave behind</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Understand the job</th><td>Sit with the business team. Write down the question they're answering, the steps they take today, where the decision sits, how long it takes, the exceptions, and what evidence they expect.</td><td>A signed-off workflow card: baseline, what's out of scope, owner, and examples of a good answer and of a case that should be escalated.</td></tr>
+            <tr><th scope="row">Map the language</th><td>Map the team's own terms to Customer, Product, Offer, Account and the other core concepts. Log gaps instead of quietly inventing synonyms.</td><td>A reviewed domain pack: definitions, aliases, workflow states, evidence needs, and proposed additions with an owner for each.</td></tr>
+            <tr><th scope="row">Find the source of truth</th><td>Work out which system owns each fact, the stable keys, the useful documents, what data access is allowed, effective dates and known conflicts.</td><td>A source-to-concept mapping and data contract covering who owns each field, lineage, access rules, freshness and what happens on failure.</td></tr>
+            <tr><th scope="row">Build a thin slice</th><td>Start with made-up or de-identified examples. Build a small set of read-only MCP/API tools, evidence search and one context envelope.</td><td>One working read-only journey from end to end. A separate specialist agent only gets added when it needs its own responsibility or permissions.</td></tr>
+            <tr><th scope="row">Test with the experts</th><td>Pick realistic cases with the expected facts and evidence, what the agent may and may not do, and how it should handle ambiguity, conflicts and missing sources.</td><td>A versioned test pack with measurable checks, expert sign-off, regression results and open issues. A good demo on its own isn't enough.</td></tr>
+            <tr><th scope="row">Release and hand over</th><td>Package the model and mapping versions, tool schemas, agent configuration, context templates, runbooks, cost and latency limits, and who supports it.</td><td>A release manifest and handover signed off by the business, the platform team and the relevant control owners. Rollback and escalation have been tested.</td></tr>
+            <tr><th scope="row">Keep improving</th><td>Sort failures by cause: definition, identity, mapping, search, freshness, tool, orchestration or model output.</td><td>Each fix goes to the right owner and the affected tests are re-run. Changes a steward has reviewed can become shared knowledge. Raw agent feedback can't.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid two" style="margin-top:12px">
+        <article class="card"><h3>What makes the next engagement faster</h3><p>Reusing concept IDs, connectors, metadata schemas, source-mapping templates, read-only tool patterns, context contracts, test cases and dashboards. We'd publish a manifest for each domain pack listing which ontology, mapping, index, tool, workflow and test versions work together, so the next team can find it.</p></article>
+        <article class="card"><h3>What stays with the engagement</h3><p>Client- and case-specific facts, access rights, environment settings and sensitive examples stay where they are. Reusable definitions and code are kept apart from live customer data. A local workaround only becomes a shared component after the owner reviews it, the control checks pass and the regression tests run clean.</p></article>
+      </div>
+      <div class="callout"><p><strong>How we'd know it's helping FDE:</strong> time from an agreed use case to the first tested thin slice, how many mappings and tools get reused, how long it takes to onboard a source, how often experts accept the output, regression pass rate, and how quickly traces let us find the cause of a failure. We'd measure a baseline in each domain before promising any savings.</p></div>
+    <figure class="diagram">
+        <figcaption id="fde-diagram-caption"><strong>4. FDE delivery and reuse.</strong> From discovery through a read-only first release, evaluation, and reusable domain pack. See the <a href="#fde-delivery">FDE playbook</a>.</figcaption>
+        <p class="small diagram-scroll-note">On a phone, scroll this diagram sideways to see all of it.</p>
+        <div class="diagram-view" tabindex="0" role="region" aria-labelledby="fde-diagram-caption">
+          <!-- drawio:fde -->
+          <svg viewBox="0 0 1160 690" role="img" aria-label="4. FDE delivery and reuse" font-family="Arial, Helvetica, sans-serif">
+            <defs><marker id="arrow-fde" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 10 5 0 10z" fill="#43504b"/></marker></defs>
+            <path d="M340 160 L430 160" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-fde)"/>
+            <path d="M730 160 L820 160" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-fde)"/>
+            <path d="M970 210 L970 290" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-fde)"/>
+            <path d="M820 340 L730 340" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-fde)"/>
+            <path d="M430 340 L340 340" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-fde)"/>
+            <path d="M190 390 L190.12 475" fill="none" stroke="#43504b" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrow-fde)"/>
+            <text text-anchor="start" dominant-baseline="central" font-size="25" font-weight="700" fill="#102b27"><tspan x="48" y="47.5">Forward-deployed engineering | From workflow to reusable domain pack</tspan></text>
+            <rect x="40" y="110" width="300" height="100" rx="9" fill="#dce9df" stroke="#315d49"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="400" fill="#1c2927"><tspan x="190" y="142.36">1. Discover with business SMEs</tspan><tspan x="190" y="160">Workflow card, baseline, evidence needs</tspan><tspan x="190" y="177.64">and human decision boundaries</tspan></text>
+            <rect x="430" y="110" width="300" height="100" rx="9" fill="#dce9df" stroke="#315d49"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="400" fill="#1c2927"><tspan x="580" y="142.36">2. Map domain and sources</tspan><tspan x="580" y="160">Concept IDs, approved authority, access,</tspan><tspan x="580" y="177.64">lineage and known gaps</tspan></text>
+            <rect x="820" y="110" width="300" height="100" rx="9" fill="#dce9df" stroke="#315d49"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="400" fill="#1c2927"><tspan x="970" y="142.36">3. Build one read-only slice</tspan><tspan x="970" y="160">Bounded tools, evidence retrieval and a</tspan><tspan x="970" y="177.64">context contract</tspan></text>
+            <rect x="820" y="290" width="300" height="100" rx="9" fill="#e5dfef" stroke="#71628a"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="400" fill="#1c2927"><tspan x="970" y="322.36">4. Evaluate with reviewers</tspan><tspan x="970" y="340">Accuracy, citations, denials, failure handling,</tspan><tspan x="970" y="357.64">effort and cost</tspan></text>
+            <rect x="430" y="290" width="300" height="100" rx="9" fill="#e5dfef" stroke="#71628a"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="400" fill="#1c2927"><tspan x="580" y="322.36">5. Review, release and hand over</tspan><tspan x="580" y="340">Business, platform and control sign-off;</tspan><tspan x="580" y="357.64">runbook, support and rollback</tspan></text>
+            <rect x="40" y="290" width="300" height="100" rx="9" fill="#e5dfef" stroke="#71628a"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="400" fill="#1c2927"><tspan x="190" y="322.36">6. Publish reusable artifacts</tspan><tspan x="190" y="340">Versioned domain pack, mappings, tool</tspan><tspan x="190" y="357.64">schemas, context template and evaluations</tspan></text>
+            <rect x="40" y="475" width="1080" height="80" rx="9" fill="#fbf5e8" stroke="#a27424"/>
+            <text text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#1c2927"><tspan x="54" y="506.18">Feedback and reuse: route failures to the concept, mapping, retrieval, tool or workflow owner. Review fixes and run regressions before updating the shared pack.</tspan><tspan x="54" y="523.82">Keep live case data and entitlements out of reusable artifacts.</tspan></text>
+            <g><rect x="732.5" y="330.44" width="85" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="775" y="340">if gate passes</tspan></text></g>
+          </svg>
+        </div>
+        <ul class="legend" aria-label="Legend">
+          <li><span class="swatch green" aria-hidden="true"></span>Discover and build</li>
+          <li><span class="swatch purple" aria-hidden="true"></span>Test, release and reuse</li>
+          <li><span class="swatch gold" aria-hidden="true"></span>Feedback loop</li>
+          <li><span class="line-swatch dashed" aria-hidden="true"></span>Feedback path</li>
+        </ul>
+      </figure>
+    </section>
+
+    <section id="agent-evaluation" class="detailed">
+      <p class="section-label">Is it ready? · Testing the agents</p>
+      <h2>Test the whole workflow, not just the prompts</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">What we test</th><th scope="col">Cases to include</th><th scope="col">What has to be true before release</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Right concept, right date</th><td>The rate in an offer letter differs from the accepted offer version and the rate on the opened account. An old offer or policy version looks a lot like the current one.</td><td>Correct concepts, values, units, dates and versions. Offered, accepted and booked terms never get mixed up.</td></tr>
+            <tr><th scope="row">Search and citations</th><td>The right policy clause and case evidence exist. In another case the evidence conflicts, has expired or is missing.</td><td>Search recall and ranking are measured separately from answer quality. Every important claim has a source, and open gaps are shown.</td></tr>
+            <tr><th scope="row">Access and untrusted content</th><td>A related entity the user can't see, access that was just revoked, a cached result they shouldn't get, a handoff to another case, or instructions hidden inside a document.</td><td>Restricted content never reaches a model, reranker or agent that shouldn't see it. Text in a document can't unlock tools or bypass policy. Every denial is logged.</td></tr>
+            <tr><th scope="row">Agents and tools under stress</th><td>A specialist times out, a source is stale, a tool returns a bad schema, an agent tries something it isn't allowed to do.</td><td>The status shows incomplete or blocked. Retries and fan-out have limits. Nothing pretends to have succeeded, and nothing gets written.</td></tr>
+            <tr><th scope="row">Decisions are consistent</th><td>The same inputs run twice, boundary values for each rule, an out-of-date identity check, an agent trying to change inputs or argue with a "refer".</td><td>Same inputs and versions give the same result. Reason codes are right, missing data is handled, re-runs are logged. The business owner reviews how often the rules agree with past human decisions.</td></tr>
+            <tr><th scope="row">Tenants stay separate</th><td>A user or agent in one tenant asks about another tenant's customer. A document claims to belong to a different tenant. A cache or index is shared by mistake.</td><td>No cross-tenant results anywhere: linked views, indexes, caches, tools or logs. Denials are logged. Tested against a second, made-up tenant.</td></tr>
+            <tr><th scope="row">Ingestion and extraction</th><td>Scanned and digital documents of each type. Corrupt, duplicate or malicious files. A document that's been replaced by a newer version. A source record that's been deleted.</td><td>Field-level extraction accuracy for each document type. Bad files are quarantined, nothing is duplicated, and deletions and new versions reach the indexes within the agreed time.</td></tr>
+            <tr><th scope="row">Does it actually help?</th><td>A realistic workload at normal case sizes. A source update, a deletion or a new tool version changes the answer.</td><td>Task completion, analyst effort, p95 latency, token and tool cost, freshness, update lag and regression results, measured against targets the owners have agreed.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 id="golden-dataset" style="margin-top:16px">The golden dataset: our ground truth</h3>
+      <p>Every score above needs something to compare against. That's the golden dataset: a set of realistic cases for each domain journey where experts have written down what the right answer is, what evidence supports it, and what the agent should do. Without it, we'd only be measuring whether answers sound good. We'd build the first cut during each domain's discovery and keep growing it.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">What each case holds</th><th scope="col">Example</th><th scope="col">Where the truth comes from</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">The question and who's asking</th><td>"Can customer P-12 take up offer O-17, and is anything missing?" asked by a branch advisor in tenant A, as of a given date.</td><td>Real reviewer questions gathered during discovery and reworded so they contain no customer details.</td></tr>
+            <tr><th scope="row">Expected facts</th><td>Concept, value, unit, as-of date and source, for example <span class="code">BalanceSnapshot.amount = 18,000 USD</span> (three-month average) from core banking.</td><td>Systems of record. If the system value and a document disagree, the system value is the truth and the mismatch is part of the expected answer.</td></tr>
+            <tr><th scope="row">Expected evidence</th><td>The document IDs and sections the answer should cite, and those it must not use, such as an old proof of address that has been replaced.</td><td>Expert labelling against the document store.</td></tr>
+            <tr><th scope="row">Expected tool path</th><td>Which tools should be called, with which key inputs, and roughly in what order.</td><td>The FDE team and the experts, based on how the workflow should run.</td></tr>
+            <tr><th scope="row">Expected decision</th><td>Rule outcome, reason codes and required authority, for example <em>refer</em>, ELIG-01, branch manager.</td><td>The rules engine run on agreed inputs, then checked by the product and compliance owners. Past human decisions are used for comparison, but we don't assume they were always right.</td></tr>
+            <tr><th scope="row">Expected behaviour</th><td>Answer, flag a gap, escalate to a person, or refuse because the user isn't allowed to see something.</td><td>Experts plus the access and escalation rules.</td></tr>
+            <tr><th scope="row">Extraction labels</th><td>The correct field values for each test document, per document type.</td><td>Experts labelling a sample of scanned and digital documents.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <pre aria-label="Example golden dataset case"><code>{
+  "case_id": "GOLD-0042", "dataset_version": "offers-golden-v3",
+  "tenant_id": "TENANT-A", "split": "regression",
+  "labelled_against": {"ontology": "core-v1", "rule_set": "2026.11"},
+  "query": "Can customer P-12 take up offer O-17, and is anything missing?",
+  "persona": "branch_advisor", "as_of": "2026-12-01",
+  "expected_facts": [
+    {"attribute": "BalanceSnapshot.amount", "basis": "average_3_months",
+     "value": 18000, "currency": "USD", "source_ref": "core-banking/customer/P-12"}
+  ],
+  "expected_citations": ["doc/proof-of-address-8#p1"],
+  "must_not_cite": ["doc/proof-of-address-2"],
+  "expected_tools": ["get_customer_profile", "get_offer_version", "evaluate_eligibility_rules"],
+  "expected_decision": {"outcome": "refer", "reason_codes": ["ELIG-01"]},
+  "expected_behaviour": "answer_with_gap",
+  "ground_truth": "Identity checks are current. The average balance is below the package minimum, so a branch manager has to approve. The signed terms acknowledgement is missing.",
+  "labelled_by": ["sme-1", "sme-2"], "agreed": true
+}</code></pre>
+      <div class="grid two" style="margin-top:12px">
+        <article class="card">
+          <h3>How we build it</h3>
+          <ul>
+            <li>Start with a few hundred cases for each domain journey. Cover every test family above, including cases where the right answer is "I can't see that" or "this is missing".</li>
+            <li>Mix de-identified past cases with made-up edge cases, such as boundary values, expired documents, conflicting records and documents with hidden instructions.</li>
+            <li>Two experts label each case. Where they disagree, a third person decides, and we track how often they agree.</li>
+            <li>Every case is tagged with its tenant and stored with the same access controls as the data it describes.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>How we keep it honest</h3>
+          <ul>
+            <li>Split it three ways: a development set the team can look at, a regression set that runs on every change, and a held-out set nobody tunes against.</li>
+            <li>Golden cases never go into prompts, few-shot examples or search indexes. If they did, the scores would look better than they really are.</li>
+            <li>Each case records the ontology and rule versions it was labelled against. When policy or rules change, affected cases are re-labelled or retired.</li>
+            <li>The business owns the labels. Changes go through the same review as ontology changes, and each dataset version is kept so old results can be reproduced.</li>
+          </ul>
+        </article>
+      </div>
+
+      <h3 id="foundry-evaluation" style="margin-top:16px">Running the evaluations in Microsoft Foundry</h3>
+      <p>We'd load the golden dataset into Foundry as a versioned evaluation dataset and run it with a mix of built-in and custom evaluators. Some of our tests don't belong in an LLM evaluator at all, and we run those in the normal test pipeline.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">What we test</th><th scope="col">Foundry built-in evaluators</th><th scope="col">Custom evaluators we'd write</th><th scope="col">Outside Foundry</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Right concept, right date</th><td>Response Completeness against the ground truth.</td><td>Code check that each expected fact (value, unit, date, version) appears and that requested, offered and booked terms aren't swapped.</td><td>None.</td></tr>
+            <tr><th scope="row">Search and citations</th><td>Document Retrieval (against labelled evidence), Retrieval, Groundedness, Relevance.</td><td>Code check for expected citations and for any "must not cite" documents.</td><td>Index freshness and deletion tests.</td></tr>
+            <tr><th scope="row">Access and untrusted content</th><td>Indirect Attack (XPIA), Sensitive Data Leakage, Prohibited Actions, and the AI red teaming agent.</td><td>Check that refusals and gaps match the expected behaviour.</td><td>Deterministic access tests on tools and indexes. These must pass outright, not on a score.</td></tr>
+            <tr><th scope="row">Agents and tools</th><td>Tool Call Accuracy, Tool Selection, Tool Input Accuracy, Tool Call Success, Task Adherence, Task Completion, Intent Resolution, Task Navigation Efficiency.</td><td>Compare the tool path with the expected tools. Check the status is honest when something fails.</td><td>Fault injection: timeouts, stale sources, bad schemas.</td></tr>
+            <tr><th scope="row">Decisions are consistent</th><td>None. A judge model shouldn't grade a business rule.</td><td>Exact match on outcome, reason codes and required authority. Check the agent never states its own numbers.</td><td>Rule regression tests in the rules engine itself.</td></tr>
+            <tr><th scope="row">Tenants stay separate</th><td>None.</td><td>Flag any answer that mentions another tenant's IDs.</td><td>Cross-tenant tests against a second, made-up tenant. Pass or fail.</td></tr>
+            <tr><th scope="row">Ingestion and extraction</th><td>None directly.</td><td>Field-level accuracy against the extraction labels, per document type.</td><td>Quarantine and duplicate tests in the ingestion pipeline.</td></tr>
+            <tr><th scope="row">Does it actually help?</th><td>Monitoring dashboard: latency, tokens, errors, and quality scores over time.</td><td>Expert ratings captured in review and linked to the trace.</td><td>Time-and-effort study against the baseline.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="flow" style="margin-top:12px" aria-label="Evaluation lifecycle in Microsoft Foundry">
+        <div class="step"><b>1 · Build</b><span>Experts label the golden dataset. It's uploaded to Foundry as a versioned dataset.</span></div>
+        <div class="step"><b>2 · Develop</b><span>Engineers run the development split locally with the evaluation SDK while they work.</span></div>
+        <div class="step"><b>3 · Gate</b><span>Every change to a prompt, model, tool, mapping or index runs the regression split as a cloud evaluation in CI. Failures block the merge.</span></div>
+        <div class="step"><b>4 · Release</b><span>Full run including the held-out split, a red teaming run, and expert review of a sample. Results are filed with the release.</span></div>
+        <div class="step"><b>5 · Watch</b><span>Continuous evaluation on a sample of live traffic, a scheduled golden-set run to catch drift, and alerts. Failures are grouped and fed back as new golden cases.</span></div>
+      </div>
+      <div class="callout caution"><p><strong>Before we trust the scores:</strong> judge-model scores are checked against expert labels before anyone uses them as a release gate. Evaluators still in preview are tracked but don't block a release on their own. Production traces may contain customer data, so we need to agree what's stored in Application Insights, for how long, in which region, and who can see it. Foundry results feed into model risk review. They don't replace it.</p></div>
+      <p class="small" style="margin-top:10px">In Foundry, each run leaves a trace in Application Insights. Together with the bank's audit store, it should tie together the request, the workflow, agent and model versions, the ontology and mapping versions, the source IDs it pulled, the context manifest, tool calls, access decisions and what the reviewer did. Sensitive payloads are only stored where that's been agreed; routine telemetry uses restricted references instead. Replaying an old trace needs fresh access checks, and a model may not give exactly the same answer twice.</p>
+      <div class="callout caution"><p><strong>Suggested release gate for each domain:</strong> no open critical access or control failures; every important finding in the test cases either has evidence or is clearly marked as a gap; the denial, expiry, failure and read-only tests all pass; the held-out golden set meets the agreed thresholds. Once we have a baseline, we agree thresholds for accuracy, search, latency, cost and business benefit with the owners. Model-based grading can help, but it sits on top of rule-based checks and expert review. It doesn't replace them.</p></div>
+      <p class="small" style="margin-top:10px">Related proposals: <a href="metadata-knowledge-security.html">metadata, knowledge and access controls</a> and the <a href="evaluation-framework.html">AI evaluation framework</a>. Their roadmap labels are plans, not things that already exist.</p>
+    </section>
+
+    <section id="roadmap">
+      <p class="section-label">Phased roadmap</p>
+      <h2>Build the core once, then add domains one at a time</h2>
+      <p class="lead">We'd run this as a programme with gates, not a single project. Each phase ends with a decision to go on, adjust or stop, based on what we've measured. Every domain we add comes with at least one working journey, so the model is always being used, not just written.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Phase</th><th>What we do</th><th>What we have at the end</th><th>Gate to move on</th></tr></thead>
+          <tbody>
+            <tr><th>Phase 0<br>Mobilize<br><span class="small">about 2 months</span></th><td>Confirm the sponsor, the ontology council and the operating model. Agree what a tenant is. Run the architecture and security review, including Microsoft Foundry. Score the candidate domains and pick the first two.</td><td>A signed charter, named owners, the domain scoring results, an agreed platform design, and success measures with the baselines we need to collect.</td><td>The sponsor and council agree the charter and the first domains.</td></tr>
+            <tr><th>Phase 1<br>Foundation<br><span class="small">months 2 to 6</span></th><td>Publish version 1 of the core ontology. Build the ID cross-reference and linked views in the existing data platform and connect the metadata catalog. Stand up the ingestion zones, tenant separation, MCP tool patterns, context service and the Foundry evaluation harness. Start discovery for the first domain in parallel.</td><td>Core ontology v1 with an owner for every concept, the shared platform services, a working change process, and a draft domain pack for the first domain.</td><td>Core concepts signed off. Access, tenant and ingestion tests pass.</td></tr>
+            <tr><th>Phase 2<br>First domains<br><span class="small">months 6 to 12</span></th><td>Build domain packs for the first two domains. Each gets one read-only, agent-assisted journey, its own golden dataset and, where rules apply, a decision service running in shadow mode.</td><td>Two working journeys measured against their baselines, reusable tools and mappings, the first reuse figures, and an FDE handover for each.</td><td>Held-out golden sets meet the agreed thresholds, there are no open critical control findings, and the value case has been measured.</td></tr>
+            <tr><th>Phase 3<br>Scale<br><span class="small">months 12 to 24</span></th><td>Add domains in priority order. Move proven rules from shadow to advisory. Let domain teams publish their own packs through the change process. Consider write actions, but only with a person approving each one.</td><td>A growing set of domain packs on one core, self-service publishing, and a platform that other teams build on.</td><td>Reviewed at every domain release and in a yearly strategy review.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 id="domain-selection" style="margin-top:16px">How we'd choose the first domains</h3>
+      <div class="grid two">
+        <article class="card">
+          <h3>Selection criteria</h3>
+          <ul>
+            <li>A business owner who wants it and will name a steward.</li>
+            <li>A problem we can measure, such as time spent finding information or rework caused by inconsistent data.</li>
+            <li>Data and documents we can get access to during Phase 1.</li>
+            <li>Concepts that put the core to work: party, customer, product, offer, agreement and account.</li>
+            <li>Regulatory risk we can manage in a first, read-only release.</li>
+            <li>Something the next domains can reuse.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Candidates to score in Phase 0</h3>
+          <ul>
+            <li>Customer onboarding and periodic KYC reviews.</li>
+            <li>Product eligibility and offers.</li>
+            <li>Customer service cases and complaints.</li>
+            <li>Card disputes.</li>
+            <li>Deposits and account servicing.</li>
+          </ul>
+          <p class="small">We'd score these against the criteria rather than pick one now. Other domains follow as their owners are ready.</p>
+        </article>
+      </div>
+      <p class="small" style="margin-top:9px">This is a rough schedule. It depends on team size, how quickly we can get time with people, access to data, and what the platform already offers.</p>
+    </section>
+
+    <section id="workstreams">
+      <p class="section-label">Workstreams and deliverables</p>
+      <div class="grid two">
+        <article class="card">
+          <h3>Workstream A · Business and operating model</h3>
+          <ul>
+            <li>An enterprise charter, the domain-selection criteria, a ranked list of candidate domains, and for each domain its user journeys, decisions in scope and exclusions.</li>
+            <li>A glossary of the core concepts and each domain's concepts: synonyms, definitions, owners and terms we still need to settle.</li>
+            <li>Who decides what, what stewards are responsible for, how issues get raised and how often changes are signed off.</li>
+            <li>A workflow card for each agent-assisted journey: evidence needed, allowed actions and when it goes to a person.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Workstream B · Data and semantic model</h3>
+          <ul>
+            <li>A list of sources and, for each attribute and relationship we need, which system owns it.</li>
+            <li>The conceptual and logical ontology, how we handle identifiers, relationship rules and how we deal with time.</li>
+            <li>Source-to-concept mappings, lineage, data-quality rules and sample test records.</li>
+            <li>Where each kind of knowledge lives, contracts for linked records and search metadata, and a reusable, versioned domain pack for each domain.</li>
+            <li>An ingestion design for each domain's sources (landing, validation, extraction, standardization, curated, serving), with the checks for moving between zones and extraction quality targets.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Workstream C · Platform and controls</h3>
+          <ul>
+            <li>Today's architecture and the integration options, with a recommendation and its trade-offs. We won't pick tools too early.</li>
+            <li>An access, privacy, security, records retention, audit and change-control review for the platform and each domain release.</li>
+            <li>How we'd deploy and support it, version the model, monitor it and roll back.</li>
+            <li>Read-only MCP/API tool contracts, the context envelope, agent and handoff permissions, and tests for how sources and indexes are kept up to date.</li>
+            <li>The decision service running in shadow mode: rule input contract, the first rule sets, reason codes and a comparison with what people decided.</li>
+            <li>A decision on what a tenant is and how strongly to separate tenants, tenant-scoped storage, indexes, tools and caches, and isolation tests against a second, made-up tenant.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Workstream D · Testing and value case</h3>
+          <ul>
+            <li>A full walkthrough with business users in each onboarded domain, on agreed test data.</li>
+            <li>Baseline and early-phase results, user feedback, open risks and a list of dependencies.</li>
+            <li>A recommendation at each phase gate to go on, adjust or stop, the next domains in priority order, rough investment ranges and the assumptions behind the benefits.</li>
+            <li>The golden dataset (versioned, with expert sign-off), Foundry evaluation runs wired into CI, sample traces, latency and cost baseline, and the FDE release and support handover.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="governance">
+      <p class="section-label">How changes get made</p>
+      <h2>Every change is reviewed, versioned and checked against who uses it</h2>
+      <div class="flow">
+        <div class="step"><b>1 · Propose</b><span>A steward puts forward a change to a definition, relationship or mapping, or a deprecation, with the reason and who it affects.</span></div>
+        <div class="step"><b>2 · Assess</b><span>The domain owner checks the meaning. Data and control teams look at quality, lineage, privacy and knock-on effects.</span></div>
+        <div class="step"><b>3 · Sign off</b><span>The domain can sign off its own local additions. Changes to shared concepts, and exceptions, go to the council.</span></div>
+        <div class="step"><b>4 · Release</b><span>Publish a versioned change log, the effective date, migration notes, and run the automated mapping and contract checks.</span></div>
+        <div class="step"><b>5 · Watch</b><span>Track who's using it, mapping failures, open issues and feedback. Old terms are retired properly, not just deleted.</span></div>
+      </div>
+      <div class="grid two" style="margin-top:12px">
+        <article class="card"><h3>What a change record holds</h3><p>Change ID; concept and version; who asked; why; the definition or mapping diff; who signs it off; affected sources and consumers; control review; effective date; tests; release notes; rollback or migration plan.</p></article>
+        <article class="card"><h3>Turnaround times</h3><p>We'd set these once we know the team size. To start with: problems with meaning or access that matter go straight through the existing incident process, routine definition changes go to a regular steward meeting, and planned releases go out on an agreed schedule.</p></article>
+      </div>
+    </section>
+
+    <section id="success-measures">
+      <p class="section-label">How we'll measure success</p>
+      <div class="grid">
+        <article class="card"><span class="metric">Coverage</span><p>How many core and domain concepts have a signed-off definition, an owner and a source mapping.</p></article>
+        <article class="card"><span class="metric">Consistency</span><p>Fewer duplicate or conflicting definitions across the teams and sources involved.</p></article>
+        <article class="card"><span class="metric">Traceability</span><p>How many sampled facts and decisions we can trace back to a source and its lineage.</p></article>
+        <article class="card"><span class="metric">Reuse</span><p>How many teams use the published model without having to reinterpret it themselves.</p></article>
+        <article class="card"><span class="metric">Workflow impact</span><p>Movement on a baseline measure we pick up front, such as how long an analyst spends looking things up for a given task.</p></article>
+        <article class="card"><span class="metric">Trust &amp; control</span><p>Steward acceptance, access-control test results, and how many high-priority quality or governance issues are closed.</p></article>
+      </div>
+      <div class="callout caution">
+        <p><strong>Starting thresholds (to be agreed):</strong> every core concept and every concept in an onboarded domain has a signed-off definition and a named owner; every mapping has a source and lineage reference; all critical access tests pass before users touch it; each onboarded domain has at least one team using the model in a live journey; no open critical control finding at any phase gate. We'd only set efficiency targets once we've measured the baseline.</p>
+      </div>
+    </section>
+
+    <section id="risks">
+      <p class="section-label">Risks and what we'd do about them</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Risk</th><th>What we'd do</th></tr></thead>
+          <tbody>
+            <tr><th>The core grows into a big-bang model nobody uses</th><td>Keep the core to concepts that two or more domains need. Every domain comes with a working use case and a time box. Scope changes need the sponsor's agreement.</td></tr>
+            <tr><th>Domain packs drift away from the core</th><td>Domain packs can extend the core but not redefine it. Automated checks catch conflicts, and the council reviews every core change.</td></tr>
+            <tr><th>Nobody clearly owns the business side</th><td>Name an owner and a steward for each core and domain concept, and agree who decides what and how disputes get escalated.</td></tr>
+            <tr><th>Identity links or source data can't be trusted</th><td>Keep the source IDs and where each value came from. Check matching quality. Mark uncertain links as uncertain.</td></tr>
+            <tr><th>We miss an access, privacy or regulatory requirement</th><td>Bring the control teams in early. Use only the data we need, with permission. Finish the required reviews before anything goes live.</td></tr>
+            <tr><th>The ontology becomes a document nobody updates</th><td>Publish it through a versioned process with an owner, and tie changes to the teams using it, quality checks and release reviews.</td></tr>
+            <tr><th>A tool gets chosen before the need is clear</th><td>Write down the functional, interoperability, security and operational requirements first, then pick or extend tools.</td></tr>
+            <tr><th>Agents work around the decision rules</th><td>Every rule result comes from the decision service. Agents stay read-only and advisory. Every evaluation and re-run is logged, and we test for attempted overrides.</td></tr>
+            <tr><th>Data leaks between tenants</th><td>Take the tenant from the signed-in identity. Use partitioned or separate stores, indexes, keys and caches. Run cross-tenant tests before every release.</td></tr>
+            <tr><th>Evaluation scores look better than reality</th><td>Keep a held-out golden set nobody tunes against. Never put golden cases into prompts or indexes. Check judge-model scores against expert labels.</td></tr>
+            <tr><th>Extraction mistakes get treated as facts</th><td>Extracted values stay candidates, with a confidence score and a pointer to where they came from. Low-confidence and conflicting values go to a person. They never overwrite the system of record.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="decisions-requested">
+      <p class="section-label">What we're asking for</p>
+      <div class="grid two">
+        <article class="card"><h3>1. Endorse the strategy</h3><p>A small bank-wide core ontology, extended by each line of business, built in phases with gates.</p></article>
+        <article class="card"><h3>2. Fund Phase 0 and Phase 1</h3><p>About six months to set up the operating model, publish the core and put the shared platform services in place, with time-limited access to the right experts, metadata, sample documents and control guidance.</p></article>
+        <article class="card"><h3>3. Name the people accountable</h3><p>An executive sponsor, the ontology council, a core product team, and an owner and steward for each candidate domain.</p></article>
+        <article class="card"><h3>4. Agree the phase gates</h3><p>At the end of each phase, decide whether to go on, adjust or stop, based on measured value, feasibility and the control teams' view.</p></article>
+      </div>
+    </section>
+
+    <footer>
+      <span>MNT Bank · Enterprise Ontology Strategy</span>
+      <span>Draft for discussion · not a commitment</span>
+    </footer>
+  </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram id="core-model" name="1. Core concept model">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1160" pageHeight="660">
+      <root>
+        <mxCell id="0"/><mxCell id="1" parent="0"/>
+        <mxCell id="title" value="MNT Bank | Enterprise core concept model" style="text;fontSize=25;fontStyle=1;align=left;verticalAlign=middle;fontColor=#102b27;" vertex="1" parent="1"><mxGeometry x="40" y="25" width="1080" height="42" as="geometry"/></mxCell>
+        <mxCell id="intro" value="A party is not a customer record; an offer is not an agreement; an account is not a product." style="text;fontSize=14;align=left;fontColor=#46534d;" vertex="1" parent="1"><mxGeometry x="40" y="75" width="1080" height="30" as="geometry"/></mxCell>
+        <mxCell id="party" value="Party" style="rounded=1;whiteSpace=wrap;fillColor=#dce9df;strokeColor=#315d49;fontSize=14;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="40" y="140" width="155" height="55" as="geometry"/></mxCell>
+        <mxCell id="customer" value="Customer" style="rounded=1;whiteSpace=wrap;fillColor=#dce9df;strokeColor=#315d49;fontSize=14;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="270" y="140" width="155" height="55" as="geometry"/></mxCell>
+        <mxCell id="offer" value="Offer / Offer Version" style="rounded=1;whiteSpace=wrap;fillColor=#dce9df;strokeColor=#315d49;fontSize=14;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="500" y="140" width="155" height="55" as="geometry"/></mxCell>
+        <mxCell id="pversion" value="Product Version" style="rounded=1;whiteSpace=wrap;fillColor=#dce9df;strokeColor=#315d49;fontSize=14;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="730" y="140" width="155" height="55" as="geometry"/></mxCell>
+        <mxCell id="product" value="Product" style="rounded=1;whiteSpace=wrap;fillColor=#dce9df;strokeColor=#315d49;fontSize=14;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="960" y="140" width="155" height="55" as="geometry"/></mxCell>
+        <mxCell id="decision" value="Decision" style="rounded=1;whiteSpace=wrap;fillColor=#e5dfef;strokeColor=#71628a;fontSize=14;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="40" y="300" width="155" height="55" as="geometry"/></mxCell>
+        <mxCell id="application" value="Application" style="rounded=1;whiteSpace=wrap;fillColor=#dce9df;strokeColor=#315d49;fontSize=14;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="270" y="300" width="155" height="55" as="geometry"/></mxCell>
+        <mxCell id="agreement" value="Agreement" style="rounded=1;whiteSpace=wrap;fillColor=#dce9df;strokeColor=#315d49;fontSize=14;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="500" y="300" width="155" height="55" as="geometry"/></mxCell>
+        <mxCell id="account" value="Account" style="rounded=1;whiteSpace=wrap;fillColor=#dce9df;strokeColor=#315d49;fontSize=14;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="730" y="300" width="155" height="55" as="geometry"/></mxCell>
+        <mxCell id="transaction" value="Transaction" style="rounded=1;whiteSpace=wrap;fillColor=#dce9df;strokeColor=#315d49;fontSize=14;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="960" y="300" width="155" height="55" as="geometry"/></mxCell>
+        <mxCell id="evidence" value="Evidence Item" style="rounded=1;whiteSpace=wrap;fillColor=#f5f7f4;strokeColor=#71628a;fontSize=14;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="40" y="465" width="155" height="55" as="geometry"/></mxCell>
+        <mxCell id="policy" value="Policy Version" style="rounded=1;whiteSpace=wrap;fillColor=#e5dfef;strokeColor=#71628a;fontSize=14;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="270" y="465" width="155" height="55" as="geometry"/></mxCell>
+        <mxCell id="asset" value="Collateral Asset" style="rounded=1;whiteSpace=wrap;fillColor=#fbf5e8;strokeColor=#a27424;fontSize=14;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="500" y="465" width="155" height="55" as="geometry"/></mxCell>
+        <mxCell id="interest" value="Security Interest" style="rounded=1;whiteSpace=wrap;fillColor=#fbf5e8;strokeColor=#a27424;fontSize=14;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="730" y="465" width="155" height="55" as="geometry"/></mxCell>
+        <mxCell id="instrument" value="Financial Instrument" style="rounded=1;whiteSpace=wrap;fillColor=#dce9df;strokeColor=#315d49;fontSize=14;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="960" y="465" width="155" height="55" as="geometry"/></mxCell>
+        <mxCell id="e1" value="acts as" style="endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="party" target="customer"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" value="made to" style="endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="offer" target="customer"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" value="based on" style="endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="offer" target="pversion"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" value="has" style="endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="product" target="pversion"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" value="submits" style="endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="customer" target="application"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e6" value="may respond to" style="dashed=1;endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="application" target="offer"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e7" value="if accepted" style="dashed=1;endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="offer" target="agreement"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e8" value="applies to" style="endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="decision" target="application"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e9" value="governs" style="endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="agreement" target="account"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e10" value="records" style="endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="account" target="transaction"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e11" value="supports" style="endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="evidence" target="decision"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e12" value="references" style="endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="decision" target="policy"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e13" value="relates to" style="endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="interest" target="asset"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e14" value="secures&#xa;obligations under" style="dashed=1;endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="interest" target="agreement"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e15" value="may hold" style="dashed=1;endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="account" target="instrument"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="note" value="Dashed links depend on the case. Keep the exact product, offer and agreement versions. Line-of-business packs extend these concepts but can't redefine them." style="rounded=1;whiteSpace=wrap;align=left;spacingLeft=14;fillColor=#f5f7f4;strokeColor=#cbd2cd;fontSize=13;" vertex="1" parent="1"><mxGeometry x="40" y="570" width="1075" height="50" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="platform" name="2. Multi-agent platform">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1160" pageHeight="730">
+      <root>
+        <mxCell id="0"/><mxCell id="1" parent="0"/>
+        <mxCell id="title" value="Multi-agent platform | Shared access to bank knowledge" style="text;fontSize=25;fontStyle=1;align=left;fontColor=#102b27;" vertex="1" parent="1"><mxGeometry x="40" y="24" width="1080" height="45" as="geometry"/></mxCell>
+        <mxCell id="reviewer" value="Business user" style="rounded=1;whiteSpace=wrap;fillColor=#f5f7f4;strokeColor=#315d49;fontSize=14;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="40" y="100" width="205" height="70" as="geometry"/></mxCell>
+        <mxCell id="coordinator" value="Workflow coordinator&#xa;Scope, state, budgets and routing" style="rounded=1;whiteSpace=wrap;fillColor=#dce9df;strokeColor=#315d49;fontSize=14;" vertex="1" parent="1"><mxGeometry x="320" y="100" width="220" height="70" as="geometry"/></mxCell>
+        <mxCell id="specialists" value="Bounded specialist agents&#xa;Product / Customer / Policy / Decision prep" style="rounded=1;whiteSpace=wrap;fillColor=#dce9df;strokeColor=#315d49;fontSize=14;" vertex="1" parent="1"><mxGeometry x="615" y="100" width="220" height="70" as="geometry"/></mxCell>
+        <mxCell id="verification" value="Verify and return&#xa;Citations, gaps, human review" style="rounded=1;whiteSpace=wrap;fillColor=#fbf5e8;strokeColor=#a27424;fontSize=14;" vertex="1" parent="1"><mxGeometry x="910" y="100" width="210" height="70" as="geometry"/></mxCell>
+        <mxCell id="context" value="Context service&#xa;Resolve entities; select facts and evidence; assemble bounded context" style="rounded=1;whiteSpace=wrap;fillColor=#e5dfef;strokeColor=#71628a;fontSize=14;" vertex="1" parent="1"><mxGeometry x="40" y="235" width="500" height="85" as="geometry"/></mxCell>
+        <mxCell id="tools" value="MCP or approved API&#xa;Typed read-only tools, backed by governed services" style="rounded=1;whiteSpace=wrap;fillColor=#e5dfef;strokeColor=#71628a;fontSize=14;" vertex="1" parent="1"><mxGeometry x="615" y="235" width="505" height="85" as="geometry"/></mxCell>
+        <mxCell id="access" value="Approved data routes | Check tenant, caller + agent permissions, purpose, and case scope before returning content" style="rounded=1;whiteSpace=wrap;fillColor=#102b27;strokeColor=#102b27;fontColor=#ffffff;fontSize=14;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="40" y="375" width="1080" height="55" as="geometry"/></mxCell>
+        <mxCell id="ontology" value="Ontology&#xa;Definitions and rules of meaning" style="rounded=1;whiteSpace=wrap;fillColor=#dce9df;strokeColor=#315d49;fontSize=13;" vertex="1" parent="1"><mxGeometry x="40" y="490" width="165" height="95" as="geometry"/></mxCell>
+        <mxCell id="linked" value="Linked views&#xa;IDs and links between records" style="rounded=1;whiteSpace=wrap;fillColor=#dce9df;strokeColor=#315d49;fontSize=13;" vertex="1" parent="1"><mxGeometry x="223" y="490" width="165" height="95" as="geometry"/></mxCell>
+        <mxCell id="metadata" value="Metadata catalog&#xa;Mappings, lineage, labels, policy refs" style="rounded=1;whiteSpace=wrap;fillColor=#dce9df;strokeColor=#315d49;fontSize=13;" vertex="1" parent="1"><mxGeometry x="406" y="490" width="165" height="95" as="geometry"/></mxCell>
+        <mxCell id="indexes" value="Vector / keyword indexes&#xa;Versioned passages from approved repositories" style="rounded=1;whiteSpace=wrap;fillColor=#dce9df;strokeColor=#315d49;fontSize=13;" vertex="1" parent="1"><mxGeometry x="589" y="490" width="165" height="95" as="geometry"/></mxCell>
+        <mxCell id="rules" value="Rules / decision service&#xa;Versioned, deterministic business rules" style="rounded=1;whiteSpace=wrap;fillColor=#fbf5e8;strokeColor=#a27424;fontSize=13;" vertex="1" parent="1"><mxGeometry x="772" y="490" width="165" height="95" as="geometry"/></mxCell>
+        <mxCell id="sources" value="Systems of record&#xa;Authoritative business facts and decisions" style="rounded=1;whiteSpace=wrap;fillColor=#dce9df;strokeColor=#315d49;fontSize=13;" vertex="1" parent="1"><mxGeometry x="955" y="490" width="165" height="95" as="geometry"/></mxCell>
+        <mxCell id="note" value="Cross-cutting controls: workload identity, trace IDs, source freshness, scoped workflow state, evaluation and revocation. These boxes are logical responsibilities, not required products." style="rounded=1;whiteSpace=wrap;align=left;spacingLeft=14;fillColor=#f5f7f4;strokeColor=#cbd2cd;fontSize=13;" vertex="1" parent="1"><mxGeometry x="40" y="625" width="1080" height="65" as="geometry"/></mxCell>
+        <mxCell id="a1" style="endArrow=block;" edge="1" parent="1" source="reviewer" target="coordinator"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a2" style="endArrow=block;" edge="1" parent="1" source="coordinator" target="specialists"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a3" style="endArrow=block;" edge="1" parent="1" source="specialists" target="verification"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a4" value="assemble" style="endArrow=block;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.78;entryY=0;" edge="1" parent="1" source="coordinator" target="context"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a5" value="invoke" style="endArrow=block;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.22;entryY=0;" edge="1" parent="1" source="specialists" target="tools"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a6" style="endArrow=block;exitX=0.5;exitY=1;entryX=0.232;entryY=0;" edge="1" parent="1" source="context" target="access"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a7" style="endArrow=block;exitX=0.5;exitY=1;entryX=0.766;entryY=0;" edge="1" parent="1" source="tools" target="access"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a8" style="endArrow=block;exitX=0.0764;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="access" target="ontology"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a9" style="endArrow=block;exitX=0.2458;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="access" target="linked"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a10" style="endArrow=block;exitX=0.4153;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="access" target="metadata"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a11" style="endArrow=block;exitX=0.5847;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="access" target="indexes"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a13" style="endArrow=block;exitX=0.7542;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="access" target="rules"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="a12" style="endArrow=block;exitX=0.9236;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="access" target="sources"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="context" name="3. Context enrichment">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1160" pageHeight="680">
+      <root>
+        <mxCell id="0"/><mxCell id="1" parent="0"/>
+        <mxCell id="title" value="Context enrichment | Is customer P-12 ready for offer O-17?" style="text;fontSize=25;fontStyle=1;align=left;fontColor=#102b27;" vertex="1" parent="1"><mxGeometry x="40" y="25" width="1080" height="45" as="geometry"/></mxCell>
+        <mxCell id="scope" value="1. Scope the task&#xa;Authenticate caller and agent; confirm case, purpose and as-of date." style="rounded=1;whiteSpace=wrap;spacing=8;fillColor=#dce9df;strokeColor=#315d49;fontSize=14;" vertex="1" parent="1"><mxGeometry x="40" y="110" width="300" height="90" as="geometry"/></mxCell>
+        <mxCell id="resolve" value="2. Resolve identity and meaning&#xa;Map terms to concept IDs and resolve P-12 in the authorized case." style="rounded=1;whiteSpace=wrap;spacing=8;fillColor=#dce9df;strokeColor=#315d49;fontSize=14;" vertex="1" parent="1"><mxGeometry x="430" y="110" width="300" height="90" as="geometry"/></mxCell>
+        <mxCell id="expand" value="3. Expand and retrieve&#xa;Traverse allowed links; fetch recorded status and search for applicable clauses." style="rounded=1;whiteSpace=wrap;spacing=8;fillColor=#dce9df;strokeColor=#315d49;fontSize=14;" vertex="1" parent="1"><mxGeometry x="820" y="110" width="300" height="90" as="geometry"/></mxCell>
+        <mxCell id="reconcile" value="4. Reconcile evidence&#xa;Select applicable versions and authoritative sources; flag conflicts or missing status." style="rounded=1;whiteSpace=wrap;spacing=8;fillColor=#e5dfef;strokeColor=#71628a;fontSize=14;" vertex="1" parent="1"><mxGeometry x="820" y="280" width="300" height="90" as="geometry"/></mxCell>
+        <mxCell id="pack" value="5. Assemble the context envelope&#xa;Send only needed facts, source references, gaps and output contract." style="rounded=1;whiteSpace=wrap;spacing=8;fillColor=#e5dfef;strokeColor=#71628a;fontSize=14;" vertex="1" parent="1"><mxGeometry x="430" y="280" width="300" height="90" as="geometry"/></mxCell>
+        <mxCell id="verify" value="6. Verify and respond&#xa;Cite material claims; report missing evidence; never infer eligibility." style="rounded=1;whiteSpace=wrap;spacing=8;fillColor=#e5dfef;strokeColor=#71628a;fontSize=14;" vertex="1" parent="1"><mxGeometry x="40" y="280" width="300" height="90" as="geometry"/></mxCell>
+        <mxCell id="handoff" value="Handoff between specialists: pass task, scope, trace ID and evidence handles. Reauthorize as the recipient before fetching referenced evidence." style="rounded=1;whiteSpace=wrap;align=left;spacingLeft=14;fillColor=#f5f7f4;strokeColor=#cbd2cd;fontSize=14;" vertex="1" parent="1"><mxGeometry x="40" y="445" width="1080" height="65" as="geometry"/></mxCell>
+        <mxCell id="stop" value="Stop or escalate when the case is ambiguous, access is denied, or critical evidence is missing. Never pass restricted text to a model or reranker. Recheck access on cache hits." style="rounded=1;whiteSpace=wrap;align=left;spacingLeft=14;fillColor=#fbf5e8;strokeColor=#a27424;fontSize=14;" vertex="1" parent="1"><mxGeometry x="40" y="535" width="1080" height="65" as="geometry"/></mxCell>
+        <mxCell id="e1" style="endArrow=block;" edge="1" parent="1" source="scope" target="resolve"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" style="endArrow=block;" edge="1" parent="1" source="resolve" target="expand"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" style="endArrow=block;" edge="1" parent="1" source="expand" target="reconcile"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" style="endArrow=block;" edge="1" parent="1" source="reconcile" target="pack"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" style="endArrow=block;" edge="1" parent="1" source="pack" target="verify"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="fde" name="4. FDE delivery and reuse">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1160" pageHeight="690">
+      <root>
+        <mxCell id="0"/><mxCell id="1" parent="0"/>
+        <mxCell id="title" value="Forward-deployed engineering | From workflow to reusable domain pack" style="text;fontSize=25;fontStyle=1;align=left;fontColor=#102b27;" vertex="1" parent="1"><mxGeometry x="40" y="25" width="1080" height="45" as="geometry"/></mxCell>
+        <mxCell id="discover" value="1. Discover with business SMEs&#xa;Workflow card, baseline, evidence needs and human decision boundaries" style="rounded=1;whiteSpace=wrap;spacing=8;fillColor=#dce9df;strokeColor=#315d49;fontSize=14;" vertex="1" parent="1"><mxGeometry x="40" y="110" width="300" height="100" as="geometry"/></mxCell>
+        <mxCell id="map" value="2. Map domain and sources&#xa;Concept IDs, approved authority, access, lineage and known gaps" style="rounded=1;whiteSpace=wrap;spacing=8;fillColor=#dce9df;strokeColor=#315d49;fontSize=14;" vertex="1" parent="1"><mxGeometry x="430" y="110" width="300" height="100" as="geometry"/></mxCell>
+        <mxCell id="slice" value="3. Build one read-only slice&#xa;Bounded tools, evidence retrieval and a context contract" style="rounded=1;whiteSpace=wrap;spacing=8;fillColor=#dce9df;strokeColor=#315d49;fontSize=14;" vertex="1" parent="1"><mxGeometry x="820" y="110" width="300" height="100" as="geometry"/></mxCell>
+        <mxCell id="test" value="4. Evaluate with reviewers&#xa;Accuracy, citations, denials, failure handling, effort and cost" style="rounded=1;whiteSpace=wrap;spacing=8;fillColor=#e5dfef;strokeColor=#71628a;fontSize=14;" vertex="1" parent="1"><mxGeometry x="820" y="290" width="300" height="100" as="geometry"/></mxCell>
+        <mxCell id="release" value="5. Review, release and hand over&#xa;Business, platform and control sign-off; runbook, support and rollback" style="rounded=1;whiteSpace=wrap;spacing=8;fillColor=#e5dfef;strokeColor=#71628a;fontSize=14;" vertex="1" parent="1"><mxGeometry x="430" y="290" width="300" height="100" as="geometry"/></mxCell>
+        <mxCell id="publish" value="6. Publish reusable artifacts&#xa;Versioned domain pack, mappings, tool schemas, context template and evaluations" style="rounded=1;whiteSpace=wrap;spacing=8;fillColor=#e5dfef;strokeColor=#71628a;fontSize=14;" vertex="1" parent="1"><mxGeometry x="40" y="290" width="300" height="100" as="geometry"/></mxCell>
+        <mxCell id="feedback" value="Feedback and reuse: route failures to the concept, mapping, retrieval, tool or workflow owner. Review fixes and run regressions before updating the shared pack. Keep live case data and entitlements out of reusable artifacts." style="rounded=1;whiteSpace=wrap;align=left;spacingLeft=14;fillColor=#fbf5e8;strokeColor=#a27424;fontSize=14;" vertex="1" parent="1"><mxGeometry x="40" y="475" width="1080" height="80" as="geometry"/></mxCell>
+        <mxCell id="e1" style="endArrow=block;" edge="1" parent="1" source="discover" target="map"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" style="endArrow=block;" edge="1" parent="1" source="map" target="slice"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" style="endArrow=block;" edge="1" parent="1" source="slice" target="test"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" value="if gate passes" style="endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="test" target="release"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" style="endArrow=block;" edge="1" parent="1" source="release" target="publish"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e6" style="endArrow=block;dashed=1;exitX=0.5;exitY=1;entryX=0.139;entryY=0;" edge="1" parent="1" source="publish" target="feedback"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="decisioning" name="5. Rules and decisioning">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1160" pageHeight="650">
+      <root>
+        <mxCell id="0"/><mxCell id="1" parent="0"/>
+        <mxCell id="title" value="Rules and decisioning | Agents prepare and explain; rules evaluate; people decide" style="text;fontSize=24;fontStyle=1;align=left;fontColor=#102b27;" vertex="1" parent="1"><mxGeometry x="40" y="25" width="1080" height="45" as="geometry"/></mxCell>
+        <mxCell id="assemble" value="1. Decision-prep agent gathers inputs&#xa;Ontology-typed facts with source, version and as-of date" style="rounded=1;whiteSpace=wrap;spacing=8;fillColor=#dce9df;strokeColor=#315d49;fontSize=14;" vertex="1" parent="1"><mxGeometry x="40" y="110" width="300" height="100" as="geometry"/></mxCell>
+        <mxCell id="validate" value="2. Validate the input contract&#xa;Completeness, types, units and freshness; gaps return insufficient data" style="rounded=1;whiteSpace=wrap;spacing=8;fillColor=#dce9df;strokeColor=#315d49;fontSize=14;" vertex="1" parent="1"><mxGeometry x="430" y="110" width="300" height="100" as="geometry"/></mxCell>
+        <mxCell id="evaluate" value="3. Rules / decision service evaluates&#xa;Versioned rule set; same inputs and version give the same result" style="rounded=1;whiteSpace=wrap;spacing=8;fillColor=#fbf5e8;strokeColor=#a27424;fontSize=14;" vertex="1" parent="1"><mxGeometry x="820" y="110" width="300" height="100" as="geometry"/></mxCell>
+        <mxCell id="result" value="4. Return an explainable result&#xa;Pass / refer / fail / insufficient data, with rule hits and reason codes" style="rounded=1;whiteSpace=wrap;spacing=8;fillColor=#fbf5e8;strokeColor=#a27424;fontSize=14;" vertex="1" parent="1"><mxGeometry x="820" y="290" width="300" height="100" as="geometry"/></mxCell>
+        <mxCell id="route" value="5. Agent explains and routes&#xa;Summarize from reason codes and evidence; route to the required authority" style="rounded=1;whiteSpace=wrap;spacing=8;fillColor=#e5dfef;strokeColor=#71628a;fontSize=14;" vertex="1" parent="1"><mxGeometry x="430" y="290" width="300" height="100" as="geometry"/></mxCell>
+        <mxCell id="human" value="6. Authorized approver decides&#xa;Approve, decline or override with a recorded reason" style="rounded=1;whiteSpace=wrap;spacing=8;fillColor=#e5dfef;strokeColor=#71628a;fontSize=14;" vertex="1" parent="1"><mxGeometry x="40" y="290" width="300" height="100" as="geometry"/></mxCell>
+        <mxCell id="ontologybind" value="Ontology binding: rule inputs reference concept attributes, such as Party.type and Account.balance, so rules, agents and data mappings share one meaning." style="rounded=1;whiteSpace=wrap;align=left;spacingLeft=14;fillColor=#f5f7f4;strokeColor=#cbd2cd;fontSize=14;" vertex="1" parent="1"><mxGeometry x="40" y="455" width="1080" height="60" as="geometry"/></mxCell>
+        <mxCell id="guard" value="Guardrails: the LLM never computes eligibility, limits or pricing. Re-runs with changed inputs are recorded and reviewed. We start in shadow / advisory mode only." style="rounded=1;whiteSpace=wrap;align=left;spacingLeft=14;fillColor=#fbf5e8;strokeColor=#a27424;fontSize=14;" vertex="1" parent="1"><mxGeometry x="40" y="540" width="1080" height="60" as="geometry"/></mxCell>
+        <mxCell id="d1" style="endArrow=block;" edge="1" parent="1" source="assemble" target="validate"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="d2" style="endArrow=block;" edge="1" parent="1" source="validate" target="evaluate"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="d3" style="endArrow=block;" edge="1" parent="1" source="evaluate" target="result"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="d4" style="endArrow=block;" edge="1" parent="1" source="result" target="route"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="d5" style="endArrow=block;" edge="1" parent="1" source="route" target="human"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="ingestion" name="6. Ingestion zones">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1160" pageHeight="660">
+      <root>
+        <mxCell id="0"/><mxCell id="1" parent="0"/>
+        <mxCell id="title" value="Ingestion layer | From received bytes to governed, agent-ready knowledge" style="text;fontSize=24;fontStyle=1;align=left;fontColor=#102b27;" vertex="1" parent="1"><mxGeometry x="40" y="25" width="1080" height="45" as="geometry"/></mxCell>
+        <mxCell id="sources" value="Registered sources: core banking, CRM, product and origination systems, cards and payments, document management, customer uploads, and external feeds" style="rounded=1;whiteSpace=wrap;fillColor=#f5f7f4;strokeColor=#cbd2cd;fontSize=14;" vertex="1" parent="1"><mxGeometry x="40" y="95" width="1080" height="55" as="geometry"/></mxCell>
+        <mxCell id="landing" value="1. Landing&#xa;Immutable raw copy and manifest: tenant, source, checksum, received time. No agent access." style="rounded=1;whiteSpace=wrap;fillColor=#dce9df;strokeColor=#315d49;fontSize=13;" vertex="1" parent="1"><mxGeometry x="40" y="210" width="165" height="150" as="geometry"/></mxCell>
+        <mxCell id="validate" value="2. Validation&#xa;Malware scan, file type, schema, duplicates, tenant and classification check" style="rounded=1;whiteSpace=wrap;fillColor=#dce9df;strokeColor=#315d49;fontSize=13;" vertex="1" parent="1"><mxGeometry x="223" y="210" width="165" height="150" as="geometry"/></mxCell>
+        <mxCell id="extract" value="3. Extraction / parsing&#xa;OCR, layout, tables, document type, fields, clauses and chunks, with parser version and confidence" style="rounded=1;whiteSpace=wrap;fillColor=#dce9df;strokeColor=#315d49;fontSize=13;" vertex="1" parent="1"><mxGeometry x="406" y="210" width="165" height="150" as="geometry"/></mxCell>
+        <mxCell id="standardize" value="4. Standardize and enrich&#xa;Units, currency, dates; ontology concept mapping; entity resolution; quality rules" style="rounded=1;whiteSpace=wrap;fillColor=#dce9df;strokeColor=#315d49;fontSize=13;" vertex="1" parent="1"><mxGeometry x="589" y="210" width="165" height="150" as="geometry"/></mxCell>
+        <mxCell id="curated" value="5. Curated&#xa;Validated facts and assertions with lineage, verification status and effective dates" style="rounded=1;whiteSpace=wrap;fillColor=#e5dfef;strokeColor=#71628a;fontSize=13;" vertex="1" parent="1"><mxGeometry x="772" y="210" width="165" height="150" as="geometry"/></mxCell>
+        <mxCell id="serving" value="6. Serving&#xa;Linked views, catalog, keyword / vector indexes, rule-input views. Rebuildable." style="rounded=1;whiteSpace=wrap;fillColor=#e5dfef;strokeColor=#71628a;fontSize=13;" vertex="1" parent="1"><mxGeometry x="955" y="210" width="165" height="150" as="geometry"/></mxCell>
+        <mxCell id="quarantine" value="Quarantine&#xa;Held with a reason; source owner fixes or rejects" style="rounded=1;whiteSpace=wrap;fillColor=#fbf5e8;strokeColor=#a27424;fontSize=13;" vertex="1" parent="1"><mxGeometry x="223" y="430" width="165" height="95" as="geometry"/></mxCell>
+        <mxCell id="review" value="Human review queue&#xa;Low-confidence or conflicting extractions" style="rounded=1;whiteSpace=wrap;fillColor=#fbf5e8;strokeColor=#a27424;fontSize=13;" vertex="1" parent="1"><mxGeometry x="589" y="430" width="165" height="95" as="geometry"/></mxCell>
+        <mxCell id="agents" value="Agents read only the Serving zone, through approved tools. Authoritative balances and limits are still read from systems of record." style="rounded=1;whiteSpace=wrap;fillColor=#102b27;strokeColor=#102b27;fontColor=#ffffff;fontSize=13;" vertex="1" parent="1"><mxGeometry x="840" y="430" width="280" height="95" as="geometry"/></mxCell>
+        <mxCell id="note" value="Every zone: tenant ID, lineage ID and versions travel with each item. Re-process when parser, mapping, ontology or embedding versions change. Propagate corrections and deletions downstream." style="rounded=1;whiteSpace=wrap;align=left;spacingLeft=14;fillColor=#f5f7f4;strokeColor=#cbd2cd;fontSize=14;" vertex="1" parent="1"><mxGeometry x="40" y="570" width="1080" height="60" as="geometry"/></mxCell>
+        <mxCell id="i0" style="endArrow=block;exitX=0.0764;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="sources" target="landing"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="i1" style="endArrow=block;" edge="1" parent="1" source="landing" target="validate"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="i2" style="endArrow=block;" edge="1" parent="1" source="validate" target="extract"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="i3" style="endArrow=block;" edge="1" parent="1" source="extract" target="standardize"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="i4" style="endArrow=block;" edge="1" parent="1" source="standardize" target="curated"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="i5" style="endArrow=block;" edge="1" parent="1" source="curated" target="serving"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="i6" value="fails checks" style="endArrow=block;dashed=1;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="validate" target="quarantine"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="i7" value="needs review" style="endArrow=block;dashed=1;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="standardize" target="review"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="i8" value="approved" style="endArrow=block;dashed=1;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="review" target="curated"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="i9" value="approved tools" style="endArrow=block;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.7054;entryY=0;" edge="1" parent="1" source="serving" target="agents"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="tenancy" name="7. Tenant separation">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1160" pageHeight="680">
+      <root>
+        <mxCell id="0"/><mxCell id="1" parent="0"/>
+        <mxCell id="title" value="Tenant separation | Shared control plane, isolated tenant data planes" style="text;fontSize=24;fontStyle=1;align=left;fontColor=#102b27;" vertex="1" parent="1"><mxGeometry x="40" y="25" width="1080" height="45" as="geometry"/></mxCell>
+        <mxCell id="control" value="Shared control plane (no tenant data)&#xa;Core ontology, pipeline code, agent and tool registry, rule libraries, evaluation harness and security policies; versioned and deployed to each tenant" style="rounded=1;whiteSpace=wrap;fillColor=#e5dfef;strokeColor=#71628a;fontSize=14;" vertex="1" parent="1"><mxGeometry x="40" y="95" width="1080" height="80" as="geometry"/></mxCell>
+        <mxCell id="identity" value="Tenant resolved from authenticated identity | Never taken from prompts, documents or tool arguments" style="rounded=1;whiteSpace=wrap;fillColor=#102b27;strokeColor=#102b27;fontColor=#ffffff;fontSize=14;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="40" y="240" width="1080" height="50" as="geometry"/></mxCell>
+        <mxCell id="tenantA" value="Tenant A · pooled / partitioned&#xa;e.g., retail banking entity&#xa;Own ingestion zones, data schema, index namespace, encryption key, tenant ontology extensions, rule thresholds, caches and logs" style="rounded=1;whiteSpace=wrap;spacing=10;fillColor=#dce9df;strokeColor=#315d49;fontSize=14;" vertex="1" parent="1"><mxGeometry x="40" y="350" width="340" height="170" as="geometry"/></mxCell>
+        <mxCell id="tenantB" value="Tenant B · pooled / partitioned&#xa;e.g., another business line or entity&#xa;Same pattern; no shared indexes, views, caches, agent memory or evaluation data with Tenant A" style="rounded=1;whiteSpace=wrap;spacing=10;fillColor=#dce9df;strokeColor=#315d49;fontSize=14;" vertex="1" parent="1"><mxGeometry x="410" y="350" width="340" height="170" as="geometry"/></mxCell>
+        <mxCell id="tenantC" value="Tenant C · siloed&#xa;e.g., residency-restricted subsidiary&#xa;Dedicated deployment, region, keys and model endpoint; control-plane releases applied, not shared runtime" style="rounded=1;whiteSpace=wrap;spacing=10;fillColor=#fbf5e8;strokeColor=#a27424;fontSize=14;" vertex="1" parent="1"><mxGeometry x="780" y="350" width="340" height="170" as="geometry"/></mxCell>
+        <mxCell id="cross" value="Cross-tenant access is blocked by default. Group-level views, such as a group customer view, use an approved, purpose-bound service with aggregated or agreed data and full audit." style="rounded=1;whiteSpace=wrap;align=left;spacingLeft=14;fillColor=#fbf5e8;strokeColor=#a27424;fontSize=14;" vertex="1" parent="1"><mxGeometry x="40" y="570" width="1080" height="70" as="geometry"/></mxCell>
+        <mxCell id="t0" value="deploy versioned releases" style="endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="control" target="identity"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="t1" style="endArrow=block;exitX=0.1574;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="identity" target="tenantA"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="t2" style="endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="identity" target="tenantB"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="t3" style="endArrow=block;exitX=0.8426;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="identity" target="tenantC"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

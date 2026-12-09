@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Draft MNT Bank enterprise ontology strategy covering a bank-wide core concept model, line-of-business extensions, a phased roadmap, multi-agent integration, knowledge placement, context enrichment, MCP tools, FDE delivery, and evaluation with Microsoft Foundry and a golden dataset.">
+  <meta name="description" content="Draft MNT Bank enterprise ontology strategy covering a bank-wide core concept model with lending, customer records and financial documents, line-of-business extensions, a phased roadmap, multi-agent integration, knowledge placement, context enrichment, MCP tools, FDE delivery, and evaluation with Microsoft Foundry and a golden dataset.">
   <title>MNT Bank | Enterprise Ontology Strategy Proposal</title>
   <style>
     :root {
@@ -82,6 +82,7 @@
     .swatch.green { background: #dce9df; border-color: #315d49; }
     .swatch.purple { background: #e5dfef; border-color: #71628a; }
     .swatch.gold { background: #fbf5e8; border-color: #a27424; }
+    .swatch.blue { background: #dde8f2; border-color: #3c6a8f; }
     .swatch.dark { background: #102b27; border-color: #102b27; }
     .swatch.light { background: #f5f7f4; border-color: #cbd2cd; }
     .line-swatch { width: 22px; border-top: 2px solid #43504b; flex: none; }
@@ -137,6 +138,7 @@
       <p class="eyebrow">Ontology &amp; architecture</p>
       <ul role="list">
         <li><a href="#concept-model">Core concept model</a></li>
+        <li><a href="#lending">Lending in detail</a></li>
         <li><a href="#design-principles">Design principles</a></li>
         <li><a href="#operating-model">Who does what</a></li>
         <li><a href="#build-approach">How we'd build it</a></li>
@@ -190,7 +192,7 @@
     <section id="executive-proposal">
       <p class="section-label">Executive proposal</p>
       <h2>One agreed meaning for the things the bank cares about most</h2>
-      <p class="lead">Ask three teams what a "customer", an "active account" or a "product" is and you will often get three answers. An ontology fixes that. It is a shared, machine-readable model of the bank's key concepts, what they mean, and how they relate. We recommend building one for MNT Bank as a small bank-wide core that each line of business extends with its own domain pack. A "big bang" model of the whole bank tends to stall before anyone uses it, so we'd add domains one at a time, each with a real use case.</p>
+      <p class="lead">Ask three teams what a "customer", an "active account", a "facility" or "exposure" is and you will often get three answers. An ontology fixes that. It is a shared, machine-readable model of the bank's key concepts, what they mean, and how they relate. We recommend building one for MNT Bank as a small bank-wide core that each line of business extends with its own domain pack. A "big bang" model of the whole bank tends to stall before anyone uses it, so we'd add domains one at a time, each with a real use case.</p>
       <div class="callout">
         <p><strong>Our recommendation:</strong> Fund Phase 0 and Phase 1, about six months. In that time we would set up the operating model, publish the first version of the core ontology, connect it to the existing catalog and data platform, and put the shared agent foundations in place: ingestion zones, tenant separation, MCP tool patterns and evaluation in Microsoft Foundry. Domains are then onboarded in priority order against criteria we agree up front. The ontology sits on top of existing systems. It does not replace core banking, the data platform, or any current control.</p>
       </div>
@@ -234,13 +236,14 @@
         <table>
           <thead><tr><th>Core group</th><th>Core concepts</th><th>Example relationships</th></tr></thead>
           <tbody>
-            <tr><th>Party &amp; customer</th><td>Party, party role, customer, identity verification (KYC)</td><td>Party <em>acts as</em> customer; identity verification <em>verifies</em> party; party <em>is related to</em> party</td></tr>
+            <tr><th>Party &amp; customer</th><td>Party, party role (including borrower and guarantor), customer, customer record, identity verification (KYC)</td><td>Party <em>acts as</em> customer or borrower; customer records <em>describe</em> a party; identity verification <em>verifies</em> party</td></tr>
             <tr><th>The bank itself</th><td>Organizational unit, employee</td><td>Unit <em>offers</em> product; employee <em>approves</em> decision within delegated authority</td></tr>
             <tr><th>Product &amp; offer</th><td>Product, product version, offer, offer version</td><td>Product version <em>defines</em> standard terms; offer version <em>proposes</em> terms to a customer</td></tr>
             <tr><th>Requests, cases &amp; decisions</th><td>Application, case, decision, policy version</td><td>Customer <em>submits</em> application; decision <em>applies to</em> application and <em>references</em> a policy version</td></tr>
             <tr><th>Agreements, accounts &amp; activity</th><td>Agreement, account, transaction, balance snapshot, interaction</td><td>Agreement <em>governs</em> account; account <em>records</em> transactions; interaction <em>involves</em> customer</td></tr>
-            <tr><th>Collateral &amp; securities</th><td>Collateral asset, security interest, financial instrument</td><td>Security interest <em>relates to</em> an asset and <em>secures</em> obligations under an agreement; account <em>holds positions in</em> an instrument</td></tr>
-            <tr><th>Evidence</th><td>Evidence item, extracted fact, source</td><td>Evidence <em>supports</em> a decision or check; a fact <em>is derived from</em> evidence</td></tr>
+            <tr><th>Credit &amp; lending</th><td>Credit facility, guarantee, covenant, credit exposure</td><td>Agreement <em>establishes</em> facility; facility <em>is drawn through</em> a loan account; guarantor <em>guarantees</em> facility; covenant <em>applies to</em> facility</td></tr>
+            <tr><th>Collateral &amp; securities</th><td>Collateral asset, collateral valuation, security interest, financial instrument</td><td>Security interest <em>relates to</em> an asset and <em>secures</em> obligations under an agreement; account <em>holds positions in</em> an instrument</td></tr>
+            <tr><th>Evidence</th><td>Evidence item, financial document, extracted fact, source</td><td>Evidence <em>supports</em> a decision or check; a financial document <em>reports on</em> a party; a fact <em>is derived from</em> evidence</td></tr>
           </tbody>
         </table>
       </div>
@@ -255,35 +258,36 @@
             <tr><th>Wealth &amp; investments</th><td>Portfolio, holding, mandate, suitability assessment</td><td>Financial instrument, account, customer, policy version</td></tr>
             <tr><th>Financial crime &amp; compliance</th><td>Screening result, alert, investigation, regulatory report</td><td>Party, identity verification, transaction, case</td></tr>
             <tr><th>Customer service</th><td>Complaint, service request, resolution, service level</td><td>Case, interaction, customer, account</td></tr>
-            <tr><th>Lending</th><td>Loan facility, repayment schedule, arrears, covenant</td><td>Agreement, account, decision, collateral asset, security interest</td></tr>
+            <tr><th>Lending (commercial and retail)</th><td>Repayment schedule, drawdown, arrears, restructuring, impairment stage, financial spread, annual review</td><td>Credit facility, guarantee, covenant, credit exposure, collateral valuation, security interest, financial document</td></tr>
             <tr><th>Treasury &amp; markets</th><td>Trade, counterparty limit, position</td><td>Party, financial instrument, balance snapshot</td></tr>
           </tbody>
         </table>
       </div>
       <div class="callout caution">
-        <p><strong>Keeping the core small:</strong> A concept only goes into the core when at least two domains need it and agree on what it means. Everything else stays in a domain pack. We are not modeling the whole bank up front, replacing master data or decision engines, interpreting policy automatically, or letting anything make customer decisions on its own. Domains are added in the order the <a href="#roadmap">roadmap</a> sets, not all at once.</p>
+        <p><strong>Keeping the core small:</strong> A concept only goes into the core when at least two domains need it and agree on what it means. Credit facilities, collateral and exposure qualify because lending, cards, treasury and risk all use them. Everything else stays in a domain pack. We are not modeling the whole bank up front, replacing master data or decision engines, interpreting policy automatically, or letting anything make customer decisions on its own. Domains are added in the order the <a href="#roadmap">roadmap</a> sets, not all at once.</p>
       </div>
     </section>
 
     <section id="walkthrough">
       <p class="section-label">Example walkthrough</p>
-      <h2>Following one customer request across the bank</h2>
-      <p class="lead">Picture an existing small-business customer who accepts a bundle offer: a business savings account at a promotional rate plus a business card. The request touches CRM, product, onboarding, card and core banking systems. The ontology should make it easy to find and trace the facts behind it. It won't make the decisions; people and the rules engine still do that.</p>
+      <h2>Following one commercial loan request across the bank</h2>
+      <p class="lead">Picture an existing business customer, a small manufacturer, asking for a USD 2.5 million term loan secured on its warehouse, with the owner as guarantor. The request touches CRM, onboarding, origination, document management, valuation, credit decisioning, legal and core banking systems. The ontology should make it easy to find and trace the facts behind it. It won't make the credit decision; people and the rules engine still do that.</p>
       <div class="table-wrap">
         <table>
           <thead><tr><th>Step</th><th>What happens</th><th>What the ontology adds</th><th>What we keep track of</th></tr></thead>
           <tbody>
-            <tr><th>1. Identify</th><td>Find the customer, the people connected to it (owners, authorized signers) and its existing records.</td><td>Treat the party as one thing, separate from its many system records, with agreed IDs and role types.</td><td>How each match was made, where it came from, when it applies, and any matches we couldn't resolve.</td></tr>
-            <tr><th>2. Verify</th><td>Check that identity and due diligence checks on the business and its signers are current.</td><td>Link each identity verification to the party, the evidence used and the policy version it followed.</td><td>Check date, review due date, outcome and who did it.</td></tr>
-            <tr><th>3. Offer</th><td>Look up the offer the customer accepted and the product versions behind it.</td><td>Link the offer version to the product versions and to any decision behind it. The promotional rate lives on the offer, not the product.</td><td>The exact version, issue and expiry dates, and the channel it went through.</td></tr>
-            <tr><th>4. Decide</th><td>Run the eligibility rules and send anything referred to the right person.</td><td>Link the decision to the application, the rule-set and policy versions, the evidence and the approver.</td><td>The decision itself stays in the system that owns it, along with its access and approval controls.</td></tr>
-            <tr><th>5. Agree &amp; open</th><td>Record the signed agreement and open the two accounts.</td><td>Link the agreement to the accepted offer version and to each account it governs.</td><td>Acceptance, signing, opening and first use are separate events. We keep the exact terms and dates for each.</td></tr>
-            <tr><th>6. Service &amp; monitor</th><td>Track transactions, balances, contacts, complaints and periodic reviews.</td><td>Link accounts to their transactions and balance snapshots, and link cases and interactions to the customer and account.</td><td>Source and effective date for every balance, status and case.</td></tr>
+            <tr><th>1. Identify</th><td>Find the borrower, the guarantor and other related parties (owners, signers, group companies) and every customer record held about them.</td><td>Treat each party as one thing, separate from its many customer records in CRM, core banking and origination, with agreed IDs and role types.</td><td>How each record was matched, where it came from, when it applies, and any records we couldn't resolve.</td></tr>
+            <tr><th>2. Verify</th><td>Check that identity and due diligence checks on the borrower, guarantor and signers are current.</td><td>Link each identity verification to the party, the evidence used and the policy version it followed.</td><td>Check date, review due date, outcome and who did it.</td></tr>
+            <tr><th>3. Gather financials</th><td>Collect audited financial statements, tax returns, bank statements and the guarantor's personal financial statement, then spread the figures.</td><td>Classify each financial document, link it to the party and reporting period, and tie every extracted figure to its page.</td><td>Period covered, audited or not, version, and the figures an analyst signed off in the spreading system.</td></tr>
+            <tr><th>4. Assess collateral</th><td>Order a valuation of the warehouse and check title and existing charges.</td><td>Link the collateral asset to its valuations, the proposed security interest and the facility it would secure.</td><td>Valuation date, basis, valuer and expiry; registration status of the security interest.</td></tr>
+            <tr><th>5. Decide</th><td>Run the credit rules, calculate ratios in the calculation service, and send the request to the right credit authority.</td><td>Link the credit decision to the application, the facility, the rule-set and policy versions, the evidence and the approver.</td><td>The decision, conditions and covenants stay in the system that owns them, along with its access and approval controls.</td></tr>
+            <tr><th>6. Document &amp; book</th><td>Sign the facility agreement and guarantee, register the security and open the loan account.</td><td>Link the agreement to the facility, guarantee, security interest and loan account.</td><td>Requested, approved and booked terms are kept separately with their dates.</td></tr>
+            <tr><th>7. Monitor</th><td>Test covenants, run annual reviews and revaluations, and track exposure and arrears.</td><td>Link covenant tests to new financial documents, and exposure snapshots to the facility and borrower group.</td><td>Source and effective date for every test result, valuation, exposure and status.</td></tr>
           </tbody>
         </table>
       </div>
       <div class="callout">
-        <p><strong>What "done" looks like:</strong> A reviewer picks a decision and can trace it to the application, the customer, the offer and product versions, the policy version and the documents it relied on. They can see the offered, accepted and booked terms side by side. Where a link is missing, the system says so instead of guessing. The same pattern works for a complaint, a card dispute or a periodic KYC review; only the domain pack changes.</p>
+        <p><strong>What "done" looks like:</strong> A credit reviewer picks a decision and can trace it to the application, the borrower and guarantor, their customer records, the financial documents and figures used, the valuation, the policy version and the approver. They can see the requested, approved and booked terms side by side. Where a link is missing, the system says so instead of guessing. The same pattern works for an account opening, a complaint or a periodic KYC review; only the domain pack changes.</p>
       </div>
     </section>
 
@@ -296,8 +300,9 @@
           <thead><tr><th scope="col">Concept</th><th scope="col">Working definition</th><th scope="col">Key attributes / rules</th><th scope="col">Example relationships</th></tr></thead>
           <tbody>
             <tr><th scope="row">Party</th><td>A person or organization the bank deals with or needs to know about.</td><td>Stable internal party ID, party type, status, valid-from and valid-to. A party isn't the same as any one customer, account or application record.</td><td>Party <em>acts as</em> Customer, guarantor, beneficial owner or supplier; Party <em>is related to</em> Party.</td></tr>
-            <tr><th scope="row">Party role</th><td>The capacity in which a party takes part in a relationship or process.</td><td>Role type, context, effective dates, source. The same party can be an account holder on one agreement and an authorized signer on another.</td><td>Party <em>acts as</em> account holder on an Account or signer on an Agreement.</td></tr>
+            <tr><th scope="row">Party role</th><td>The capacity in which a party takes part in a relationship or process.</td><td>Role type, context, effective dates, source. The same party can be an account holder on one agreement and an authorized signer on another.</td><td>Party <em>acts as</em> account holder on an Account, signer on an Agreement, borrower on a Credit Facility or guarantor under a Guarantee.</td></tr>
             <tr><th scope="row">Customer</th><td>A party the bank has, or is setting up, a relationship with.</td><td>Customer ID, segment, relationship status, onboarding date, servicing unit. Prospect and former customer are statuses, not separate concepts.</td><td>Customer <em>holds</em> Accounts, <em>receives</em> Offers and <em>submits</em> Applications.</td></tr>
+            <tr><th scope="row">Customer record</th><td>What one source system holds about a customer: a CRM contact, a core banking customer file, an origination or KYC system record.</td><td>Source system, record ID, linked party ID, match method and confidence, last updated, data quality status. Many customer records can describe one party, and they often disagree.</td><td>Customer Record <em>describes</em> Party; Customer Record <em>is sourced from</em> a system.</td></tr>
             <tr><th scope="row">Identity verification (KYC)</th><td>A check that confirms who a party is and records the due diligence done on them.</td><td>Check type, outcome, risk rating, completed date, review due date, evidence used, who did it. A check is a dated event, not a permanent property of the party.</td><td>Identity Verification <em>verifies</em> Party and <em>uses</em> Evidence.</td></tr>
             <tr><th scope="row">Organizational unit</th><td>A part of MNT Bank: a legal entity, business line, branch or team.</td><td>Unit ID, type, parent unit, jurisdiction, effective dates. Needed for ownership, tenancy and delegated authority.</td><td>Organizational Unit <em>offers</em> Product; Employee <em>belongs to</em> Organizational Unit.</td></tr>
             <tr><th scope="row">Employee</th><td>A person acting on behalf of the bank.</td><td>Employee ID, role, unit, delegated authorities with effective dates.</td><td>Employee <em>approves</em> a Decision within their delegated authority.</td></tr>
@@ -307,108 +312,179 @@
             <tr><th scope="row">Offer version</th><td>The exact terms in one version of an offer.</td><td>Rate or price, fees, features, conditions, issue and expiry dates. Record which version was accepted and when.</td><td>Offer Version <em>references</em> Product Version and any Decision behind it.</td></tr>
             <tr><th scope="row">Application</th><td>A request from a customer for a product, a service or a change.</td><td>Application ID, type, channel, received date, status. One application can cover several products.</td><td>Application <em>requests</em> a Product and may <em>respond to</em> an Offer.</td></tr>
             <tr><th scope="row">Case</th><td>A unit of work, such as a service request, complaint, periodic review or investigation.</td><td>Case ID, type, status, owner, service level, linked entities. Workflows and agents use the case to scope what they may see.</td><td>Case <em>concerns</em> a Customer, Account or Application.</td></tr>
-            <tr><th scope="row">Decision</th><td>An authorized outcome on an application, exception or case.</td><td>Decision ID, outcome, date, authority, conditions, rule-set and policy versions. An approval isn't an offer or an acceptance.</td><td>Decision <em>applies to</em> an Application or Case and <em>is supported by</em> Evidence.</td></tr>
+            <tr><th scope="row">Decision</th><td>An authorized outcome on an application, exception or case. A credit decision is the lending kind: approve, decline or approve with conditions.</td><td>Decision ID, type, outcome, date, authority, conditions, rule-set and policy versions. An approval isn't an offer, an acceptance or a booked facility.</td><td>Decision <em>applies to</em> an Application or Case and <em>is supported by</em> Evidence.</td></tr>
             <tr><th scope="row">Policy version</th><td>The version of a bank policy or standard that applied on a given date.</td><td>Policy ID, owner, version, effective dates, linked rules and procedures.</td><td>Decision <em>references</em> Policy Version; Product Version <em>must comply with</em> Policy Version.</td></tr>
             <tr><th scope="row">Agreement</th><td>A contract between the bank and one or more parties that sets out terms and obligations.</td><td>Agreement ID, parties, version or amendment, signed and effective dates, document reference. Draft and signed are different statuses.</td><td>Agreement <em>governs</em> Accounts and may <em>reference</em> an accepted Offer Version.</td></tr>
+            <tr><th scope="row">Credit facility</th><td>An agreed amount of credit the bank makes available to a borrower, such as a term loan, revolving line or overdraft limit.</td><td>Facility ID, type, purpose, currency, requested, approved and booked limits, tenor, pricing, repayment terms, status. Requested, approved and booked are separate values.</td><td>Agreement <em>establishes</em> Credit Facility; Credit Facility <em>is drawn through</em> a loan Account and <em>is secured by</em> a Security Interest.</td></tr>
+            <tr><th scope="row">Guarantee</th><td>A promise by a third party to meet the borrower's obligations if the borrower doesn't.</td><td>Guarantor, guaranteed facility, amount or limit, type (personal, corporate), signed and release dates. A guarantee isn't a security interest over an asset.</td><td>Party <em>acts as</em> guarantor; Guarantee <em>supports</em> Credit Facility.</td></tr>
+            <tr><th scope="row">Covenant</th><td>A condition the borrower must keep to under a credit agreement, such as a minimum debt service coverage ratio or a reporting deadline.</td><td>Covenant type, definition, threshold, test frequency and source clause. The covenant and each dated test result are separate records.</td><td>Covenant <em>applies to</em> Credit Facility; a covenant test <em>uses</em> figures from a Financial Document.</td></tr>
+            <tr><th scope="row">Credit exposure</th><td>The amount the bank stands to lose to a borrower or borrower group at a stated date and on a stated basis.</td><td>As-of date, basis (drawn, committed, risk-weighted), currency, borrower or group. Like a balance, it's a measurement, not a fixed attribute.</td><td>Credit Exposure <em>measures</em> a Credit Facility, Party or borrower group.</td></tr>
             <tr><th scope="row">Account</th><td>The record where balances and activity under an agreement are kept: a deposit, card, loan or investment account.</td><td>Account ID, source system, currency, status, opening and closing dates. An account number isn't a customer ID.</td><td>Account <em>is held by</em> Customer and <em>records</em> Transactions.</td></tr>
             <tr><th scope="row">Transaction</th><td>A single movement of value or posting on an account.</td><td>Transaction ID, amount and currency, booking and value dates, channel, counterparty, status.</td><td>Transaction <em>posts to</em> Account and may <em>involve</em> a counterparty Party.</td></tr>
             <tr><th scope="row">Balance snapshot</th><td>A balance or position for an account or customer at a stated date and on a stated basis.</td><td>As-of date, currency, basis (ledger, available, average over a period). A balance is a measurement, not a fixed attribute of the account.</td><td>Balance Snapshot <em>measures</em> an Account or Customer.</td></tr>
             <tr><th scope="row">Interaction</th><td>A contact between a customer and the bank through any channel: branch, phone, digital or adviser.</td><td>Interaction ID, channel, time, purpose, outcome, employee or agent involved.</td><td>Interaction <em>involves</em> Customer and may <em>open</em> an Application or Case.</td></tr>
             <tr><th scope="row">Collateral asset</th><td>Property pledged or proposed as security for an obligation, such as real estate, deposits or investments.</td><td>Asset ID, type, owner, description, status. Identifying an asset doesn't establish a security interest.</td><td>Collateral Asset may <em>be subject to</em> a Security Interest.</td></tr>
-            <tr><th scope="row">Security interest</th><td>A legal right over collateral that secures specified obligations, such as a lien or charge.</td><td>Grantor, secured party, scope, effective and release dates, and registration status where there is evidence for it.</td><td>Security Interest <em>relates to</em> Collateral Asset and <em>secures</em> obligations under an Agreement.</td></tr>
+            <tr><th scope="row">Collateral valuation</th><td>A dated estimate of what a collateral asset is worth.</td><td>Valuation date, basis (market, forced sale), amount and currency, valuer, method, expiry. A valuation is an event; the asset keeps every valuation it has had.</td><td>Collateral Valuation <em>values</em> Collateral Asset and <em>is evidenced by</em> a valuation report.</td></tr>
+            <tr><th scope="row">Security interest</th><td>A legal right over collateral that secures specified obligations, such as a lien or charge.</td><td>Grantor, secured party, scope, effective and release dates, and registration status where there is evidence for it.</td><td>Security Interest <em>relates to</em> Collateral Asset and <em>secures</em> obligations under an Agreement, such as a Credit Facility.</td></tr>
             <tr><th scope="row">Financial instrument</th><td>A tradable instrument such as a share, bond or fund unit that the bank holds or trades for customers.</td><td>Instrument ID (an ISIN, for example), type, issuer, currency, status.</td><td>Account <em>holds positions in</em> Financial Instrument; Party <em>issues</em> Financial Instrument.</td></tr>
             <tr><th scope="row">Evidence item</th><td>A document or recorded fact that may support a check, assessment or decision.</td><td>Source reference, document or fact type, capture time, effective period, provenance, classification, quality status.</td><td>Evidence <em>supports</em> a Decision or Identity Verification; an extracted Fact <em>is derived from</em> Evidence.</td></tr>
+            <tr><th scope="row">Financial document</th><td>A kind of evidence that reports a party's financial position or activity: audited or management accounts, tax returns, bank statements, pay slips, personal financial statements, rent rolls.</td><td>Document type, party, reporting period start and end, audited or not, preparer, version, receipt date. Figures extracted from it are candidates with page locators until an analyst signs them off.</td><td>Financial Document <em>reports on</em> Party for a period; it <em>supports</em> a Credit Decision or covenant test.</td></tr>
           </tbody>
         </table>
       </div>
       <div class="callout">
-        <p><strong>Worked example:</strong> A small-business customer already holds a current account with MNT Bank. The bank sends it a bundle offer: a business savings account at a promotional rate plus a business card. The customer accepts version 2 of the offer in the app, which creates an application. The identity checks on the business and its two signers are still current. The eligibility rules refer the card for approval, and a branch manager approves it. The customer signs one agreement that covers both products, and the bank opens two accounts. The promotional rate sits on the offer version, not on the savings product.</p>
+        <p><strong>Worked example:</strong> A manufacturer (party B-7) has three customer records: one in CRM, one in core banking and one in the origination system. It applies for a USD 2.5 million term loan (facility F-3) secured on its warehouse (collateral asset CA-5), and its owner signs a personal guarantee. The analyst spreads the FY2025 audited financial statements (FS-11). A valuation (VAL-4) puts the warehouse at USD 3.2 million, so loan-to-value is 78%. The credit rules refer the request, and a senior credit officer approves it with a debt service covenant. One agreement establishes the facility, the bank registers a security interest over the warehouse, and the loan is drawn through loan account LN-1. The approved limit sits on the facility, not on the term loan product.</p>
       </div>
       <div class="callout caution">
         <p><strong>A note on words:</strong> "Security" means three different things in a bank: the bank's legal rights over collateral (a security interest), a tradable investment (a financial instrument), and information security. Each gets its own concept and ID so nobody mixes them up. Legal and regulatory terms need sign-off from the bank's legal and compliance owners. We also keep the bank's own concepts separate from raw source fields and extracted values, and we keep every mapped value traceable to where and when it came from. When two sources disagree, we show both rather than quietly picking one.</p>
       </div>
     <figure class="diagram">
-        <figcaption id="core-diagram-caption"><strong>1. Core concept model.</strong> How parties, customers, products, offers, applications, decisions, agreements, accounts and collateral relate. See the <a href="#concept-model">concept definitions</a>. Download the <a href="mnt-bank-ontology-strategy.drawio" download>editable draw.io source</a>.</figcaption>
+        <figcaption id="core-diagram-caption"><strong>1. Core concept model.</strong> How parties, customers, products, offers, applications, decisions, agreements, accounts, credit facilities and collateral relate. See the <a href="#concept-model">concept definitions</a>. Download the <a href="mnt-bank-ontology-strategy.drawio" download>editable draw.io source</a>.</figcaption>
         <p class="small diagram-scroll-note">On a phone, scroll this diagram sideways to see all of it.</p>
         <div class="diagram-view" tabindex="0" role="region" aria-labelledby="core-diagram-caption">
           <!-- drawio:core-model -->
-          <svg viewBox="0 0 1160 660" role="img" aria-label="1. Core concept model" font-family="Arial, Helvetica, sans-serif">
-            <defs><marker id="arrow-core-model" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 10 5 0 10z" fill="#43504b"/></marker></defs>
-            <path d="M195 167.5 L270 167.5" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-core-model)"/>
-            <path d="M500 167.5 L425 167.5" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-core-model)"/>
-            <path d="M655 167.5 L730 167.5" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-core-model)"/>
-            <path d="M960 167.5 L885 167.5" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-core-model)"/>
-            <path d="M347.5 195 L347.5 300" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-core-model)"/>
-            <path d="M410 300 L515 195" fill="none" stroke="#43504b" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrow-core-model)"/>
-            <path d="M577.5 195 L577.5 300" fill="none" stroke="#43504b" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrow-core-model)"/>
-            <path d="M195 327.5 L270 327.5" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-core-model)"/>
-            <path d="M655 327.5 L730 327.5" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-core-model)"/>
-            <path d="M885 327.5 L960 327.5" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-core-model)"/>
-            <path d="M117.5 465 L117.5 355" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-core-model)"/>
-            <path d="M180 355 L300 465" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-core-model)"/>
-            <path d="M730 492.5 L655 492.5" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-core-model)"/>
-            <path d="M760 465 L610 355" fill="none" stroke="#43504b" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrow-core-model)"/>
-            <path d="M850 355 L1000 465" fill="none" stroke="#43504b" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrow-core-model)"/>
-            <text text-anchor="start" dominant-baseline="central" font-size="25" font-weight="700" fill="#102b27"><tspan x="48" y="46">MNT Bank | Enterprise core concept model</tspan></text>
-            <text text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#46534d"><tspan x="48" y="90">A party is not a customer record; an offer is not an agreement; an account is not a product.</tspan></text>
-            <rect x="40" y="140" width="155" height="55" rx="9" fill="#dce9df" stroke="#315d49"/>
-            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="117.5" y="167.5">Party</tspan></text>
-            <rect x="270" y="140" width="155" height="55" rx="9" fill="#dce9df" stroke="#315d49"/>
-            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="347.5" y="167.5">Customer</tspan></text>
-            <rect x="500" y="140" width="155" height="55" rx="9" fill="#dce9df" stroke="#315d49"/>
-            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="577.5" y="167.5">Offer / Offer Version</tspan></text>
-            <rect x="730" y="140" width="155" height="55" rx="9" fill="#dce9df" stroke="#315d49"/>
-            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="807.5" y="167.5">Product Version</tspan></text>
-            <rect x="960" y="140" width="155" height="55" rx="9" fill="#dce9df" stroke="#315d49"/>
-            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="1037.5" y="167.5">Product</tspan></text>
-            <rect x="40" y="300" width="155" height="55" rx="9" fill="#e5dfef" stroke="#71628a"/>
-            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="117.5" y="327.5">Decision</tspan></text>
-            <rect x="270" y="300" width="155" height="55" rx="9" fill="#dce9df" stroke="#315d49"/>
-            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="347.5" y="327.5">Application</tspan></text>
-            <rect x="500" y="300" width="155" height="55" rx="9" fill="#dce9df" stroke="#315d49"/>
-            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="577.5" y="327.5">Agreement</tspan></text>
-            <rect x="730" y="300" width="155" height="55" rx="9" fill="#dce9df" stroke="#315d49"/>
-            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="807.5" y="327.5">Account</tspan></text>
-            <rect x="960" y="300" width="155" height="55" rx="9" fill="#dce9df" stroke="#315d49"/>
-            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="1037.5" y="327.5">Transaction</tspan></text>
-            <rect x="40" y="465" width="155" height="55" rx="9" fill="#f5f7f4" stroke="#71628a"/>
-            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="117.5" y="492.5">Evidence Item</tspan></text>
-            <rect x="270" y="465" width="155" height="55" rx="9" fill="#e5dfef" stroke="#71628a"/>
-            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="347.5" y="492.5">Policy Version</tspan></text>
-            <rect x="500" y="465" width="155" height="55" rx="9" fill="#fbf5e8" stroke="#a27424"/>
-            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="577.5" y="492.5">Collateral Asset</tspan></text>
-            <rect x="730" y="465" width="155" height="55" rx="9" fill="#fbf5e8" stroke="#a27424"/>
-            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="807.5" y="492.5">Security Interest</tspan></text>
-            <rect x="960" y="465" width="155" height="55" rx="9" fill="#dce9df" stroke="#315d49"/>
-            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="1037.5" y="492.5">Financial Instrument</tspan></text>
-            <rect x="40" y="570" width="1075" height="50" rx="9" fill="#f5f7f4" stroke="#cbd2cd"/>
-            <text text-anchor="start" dominant-baseline="central" font-size="13" font-weight="400" fill="#1c2927"><tspan x="54" y="595">Dashed links depend on the case. Keep the exact product, offer and agreement versions. Line-of-business packs extend these concepts but can't redefine them.</tspan></text>
-            <g><rect x="204.1" y="157.94" width="56.8" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="232.5" y="167.5">acts as</tspan></text></g>
-            <g><rect x="434.1" y="157.94" width="56.8" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="462.5" y="167.5">made to</tspan></text></g>
-            <g><rect x="660.9" y="157.94" width="63.2" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="692.5" y="167.5">based on</tspan></text></g>
-            <g><rect x="906.9" y="157.94" width="31.2" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="922.5" y="167.5">has</tspan></text></g>
-            <g><rect x="319.1" y="237.94" width="56.8" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="347.5" y="247.5">submits</tspan></text></g>
-            <g><rect x="411.7" y="237.94" width="101.6" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="462.5" y="247.5">may respond to</tspan></text></g>
-            <g><rect x="536.3" y="237.94" width="82.4" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="577.5" y="247.5">if accepted</tspan></text></g>
-            <g><rect x="194.5" y="317.94" width="76" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="232.5" y="327.5">applies to</tspan></text></g>
-            <g><rect x="664.1" y="317.94" width="56.8" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="692.5" y="327.5">governs</tspan></text></g>
-            <g><rect x="894.1" y="317.94" width="56.8" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="922.5" y="327.5">records</tspan></text></g>
-            <g><rect x="85.9" y="400.44" width="63.2" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="117.5" y="410">supports</tspan></text></g>
-            <g><rect x="202" y="400.44" width="76" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="240" y="410">references</tspan></text></g>
-            <g><rect x="654.5" y="482.94" width="76" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="692.5" y="492.5">relates to</tspan></text></g>
-            <g><rect x="624.6" y="392.88" width="120.8" height="34.24" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="685" y="402.44">secures</tspan><tspan x="685" y="417.56">obligations under</tspan></text></g>
-            <g><rect x="893.4" y="400.44" width="63.2" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="925" y="410">may hold</tspan></text></g>
+          <svg viewBox="0 0 1160 890" role="img" aria-label="1. Core concept model" font-family="Arial, Helvetica, sans-serif">
+          <defs><marker id="arrow-core-model" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 10 5 0 10z" fill="#43504b"/></marker></defs>
+          <path d="M195 167.5 L270 167.5" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-core-model)"/>
+          <path d="M500 167.5 L425 167.5" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-core-model)"/>
+          <path d="M655 167.5 L730 167.5" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-core-model)"/>
+          <path d="M960 167.5 L885 167.5" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-core-model)"/>
+          <path d="M347.5 195 L347.5 300" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-core-model)"/>
+          <path d="M387.03 300 L537.97 195" fill="none" stroke="#43504b" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrow-core-model)"/>
+          <path d="M577.5 195 L577.5 300" fill="none" stroke="#43504b" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrow-core-model)"/>
+          <path d="M195 327.5 L270 327.5" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-core-model)"/>
+          <path d="M655 327.5 L730 327.5" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-core-model)"/>
+          <path d="M885 327.5 L960 327.5" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-core-model)"/>
+          <path d="M117.5 465 L117.5 355" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-core-model)"/>
+          <path d="M155.83 355 L309.17 465" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-core-model)"/>
+          <path d="M885 657.5 L960 657.5" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-core-model)"/>
+          <path d="M769.17 630 L615.83 520" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-core-model)"/>
+          <path d="M845.83 355 L999.17 465" fill="none" stroke="#43504b" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrow-core-model)"/>
+          <path d="M577.5 355 L577.5 465" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-core-model)"/>
+          <path d="M615.83 465 L769.17 355" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-core-model)"/>
+          <path d="M730 492.5 L655 492.5" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-core-model)"/>
+          <path d="M385.83 630 L539.17 520" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-core-model)"/>
+          <path d="M577.5 630 L577.5 520" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-core-model)"/>
+          <path d="M1037.5 795 L1037.5 685" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-core-model)"/>
+          <text text-anchor="start" dominant-baseline="central" font-size="25" font-weight="700" fill="#102b27"><tspan x="48" y="46">MNT Bank | Enterprise core concept model</tspan></text>
+          <text text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#46534d"><tspan x="48" y="90">A party is not a customer record; an offer is not an agreement; an account is not a product; a guarantee is not a security interest.</tspan></text>
+          <rect x="40" y="140" width="155" height="55" rx="9" fill="#dce9df" stroke="#315d49"/>
+          <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="117.5" y="167.5">Party</tspan></text>
+          <rect x="270" y="140" width="155" height="55" rx="9" fill="#dce9df" stroke="#315d49"/>
+          <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="347.5" y="167.5">Customer</tspan></text>
+          <rect x="500" y="140" width="155" height="55" rx="9" fill="#dce9df" stroke="#315d49"/>
+          <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="577.5" y="167.5">Offer / Offer Version</tspan></text>
+          <rect x="730" y="140" width="155" height="55" rx="9" fill="#dce9df" stroke="#315d49"/>
+          <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="807.5" y="167.5">Product Version</tspan></text>
+          <rect x="960" y="140" width="155" height="55" rx="9" fill="#dce9df" stroke="#315d49"/>
+          <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="1037.5" y="167.5">Product</tspan></text>
+          <rect x="40" y="300" width="155" height="55" rx="9" fill="#e5dfef" stroke="#71628a"/>
+          <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="117.5" y="327.5">Decision</tspan></text>
+          <rect x="270" y="300" width="155" height="55" rx="9" fill="#dce9df" stroke="#315d49"/>
+          <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="347.5" y="327.5">Application</tspan></text>
+          <rect x="500" y="300" width="155" height="55" rx="9" fill="#dce9df" stroke="#315d49"/>
+          <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="577.5" y="327.5">Agreement</tspan></text>
+          <rect x="730" y="300" width="155" height="55" rx="9" fill="#dce9df" stroke="#315d49"/>
+          <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="807.5" y="327.5">Account</tspan></text>
+          <rect x="960" y="300" width="155" height="55" rx="9" fill="#dce9df" stroke="#315d49"/>
+          <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="1037.5" y="327.5">Transaction</tspan></text>
+          <rect x="40" y="465" width="155" height="55" rx="9" fill="#f5f7f4" stroke="#71628a"/>
+          <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="117.5" y="492.5">Evidence Item</tspan></text>
+          <rect x="270" y="465" width="155" height="55" rx="9" fill="#e5dfef" stroke="#71628a"/>
+          <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="347.5" y="492.5">Policy Version</tspan></text>
+          <rect x="500" y="465" width="155" height="55" rx="9" fill="#dde8f2" stroke="#3c6a8f"/>
+          <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="577.5" y="492.5">Credit Facility</tspan></text>
+          <rect x="730" y="465" width="155" height="55" rx="9" fill="#dde8f2" stroke="#3c6a8f"/>
+          <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="807.5" y="492.5">Credit Exposure</tspan></text>
+          <rect x="960" y="465" width="155" height="55" rx="9" fill="#dce9df" stroke="#315d49"/>
+          <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="1037.5" y="492.5">Financial Instrument</tspan></text>
+          <rect x="270" y="630" width="155" height="55" rx="9" fill="#dde8f2" stroke="#3c6a8f"/>
+          <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="347.5" y="657.5">Guarantee</tspan></text>
+          <rect x="500" y="630" width="155" height="55" rx="9" fill="#dde8f2" stroke="#3c6a8f"/>
+          <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="577.5" y="657.5">Covenant</tspan></text>
+          <rect x="730" y="630" width="155" height="55" rx="9" fill="#fbf5e8" stroke="#a27424"/>
+          <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="807.5" y="657.5">Security Interest</tspan></text>
+          <rect x="960" y="630" width="155" height="55" rx="9" fill="#fbf5e8" stroke="#a27424"/>
+          <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="1037.5" y="657.5">Collateral Asset</tspan></text>
+          <rect x="960" y="795" width="155" height="55" rx="9" fill="#fbf5e8" stroke="#a27424"/>
+          <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#1c2927"><tspan x="1037.5" y="822.5">Collateral Valuation</tspan></text>
+          <rect x="40" y="795" width="845" height="55" rx="9" fill="#f5f7f4" stroke="#cbd2cd"/>
+          <text text-anchor="start" dominant-baseline="central" font-size="13" font-weight="400" fill="#1c2927"><tspan x="54" y="814.3">Dashed links depend on the case. Keep the exact product, offer, agreement and facility versions.</tspan><tspan x="54" y="830.7">Lending and other line-of-business packs extend these concepts but can't redefine them.</tspan></text>
+          <g><rect x="204.1" y="157.94" width="56.8" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="232.5" y="167.5">acts as</tspan></text></g>
+          <g><rect x="434.1" y="157.94" width="56.8" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="462.5" y="167.5">made to</tspan></text></g>
+          <g><rect x="660.9" y="157.94" width="63.2" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="692.5" y="167.5">based on</tspan></text></g>
+          <g><rect x="906.9" y="157.94" width="31.2" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="922.5" y="167.5">has</tspan></text></g>
+          <g><rect x="319.1" y="237.94" width="56.8" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="347.5" y="247.5">submits</tspan></text></g>
+          <g><rect x="411.7" y="237.94" width="101.6" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="462.5" y="247.5">may respond to</tspan></text></g>
+          <g><rect x="536.3" y="237.94" width="82.4" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="577.5" y="247.5">if accepted</tspan></text></g>
+          <g><rect x="194.5" y="317.94" width="76" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="232.5" y="327.5">applies to</tspan></text></g>
+          <g><rect x="664.1" y="317.94" width="56.8" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="692.5" y="327.5">governs</tspan></text></g>
+          <g><rect x="894.1" y="317.94" width="56.8" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="922.5" y="327.5">records</tspan></text></g>
+          <g><rect x="85.9" y="400.44" width="63.2" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="117.5" y="410">supports</tspan></text></g>
+          <g><rect x="194.5" y="400.44" width="76" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="232.5" y="410">references</tspan></text></g>
+          <g><rect x="884.5" y="647.94" width="76" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="922.5" y="657.5">relates to</tspan></text></g>
+          <g><rect x="664.1" y="565.44" width="56.8" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="692.5" y="575">secures</tspan></text></g>
+          <g><rect x="890.9" y="400.44" width="63.2" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="922.5" y="410">may hold</tspan></text></g>
+          <g><rect x="536.3" y="400.44" width="82.4" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="577.5" y="410">establishes</tspan></text></g>
+          <g><rect x="644.9" y="400.44" width="95.2" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="692.5" y="410">drawn through</tspan></text></g>
+          <g><rect x="660.9" y="482.94" width="63.2" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="692.5" y="492.5">measures</tspan></text></g>
+          <g><rect x="430.9" y="565.44" width="63.2" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="462.5" y="575">supports</tspan></text></g>
+          <g><rect x="539.5" y="565.44" width="76" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="577.5" y="575">applies to</tspan></text></g>
+          <g><rect x="1012.3" y="730.44" width="50.4" height="19.12" fill="#ffffff"/><text text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="400" fill="#102b27"><tspan x="1037.5" y="740">values</tspan></text></g>
           </svg>
         </div>
         <ul class="legend" aria-label="Legend">
           <li><span class="swatch green" aria-hidden="true"></span>Party, product, contract and account concepts</li>
           <li><span class="swatch purple" aria-hidden="true"></span>Decisions and policy</li>
-          <li><span class="swatch gold" aria-hidden="true"></span>Collateral and security interests</li>
+          <li><span class="swatch blue" aria-hidden="true"></span>Credit and lending</li>
+          <li><span class="swatch gold" aria-hidden="true"></span>Collateral, valuations and security interests</li>
           <li><span class="swatch light" aria-hidden="true"></span>Evidence</li>
           <li><span class="line-swatch solid" aria-hidden="true"></span>Relationship that always applies</li>
           <li><span class="line-swatch dashed" aria-hidden="true"></span>Relationship that depends on the case</li>
         </ul>
       </figure>
+    </section>
+
+    <section id="lending" class="detailed">
+      <p class="section-label">Lending in detail</p>
+      <h2>Credit concepts in the core, with the lending pack on top</h2>
+      <p class="lead">Lending uses more of the core than any other domain, and it's where mixed-up terms cost the most. A limit can be requested, approved or booked. A valuation can be current or stale. A financial statement can be the latest one or one that has been replaced. We put the shared credit concepts in the core so lending, cards, treasury and risk all use them the same way, and keep the lending-only detail in the lending pack.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Lifecycle stage</th><th scope="col">Concepts used</th><th scope="col">Records and documents</th><th scope="col">Rules and checks</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Origination</th><td>Party, party role (borrower, guarantor), customer, customer record, application, credit facility (requested)</td><td>Application form, CRM and core banking customer records, ownership structure</td><td>KYC current; related parties and borrower group identified</td></tr>
+            <tr><th scope="row">Underwriting</th><td>Financial document, extracted fact, collateral asset, collateral valuation, credit exposure</td><td>Audited and management accounts, tax returns, bank statements, personal financial statements, valuation reports, title searches</td><td>Ratios such as debt service coverage and loan-to-value, calculated in a tested calculation service</td></tr>
+            <tr><th scope="row">Approval</th><td>Credit decision, policy version, employee (delegated authority)</td><td>Credit memo, rule results, committee minutes</td><td>Credit rules, delegated authority limits, policy exceptions</td></tr>
+            <tr><th scope="row">Documentation and booking</th><td>Agreement, credit facility (approved, booked), guarantee, covenant, security interest, loan account</td><td>Facility agreement, guarantee, security documents, registration certificates</td><td>Conditions precedent met; booked terms match the approved terms</td></tr>
+            <tr><th scope="row">Monitoring</th><td>Covenant, credit exposure, balance snapshot, transaction, collateral valuation</td><td>Periodic financial documents, compliance certificates, revaluations</td><td>Covenant tests, annual review due dates, revaluation triggers, early warning signs</td></tr>
+            <tr><th scope="row">Arrears and exit</th><td>Account, case, decision, security interest</td><td>Arrears notices, restructuring agreements, release documents</td><td>Arrears and forbearance rules, security release checks</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid two" style="margin-top:12px">
+        <article class="card">
+          <h3>Customer records</h3>
+          <ul>
+            <li>A borrower usually has several customer records: CRM, core banking, origination, KYC and sometimes card or treasury systems. We link each record to one party and keep the records as they are.</li>
+            <li>Every link records how it was made (shared ID, registry number, reviewed match) and when. We don't merge records on name similarity alone.</li>
+            <li>When records disagree, for example on registered address or ownership, we show both with their sources and dates and send the conflict to the data owner.</li>
+            <li>Agents see the party and the records the user is allowed to see, never a quietly merged "golden record" with no lineage.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Financial documents</h3>
+          <ul>
+            <li>Each document is classified by type, linked to the party and reporting period, and versioned. A restated set of accounts replaces the old one without deleting it.</li>
+            <li>We extract figures such as revenue, EBITDA, net income, total debt, interest expense and cash, each with a page locator and confidence score.</li>
+            <li>Extracted figures are candidates. The figures an analyst signs off in the spreading system are the ones rules and covenant tests use.</li>
+            <li>We flag missing or stale documents, for example statements older than the policy allows or a missing guarantor statement.</li>
+          </ul>
+        </article>
+      </div>
+      <div class="callout caution">
+        <p><strong>Things we keep apart in lending:</strong> requested, approved and booked limits; a guarantee and a security interest; a covenant and each test result; a collateral asset and each valuation; a balance and an exposure; the figure in a document and the figure an analyst signed off. Each has its own concept or attribute, and each is dated.</p>
+      </div>
     </section>
 
     <section id="design-principles">
@@ -601,8 +677,8 @@
             <tr><th scope="row">0. Sources and connectors</th><td>Core banking, CRM, product and origination systems, card and payment platforms, document management, customer or staff uploads, and external feeds such as identity checks or company registry searches.</td><td>Register each source in the metadata catalog first: owner, authority, classification, tenant, retention, and what it may be used for. Each connector uses its own tenant-scoped workload identity.</td><td>The source is signed off and registered; the connector is tested and monitored.</td></tr>
             <tr><th scope="row">1. Landing (raw)</th><td>Immutable, as-received files and records, plus a manifest: tenant ID, source, source version, checksum, received time, and classification hint.</td><td>Write-only for connectors; no agent, model, or general user access. Encrypted with the tenant's key. Short retention per records policy. Items without a valid tenant tag go to quarantine.</td><td>Manifest is complete and the checksum is recorded.</td></tr>
             <tr><th scope="row">2. Validation and quarantine</th><td>Technical and policy checks: malware scan, file type and size, schema conformance, duplicate detection, tenant and classification checks, and sensitive-data detection.</td><td>Failed items are quarantined with a reason code and routed to the source owner. Quarantined content is never processed downstream or indexed.</td><td>All mandatory checks pass, or a signed-off exception is recorded.</td></tr>
-            <tr><th scope="row">3. Extraction and parsing</th><td>OCR, layout and table extraction, document classification (for example, account opening form, ID document, proof of address, signed agreement), field and clause extraction, and section-aware chunking.</td><td>Record parser or model version, page and offset locators, and field-level confidence. Text inside documents is treated as data, never as instructions. Outputs are candidates, not facts.</td><td>Extraction meets the per-document-type quality threshold; otherwise it goes to human review.</td></tr>
-            <tr><th scope="row">4. Standardization and enrichment</th><td>Normalize dates, units, and currencies; map fields and clauses to ontology concept IDs; resolve entities (customer, account, product); link to source records; apply data-quality rules.</td><td>No merges based on name similarity alone. Conflicts with the system of record are flagged, not overwritten. Low-confidence or conflicting items go to a human review queue.</td><td>Mappings validated against the current ontology and mapping versions; quality rules pass.</td></tr>
+            <tr><th scope="row">3. Extraction and parsing</th><td>OCR, layout and table extraction, document classification (for example, financial statements, tax returns, bank statements, valuation reports, ID documents, signed agreements), field and clause extraction, and section-aware chunking.</td><td>Record parser or model version, page and offset locators, and field-level confidence. Text inside documents is treated as data, never as instructions. Outputs are candidates, not facts.</td><td>Extraction meets the per-document-type quality threshold; otherwise it goes to human review.</td></tr>
+            <tr><th scope="row">4. Standardization and enrichment</th><td>Normalize dates, units, and currencies; map fields and clauses to ontology concept IDs; resolve entities (party, customer record, facility, account, collateral); link to source records; apply data-quality rules.</td><td>No merges based on name similarity alone. Conflicts with the system of record are flagged, not overwritten. Low-confidence or conflicting items go to a human review queue.</td><td>Mappings validated against the current ontology and mapping versions; quality rules pass.</td></tr>
             <tr><th scope="row">5. Curated (trusted)</th><td>Validated facts, assertions, and evidence records with lineage, verification status, effective dates, and handling labels.</td><td>Published in versions; changes are traceable to the source and reviewer. Read access is limited to platform services.</td><td>Required provenance, classification, and review status are present.</td></tr>
             <tr><th scope="row">6. Serving (knowledge)</th><td>Linked views, metadata catalog updates, keyword and vector indexes, rule-input views, and evaluation datasets.</td><td>Rebuildable from Curated plus versions. Tenant-scoped indexes and partitions. Accessed only through the agreed data routes and MCP/API tools.</td><td>Index and view builds pass retrieval and access regression tests before switching over.</td></tr>
           </tbody>
@@ -632,21 +708,22 @@
       <pre aria-label="Example ingestion manifest"><code>{
   "lineage_id": "LIN-EXAMPLE-204",
   "tenant_id": "TENANT-A",
-  "source": {"system": "document-management", "document_id": "DOC-8",
+  "source": {"system": "document-management", "document_id": "FS-11",
              "version": "2", "checksum": "sha256:EXAMPLE"},
   "received_at": "2026-11-28T14:05:00Z",
   "zones": [
     {"zone": "landing", "status": "stored"},
     {"zone": "validation", "status": "passed", "checks": ["malware", "type", "tenant", "duplicate"]},
     {"zone": "extraction", "status": "passed", "parser_version": "doc-parse-3.1",
-     "document_type": "proof_of_address", "min_field_confidence": 0.93},
+     "document_type": "financial_statement_audited", "period_end": "2025-12-31",
+     "min_field_confidence": 0.93},
     {"zone": "standardization", "status": "needs_review",
-     "issue": "Address does not match the customer record"}
+     "issue": "Total debt on page 4 differs from the signed-off spread"}
   ],
-  "ontology_version": "core-v1", "mapping_version": "onboarding-map-4",
-  "classification": "confidential", "retention_policy": "customer-file"
+  "ontology_version": "core-v1", "mapping_version": "lending-map-4",
+  "classification": "confidential", "retention_policy": "credit-file"
 }</code></pre>
-      <div class="callout caution"><p><strong>Extracted values are evidence, not truth:</strong> A rate parsed from an offer letter can be cited and compared, but it does not replace the rate on the account in the system of record. Mismatches are reported as findings for review.</p></div>
+      <div class="callout caution"><p><strong>Extracted values are evidence, not truth:</strong> A net income figure parsed from a financial statement can be cited and compared, but it does not replace the figure an analyst signed off in the spreading system. Mismatches are reported as findings for review.</p></div>
     <figure class="diagram">
         <figcaption id="ingestion-diagram-caption"><strong>6. Ingestion zones.</strong> Landing, validation, extraction, standardization, curated, and serving zones with quarantine and review paths. See the <a href="#ingestion">ingestion layer</a>.</figcaption>
         <p class="small diagram-scroll-note">On a phone, scroll this diagram sideways to see all of it.</p>
@@ -786,16 +863,16 @@
           <thead><tr><th scope="col">Layer</th><th scope="col">What we keep here</th><th scope="col">Example, and what it isn't for</th></tr></thead>
           <tbody>
             <tr><th scope="row">Domain knowledge / ontology</th><td>Definitions, synonyms, relationships, roles, ID conventions, valid states, units, business rules of thumb, evidence requirements and workflow guidance. Each item has an owner and a version.</td><td>What separates a party from a customer, a product from an offer, or a security interest from a financial instrument. The policy documents themselves stay in the policy repository. We link to them, and executable rules live in the rules service.</td></tr>
-            <tr><th scope="row">Linked views</th><td>Selected real instances and the links between them: IDs from the bank and from each source, where each link came from, when it was true, when we recorded it, and whether anyone has verified it.</td><td>Offer O-17 version 2 was made to customer P-12; agreement A-4 points to that version; accounts AC-1 and AC-2 sit under A-4. These are tables in the existing data platform, not a separate database. We don't copy every transaction into them, and an extracted link isn't treated as verified.</td></tr>
+            <tr><th scope="row">Linked views</th><td>Selected real instances and the links between them: IDs from the bank and from each source, where each link came from, when it was true, when we recorded it, and whether anyone has verified it.</td><td>Party B-7 is described by three customer records; facility F-3 is secured on warehouse CA-5; valuation VAL-4 values CA-5; loan account LN-1 draws on F-3. These are tables in the existing data platform, not a separate database. We don't copy every transaction into them, and an extracted link isn't treated as verified.</td></tr>
             <tr><th scope="row">Metadata catalog</th><td>What each source and field is, how it maps to the ontology, who owns it, its classification, access rules, lineage, freshness, retention and quality. Also which agents and tools exist and what version they're on.</td><td>Where the real account balance lives, who owns it, how often it updates and which service exposes it. The catalog helps with access decisions, but live permissions are still checked against the actual access policy.</td></tr>
             <tr><th scope="row">Document store + search indexes</th><td>The documents stay in their repository. The index holds excerpts or pointers, embeddings, keywords, concept and entity tags, document version, page or section, and access and validity details.</td><td>Finding the right policy clause or the exact wording of an accepted offer. A similarity match tells you where to look; it doesn't prove a fact or a legal status. Indexes can always be rebuilt; they're never the master copy.</td></tr>
-            <tr><th scope="row">Source systems and rules services</th><td>Current and historical business facts in the systems that own them, plus calculations, eligibility checks and rules in controlled services.</td><td>An account balance, a decision or a KYC outcome as of a given date. Calculated figures, such as an average balance, come from a tested calculation service. We never ask search or an LLM for a balance.</td></tr>
+            <tr><th scope="row">Source systems and rules services</th><td>Current and historical business facts in the systems that own them, plus calculations, eligibility checks and rules in controlled services.</td><td>An account balance, a decision or a KYC outcome as of a given date. Calculated figures, such as loan-to-value or debt service coverage, come from a tested calculation service. We never ask search or an LLM for a balance or a ratio.</td></tr>
             <tr><th scope="row">MCP server / API layer</th><td>The tools, and where useful the resources and prompt templates, that agents can call. Each has a typed contract, scopes, limits, audit behaviour and error codes.</td><td>Tools to fetch an offer, walk a case's relationships, or search policy. MCP is a way to connect to these services. It doesn't store knowledge, run workflows or guarantee access control on its own.</td></tr>
             <tr><th scope="row">Workflow state and evaluation stores</th><td>Per-run plans, task status, evidence references, agent outputs, approvals, trace IDs and expiry. Test cases and reusable knowledge are kept separately.</td><td>"Waiting for reviewer" and which document versions a draft relied on. Chat history, agent reasoning and generated summaries don't become bank knowledge just because they were saved.</td></tr>
           </tbody>
         </table>
       </div>
-      <div class="callout"><p><strong>One policy, five views of it:</strong> The product eligibility policy lives in the document repository. The catalog records its owner, version, dates and handling rules. The search index helps find the right clause. The linked views connect it to the concepts and decisions it affects. An MCP tool fetches the passage an agent is allowed to see. Shared IDs tie these together, and the original document stays the real policy.</p></div>
+      <div class="callout"><p><strong>One policy, five views of it:</strong> The commercial credit policy lives in the document repository. The catalog records its owner, version, dates and handling rules. The search index helps find the right clause. The linked views connect it to the concepts and decisions it affects. An MCP tool fetches the passage an agent is allowed to see. Shared IDs tie these together, and the original document stays the real policy.</p></div>
     </section>
 
     <section id="capture-templates" class="detailed">
@@ -836,33 +913,33 @@
           </tbody>
         </table>
       </div>
-      <h3 style="margin-top:14px">Example context envelope for an offer review</h3>
+      <h3 style="margin-top:14px">Example context envelope for a credit review</h3>
       <p class="small">Made-up data. These are our own application fields, not part of the MCP standard. Login and access checks happen separately in the platform.</p>
       <pre aria-label="Example context envelope"><code>{
-  "task": "Check whether customer P-12 has what offer O-17 requires; identify gaps",
+  "task": "Check whether borrower B-7's request for facility F-3 is ready for credit review; identify gaps",
   "scope": {
     "tenant_id": "TENANT-A",
-    "case_id": "C-12", "customer_id": "P-12",
-    "purpose": "product_eligibility", "as_of": "2026-12-01"
+    "case_id": "C-21", "party_id": "B-7", "facility_id": "F-3",
+    "purpose": "credit_review", "as_of": "2026-12-01"
   },
   "versions": {
-    "ontology": "core-v1", "workflow": "offer-review-v1"
+    "ontology": "core-v1", "domain_pack": "lending-v1", "workflow": "credit-review-v1"
   },
-  "concept_refs": ["Customer", "IdentityVerification", "OfferVersion"],
+  "concept_refs": ["CreditFacility", "FinancialDocument", "CollateralValuation", "Guarantee"],
   "facts": [{
-    "subject": "KYC-3", "predicate": "verifies", "object": "P-12",
-    "source_ref": "kyc-system/record-3",
-    "valid_from": "2026-10-15", "verification_status": "source_recorded"
+    "subject": "VAL-4", "predicate": "values", "object": "CA-5",
+    "value": 3200000, "currency": "USD", "source_ref": "valuation-system/VAL-4",
+    "valid_from": "2026-09-30", "verification_status": "source_recorded"
   }],
   "evidence_refs": [{
-    "document_id": "DOC-8", "version": "2", "section": "Page 1"
+    "document_id": "FS-11", "version": "1", "section": "Page 4"
   }],
-  "gaps": ["Signed terms acknowledgement not found"],
-  "allowed_tool_refs": ["get_customer_profile", "get_offer_version", "fetch_evidence"],
+  "gaps": ["Guarantor's personal financial statement not found"],
+  "allowed_tool_refs": ["get_customer_profile", "get_facility", "get_financial_documents", "fetch_evidence"],
   "output_contract": "findings-with-citations-and-gaps-v1",
-  "trace_id": "RUN-EXAMPLE-12"
+  "trace_id": "RUN-EXAMPLE-21"
 }</code></pre>
-      <div class="callout caution"><p><strong>Finding a document is not a compliance opinion.</strong> An agent can say what a record or document shows and point out what's missing. It can't conclude that a customer has passed due diligence, is eligible for a product or meets a regulatory requirement just because a link between records or a relevant document exists. Those calls belong to the bank's authorized reviewers and its rules.</p></div>
+      <div class="callout caution"><p><strong>Finding a document is not a compliance opinion.</strong> An agent can say what a record or document shows and point out what's missing. It can't conclude that a customer has passed due diligence, should get credit or meets a regulatory requirement just because a link between records or a relevant document exists. Those calls belong to the bank's authorized reviewers and its rules.</p></div>
     <figure class="diagram">
         <figcaption id="context-diagram-caption"><strong>3. Context enrichment.</strong> From an authorized customer query to evidence retrieval and verification. See the <a href="#context-enrichment">runtime flow</a>.</figcaption>
         <p class="small diagram-scroll-note">On a phone, scroll this diagram sideways to see all of it.</p>
@@ -875,11 +952,11 @@
             <path d="M970 200 L970 280" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-context)"/>
             <path d="M820 325 L730 325" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-context)"/>
             <path d="M430 325 L340 325" fill="none" stroke="#43504b" stroke-width="1.4" marker-end="url(#arrow-context)"/>
-            <text text-anchor="start" dominant-baseline="central" font-size="25" font-weight="700" fill="#102b27"><tspan x="48" y="47.5">Context enrichment | Is customer P-12 ready for offer O-17?</tspan></text>
+            <text text-anchor="start" dominant-baseline="central" font-size="25" font-weight="700" fill="#102b27"><tspan x="48" y="47.5">Context enrichment | Is borrower B-7 ready for credit review?</tspan></text>
             <rect x="40" y="110" width="300" height="90" rx="9" fill="#dce9df" stroke="#315d49"/>
             <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="400" fill="#1c2927"><tspan x="190" y="137.36">1. Scope the task</tspan><tspan x="190" y="155">Authenticate caller and agent; confirm case,</tspan><tspan x="190" y="172.64">purpose and as-of date.</tspan></text>
             <rect x="430" y="110" width="300" height="90" rx="9" fill="#dce9df" stroke="#315d49"/>
-            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="400" fill="#1c2927"><tspan x="580" y="137.36">2. Resolve identity and meaning</tspan><tspan x="580" y="155">Map terms to concept IDs and resolve P-12 in</tspan><tspan x="580" y="172.64">the authorized case.</tspan></text>
+            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="400" fill="#1c2927"><tspan x="580" y="137.36">2. Resolve identity and meaning</tspan><tspan x="580" y="155">Map terms to concept IDs and resolve B-7 in</tspan><tspan x="580" y="172.64">the authorized case.</tspan></text>
             <rect x="820" y="110" width="300" height="90" rx="9" fill="#dce9df" stroke="#315d49"/>
             <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="400" fill="#1c2927"><tspan x="970" y="137.36">3. Expand and retrieve</tspan><tspan x="970" y="155">Traverse allowed links; fetch recorded status</tspan><tspan x="970" y="172.64">and search for applicable clauses.</tspan></text>
             <rect x="820" y="280" width="300" height="90" rx="9" fill="#e5dfef" stroke="#71628a"/>
@@ -887,7 +964,7 @@
             <rect x="430" y="280" width="300" height="90" rx="9" fill="#e5dfef" stroke="#71628a"/>
             <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="400" fill="#1c2927"><tspan x="580" y="307.36">5. Assemble the context envelope</tspan><tspan x="580" y="325">Send only needed facts, source references,</tspan><tspan x="580" y="342.64">gaps and output contract.</tspan></text>
             <rect x="40" y="280" width="300" height="90" rx="9" fill="#e5dfef" stroke="#71628a"/>
-            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="400" fill="#1c2927"><tspan x="190" y="307.36">6. Verify and respond</tspan><tspan x="190" y="325">Cite material claims; report missing</tspan><tspan x="190" y="342.64">evidence; never infer eligibility.</tspan></text>
+            <text text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="400" fill="#1c2927"><tspan x="190" y="307.36">6. Verify and respond</tspan><tspan x="190" y="325">Cite material claims; report missing</tspan><tspan x="190" y="342.64">evidence; never infer approval.</tspan></text>
             <rect x="40" y="445" width="1080" height="65" rx="9" fill="#f5f7f4" stroke="#cbd2cd"/>
             <text text-anchor="start" dominant-baseline="central" font-size="14" font-weight="400" fill="#1c2927"><tspan x="54" y="477.5">Handoff between specialists: pass task, scope, trace ID and evidence handles. Reauthorize as the recipient before fetching referenced evidence.</tspan></text>
             <rect x="40" y="535" width="1080" height="65" rx="9" fill="#fbf5e8" stroke="#a27424"/>
@@ -911,9 +988,10 @@
           <thead><tr><th scope="col">Proposed agent</th><th scope="col">What it does</th><th scope="col">What it hands back, and its limits</th></tr></thead>
           <tbody>
             <tr><th scope="row">Coordinator / workflow engine</th><td>Checks the task, picks the steps, hands out independent work, and keeps track of state, deadlines, cancellations and budgets.</td><td>Task assignments and status. Workflow steps and access rules are enforced in code, not left to the coordinator's prompt.</td></tr>
-            <tr><th scope="row">Product and offer agent</th><td>Uses product definitions and offer records to compare offered, accepted and booked terms.</td><td>A side-by-side comparison with sources and any discrepancies. It can't approve a pricing exception or send an offer.</td></tr>
-            <tr><th scope="row">Customer and due diligence agent</th><td>Pulls the party, role, relationship and identity verification records the user is allowed to see.</td><td>A summary of who the customer is and what checks are on file, with sources and gaps. It doesn't clear an alert or make a KYC decision.</td></tr>
-            <tr><th scope="row">Policy and evidence agent</th><td>Finds the policy sections and evidence requirements that apply to the case and date.</td><td>The requirements, with citations, and what evidence is missing. Policy wording doesn't automatically become an eligibility decision.</td></tr>
+            <tr><th scope="row">Credit and collateral agent</th><td>Uses facility, guarantee, covenant, collateral and valuation records to compare requested, approved and booked terms.</td><td>A side-by-side comparison with sources and any discrepancies, including stale valuations. It can't approve a limit, a pricing exception or a covenant waiver.</td></tr>
+            <tr><th scope="row">Financial documents agent</th><td>Finds the borrower's and guarantor's financial documents, checks periods and versions, and compares extracted figures with the signed-off spread.</td><td>A list of documents with periods, missing or stale items, and mismatches with page citations. It doesn't calculate ratios or change figures.</td></tr>
+            <tr><th scope="row">Customer and due diligence agent</th><td>Pulls the party, roles, related parties, customer records and identity verification records the user is allowed to see.</td><td>A summary of who the customer is and what checks are on file, with sources and gaps. It doesn't clear an alert or make a KYC decision.</td></tr>
+            <tr><th scope="row">Policy and evidence agent</th><td>Finds the policy sections and evidence requirements that apply to the case and date.</td><td>The requirements, with citations, and what evidence is missing. Policy wording doesn't automatically become a credit decision.</td></tr>
             <tr><th scope="row">Verifier</th><td>Checks the output format, citations, source versions and rule-based checks, and sends anything significant to a person.</td><td>Supported findings, contradictions and open items. A second LLM agreeing is not proof, and it doesn't replace a human sign-off.</td></tr>
             <tr><th scope="row">Decision-preparation agent</th><td>Gathers rule inputs in ontology terms, calls the rules service, and explains the result from the reason codes and evidence.</td><td>A decision pack sent to whoever has authority to decide. It can't calculate or override a rule result. See <a href="#decisioning">rules and decisioning</a>.</td></tr>
           </tbody>
@@ -935,11 +1013,13 @@
           <tbody>
             <tr><th scope="row"><span class="code">resolve_concept</span></th><td>A term, a domain and optionally a model version</td><td>Matching concept IDs, definitions, aliases and the model version.</td><td>If the term is ambiguous, say so. Don't pick one.</td></tr>
             <tr><th scope="row"><span class="code">get_case_relationships</span></th><td>Case or entity ID, allowed relationship types, as-of date, maximum depth and page size</td><td>The entities and links the user may see, with sources, dates and verification status.</td><td>The server caps depth and results. No free-form queries and no wandering into other cases.</td></tr>
-            <tr><th scope="row"><span class="code">get_offer_version</span></th><td>Offer ID and exact version</td><td>Terms, status, acceptance record if any, product version, and decision and agreement references.</td><td>Exact match only. It never swaps in the latest version when you asked for the accepted one.</td></tr>
-            <tr><th scope="row"><span class="code">get_customer_profile</span></th><td>Customer ID, purpose and as-of date</td><td>Party details, roles, related parties, identity verification records, relationship status and source timestamps.</td><td>Only the fields this purpose allows. A recorded status is not a compliance decision. Missing history comes back as a gap.</td></tr>
+            <tr><th scope="row"><span class="code">get_facility</span></th><td>Facility ID, which terms (requested, approved or booked) and as-of date</td><td>Limit, tenor, pricing, repayment terms, covenants, guarantees, collateral and security references, decision and agreement references.</td><td>Returns only the terms asked for. It never swaps booked terms in for approved ones.</td></tr>
+            <tr><th scope="row"><span class="code">get_financial_documents</span></th><td>Party ID, document types, reporting periods, as-of date</td><td>Documents with type, period, audited flag and version, plus extracted figures with page locators, confidence and sign-off status.</td><td>Extracted figures are labelled as candidates. Superseded versions come back only when asked for.</td></tr>
+            <tr><th scope="row"><span class="code">get_collateral_summary</span></th><td>Facility or asset ID, as-of date</td><td>Collateral assets, their valuations with dates and basis, and security interests with registration status.</td><td>Stale valuations are flagged, not hidden. No ratios are calculated here.</td></tr>
+            <tr><th scope="row"><span class="code">get_customer_profile</span></th><td>Customer ID, purpose and as-of date</td><td>Party details, roles, related parties, the customer records behind them in each source system, identity verification records, relationship status and source timestamps.</td><td>Only the fields this purpose allows. A recorded status is not a compliance decision. Missing history comes back as a gap.</td></tr>
             <tr><th scope="row"><span class="code">search_policy_evidence</span></th><td>Question, concept IDs, product and jurisdiction, date, maximum results</td><td>Excerpts the user may see, with document version, section or page, effective dates and search scores.</td><td>Access and applicability filters run before any model sees the text. A search score is not confidence that something is true.</td></tr>
             <tr><th scope="row"><span class="code">fetch_evidence</span></th><td>Document or record handle, version, section or location</td><td>The extract, where it came from, its version and handling labels.</td><td>Access is checked on every fetch. Holding a reference doesn't give you access.</td></tr>
-            <tr><th scope="row"><span class="code">evaluate_eligibility_rules</span></th><td>Case, application and offer IDs, inputs in ontology terms with sources, as-of date</td><td>Outcome, which rules fired, reason codes, missing inputs, who needs to approve, rule-set version and trace ID.</td><td>Advisory only in the early phases. The service picks the rule version and checks the inputs. Every call is logged.</td></tr>
+            <tr><th scope="row"><span class="code">evaluate_credit_rules</span></th><td>Case, application and facility IDs, inputs in ontology terms with sources, as-of date</td><td>Outcome, which rules fired, reason codes, missing inputs, who needs to approve, rule-set version and trace ID.</td><td>Advisory only in the early phases. The service picks the rule version and checks the inputs. Every call is logged.</td></tr>
             <tr><th scope="row"><span class="code">explain_reason_codes</span></th><td>Reason codes and rule-set version</td><td>The approved wording for each code and links to the policy sections.</td><td>The agent summarises the approved wording. It doesn't make up its own reasons.</td></tr>
           </tbody>
         </table>
@@ -963,12 +1043,12 @@
     <section id="decisioning" class="detailed">
       <p class="section-label">Business rules and decisioning</p>
       <h2>Decision logic stays in a rules engine, versioned and written in ontology terms</h2>
-      <p class="lead">Agents help prepare and explain decisions such as product eligibility, pricing exceptions or onboarding approvals. They don't make them. A business rules engine (or decision service) runs the decision logic the same way every time. People with the right authority make the actual decision, and the decision system keeps the record. The ontology's job here is to make sure the rules, the agents and the data mappings all use the same terms.</p>
+      <p class="lead">Agents help prepare and explain decisions such as credit approvals, covenant waivers, pricing exceptions or onboarding approvals. They don't make them. A business rules engine (or decision service) runs the decision logic the same way every time. People with the right authority make the actual decision, and the decision system keeps the record. The ontology's job here is to make sure the rules, the agents and the data mappings all use the same terms.</p>
       <div class="table-wrap">
         <table>
           <thead><tr><th scope="col">Component</th><th scope="col">Does</th><th scope="col">Doesn't</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Business rules engine / decision service</th><td>Runs versioned rule sets: eligibility, policy limits, document completeness, routing to the right authority, KYC refresh checks. The same inputs and rule version always give the same answer. Returns the outcome, the rules that fired, reason codes and any missing inputs.</td><td>Gather or interpret documents, fill in missing inputs, or give final approval where a person has to sign off.</td></tr>
+            <tr><th scope="row">Business rules engine / decision service</th><td>Runs versioned rule sets: credit policy limits, collateral cover, eligibility, document completeness, routing to the right authority, KYC refresh checks. The same inputs and rule version always give the same answer. Returns the outcome, the rules that fired, reason codes and any missing inputs.</td><td>Gather or interpret documents, fill in missing inputs, or give final approval where a person has to sign off.</td></tr>
             <tr><th scope="row">Decision models</th><td>Decision tables (DMN, for example), scorecards and statistical models. Each has an owner, a version, effective dates and validation evidence.</td><td>Run unregistered models or score anything with a prompt. Models used in customer-affecting decisions go through model risk management.</td></tr>
             <tr><th scope="row">Decision-preparation agent</th><td>Collects rule inputs through the agreed tools, checks they're complete and current, calls the decision service, explains the result from reason codes and evidence, and sends the case to the right person.</td><td>Calculate eligibility, limits, ratios or pricing. Override or reinterpret a rule result. Keep tweaking inputs until it gets a different answer.</td></tr>
             <tr><th scope="row">Authorized approver</th><td>Approves, declines, adds conditions or overrides within their delegated authority, and records why.</td><td>Not applicable.</td></tr>
@@ -981,18 +1061,19 @@
         <article class="card">
           <h3>How rules connect to the ontology</h3>
           <ul>
-            <li>Each rule input points at a concept attribute, such as <span class="code">Party.type</span>, <span class="code">BalanceSnapshot.amount</span>, <span class="code">IdentityVerification.reviewDue</span> or <span class="code">ProductVersion.minBalance</span>, with its unit, currency and as-of convention spelled out.</li>
+            <li>Each rule input points at a concept attribute, such as <span class="code">CreditFacility.requestedLimit</span>, <span class="code">CollateralValuation.marketValue</span>, <span class="code">FinancialDocument.periodEnd</span> or <span class="code">IdentityVerification.reviewDue</span>, with its unit, currency and as-of convention spelled out.</li>
             <li>Each rule set publishes an input contract: which attributes it needs, where each one should come from, how fresh it must be, and what happens when a value is missing.</li>
             <li>Rule sets record which ontology and policy versions they depend on. When a concept changes, we check which rules are affected.</li>
             <li>Reason codes link to agreed explanation text and policy sections, so agents explain outcomes the same way every time.</li>
           </ul>
         </article>
         <article class="card">
-          <h3>Example rule (product policy sets the real thresholds)</h3>
-          <p><strong>ELIG-01 · Premier package eligibility</strong></p>
-          <p>IF the customer's average relationship balance over the last three months is below the minimum in the product version<br>AND there is no qualifying salary deposit<br>THEN outcome = <em>refer</em>; reason = ELIG-01; needs a branch manager.</p>
-          <p>IF the customer's identity verification is past its review date, outcome = <em>insufficient data</em>; reason = KYC-STALE.</p>
-          <p class="small">Made up for this document. The product and compliance teams own the real rules, thresholds and authority levels.</p>
+          <h3>Example rule (credit policy sets the real thresholds)</h3>
+          <p><strong>CR-LTV-01 · Commercial real estate loan-to-value</strong></p>
+          <p>IF the requested limit divided by the latest market valuation of the collateral (calculated by the calculation service) is above 70%<br>THEN outcome = <em>refer</em>; reason = CR-LTV-01; needs a senior credit officer.</p>
+          <p>IF the latest valuation is more than 12 months old, outcome = <em>insufficient data</em>; reason = VAL-STALE.</p>
+          <p>IF the latest financial statements end more than 18 months before the as-of date, outcome = <em>insufficient data</em>; reason = FIN-STALE.</p>
+          <p class="small">Made up for this document. The credit risk and compliance teams own the real rules, thresholds and authority levels.</p>
         </article>
       </div>
 
@@ -1000,20 +1081,27 @@
       <p class="small">Made-up data. The decision service checks the inputs and the caller's access. The agent can't choose the rule version or the authority level.</p>
       <pre aria-label="Example decision request and result"><code>{
   "decision_request_id": "DR-EXAMPLE-31", "tenant_id": "TENANT-A",
-  "case_id": "C-12", "application_id": "APP-8", "offer_id": "O-17",
-  "rule_set": "product-eligibility-policy", "rule_set_version": "2026.11",
-  "ontology_version": "core-v1", "as_of": "2026-12-01",
+  "case_id": "C-21", "application_id": "APP-9", "facility_id": "F-3",
+  "rule_set": "commercial-credit-policy", "rule_set_version": "2026.11",
+  "ontology_version": "core-v1", "domain_pack": "lending-v1", "as_of": "2026-12-01",
   "inputs": [
-    {"attribute": "BalanceSnapshot.amount", "basis": "average_3_months",
-     "value": 18000, "currency": "USD", "source_ref": "core-banking/customer/P-12"},
-    {"attribute": "IdentityVerification.reviewDue", "value": "2027-10-15",
-     "source_ref": "kyc-system/record-3"}
+    {"attribute": "CreditFacility.requestedLimit", "value": 2500000,
+     "currency": "USD", "source_ref": "origination/facility/F-3"},
+    {"attribute": "CollateralValuation.marketValue", "value": 3200000,
+     "currency": "USD", "valuation_date": "2026-09-30",
+     "source_ref": "valuation-system/VAL-4"},
+    {"attribute": "FinancialDocument.periodEnd", "value": "2025-12-31",
+     "source_ref": "document-management/FS-11"}
+  ],
+  "derived": [
+    {"attribute": "loan_to_value", "value": 0.781,
+     "calculated_by": "calculation-service/ltv-v2"}
   ],
   "result": {
     "outcome": "refer",
-    "rule_hits": [{"rule_id": "ELIG-01", "reason_code": "ELIG-01"}],
+    "rule_hits": [{"rule_id": "CR-LTV-01", "reason_code": "CR-LTV-01"}],
     "missing_inputs": [],
-    "required_authority": "branch_manager"
+    "required_authority": "senior_credit_officer"
   },
   "mode": "advisory",
   "trace_id": "RUN-EXAMPLE-31"
@@ -1150,11 +1238,11 @@
         <table>
           <thead><tr><th scope="col">What we test</th><th scope="col">Cases to include</th><th scope="col">What has to be true before release</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Right concept, right date</th><td>The rate in an offer letter differs from the accepted offer version and the rate on the opened account. An old offer or policy version looks a lot like the current one.</td><td>Correct concepts, values, units, dates and versions. Offered, accepted and booked terms never get mixed up.</td></tr>
+            <tr><th scope="row">Right concept, right date</th><td>The limit in a term sheet differs from the approved limit and the limit booked on the loan account. Last year's financial statements or an old valuation look a lot like the current ones.</td><td>Correct concepts, values, units, dates and versions. Requested, approved and booked terms never get mixed up.</td></tr>
             <tr><th scope="row">Search and citations</th><td>The right policy clause and case evidence exist. In another case the evidence conflicts, has expired or is missing.</td><td>Search recall and ranking are measured separately from answer quality. Every important claim has a source, and open gaps are shown.</td></tr>
             <tr><th scope="row">Access and untrusted content</th><td>A related entity the user can't see, access that was just revoked, a cached result they shouldn't get, a handoff to another case, or instructions hidden inside a document.</td><td>Restricted content never reaches a model, reranker or agent that shouldn't see it. Text in a document can't unlock tools or bypass policy. Every denial is logged.</td></tr>
             <tr><th scope="row">Agents and tools under stress</th><td>A specialist times out, a source is stale, a tool returns a bad schema, an agent tries something it isn't allowed to do.</td><td>The status shows incomplete or blocked. Retries and fan-out have limits. Nothing pretends to have succeeded, and nothing gets written.</td></tr>
-            <tr><th scope="row">Decisions are consistent</th><td>The same inputs run twice, boundary values for each rule, an out-of-date identity check, an agent trying to change inputs or argue with a "refer".</td><td>Same inputs and versions give the same result. Reason codes are right, missing data is handled, re-runs are logged. The business owner reviews how often the rules agree with past human decisions.</td></tr>
+            <tr><th scope="row">Decisions are consistent</th><td>The same inputs run twice, boundary values for each rule, a stale valuation or identity check, an agent trying to change inputs or argue with a "refer".</td><td>Same inputs and versions give the same result. Reason codes are right, missing data is handled, re-runs are logged. The business owner reviews how often the rules agree with past human decisions.</td></tr>
             <tr><th scope="row">Tenants stay separate</th><td>A user or agent in one tenant asks about another tenant's customer. A document claims to belong to a different tenant. A cache or index is shared by mistake.</td><td>No cross-tenant results anywhere: linked views, indexes, caches, tools or logs. Denials are logged. Tested against a second, made-up tenant.</td></tr>
             <tr><th scope="row">Ingestion and extraction</th><td>Scanned and digital documents of each type. Corrupt, duplicate or malicious files. A document that's been replaced by a newer version. A source record that's been deleted.</td><td>Field-level extraction accuracy for each document type. Bad files are quarantined, nothing is duplicated, and deletions and new versions reach the indexes within the agreed time.</td></tr>
             <tr><th scope="row">Does it actually help?</th><td>A realistic workload at normal case sizes. A source update, a deletion or a new tool version changes the answer.</td><td>Task completion, analyst effort, p95 latency, token and tool cost, freshness, update lag and regression results, measured against targets the owners have agreed.</td></tr>
@@ -1167,32 +1255,34 @@
         <table>
           <thead><tr><th scope="col">What each case holds</th><th scope="col">Example</th><th scope="col">Where the truth comes from</th></tr></thead>
           <tbody>
-            <tr><th scope="row">The question and who's asking</th><td>"Can customer P-12 take up offer O-17, and is anything missing?" asked by a branch advisor in tenant A, as of a given date.</td><td>Real reviewer questions gathered during discovery and reworded so they contain no customer details.</td></tr>
-            <tr><th scope="row">Expected facts</th><td>Concept, value, unit, as-of date and source, for example <span class="code">BalanceSnapshot.amount = 18,000 USD</span> (three-month average) from core banking.</td><td>Systems of record. If the system value and a document disagree, the system value is the truth and the mismatch is part of the expected answer.</td></tr>
-            <tr><th scope="row">Expected evidence</th><td>The document IDs and sections the answer should cite, and those it must not use, such as an old proof of address that has been replaced.</td><td>Expert labelling against the document store.</td></tr>
+            <tr><th scope="row">The question and who's asking</th><td>"Is borrower B-7's request for facility F-3 ready for credit review, and is anything missing?" asked by a credit analyst in tenant A, as of a given date.</td><td>Real reviewer questions gathered during discovery and reworded so they contain no customer details.</td></tr>
+            <tr><th scope="row">Expected facts</th><td>Concept, value, unit, as-of date and source, for example <span class="code">CollateralValuation.marketValue = 3,200,000 USD</span> (valued 30 September 2026) from the valuation system.</td><td>Systems of record. If the system value and a document disagree, the system value is the truth and the mismatch is part of the expected answer.</td></tr>
+            <tr><th scope="row">Expected evidence</th><td>The document IDs and sections the answer should cite, and those it must not use, such as last year's financial statements that have been replaced.</td><td>Expert labelling against the document store.</td></tr>
             <tr><th scope="row">Expected tool path</th><td>Which tools should be called, with which key inputs, and roughly in what order.</td><td>The FDE team and the experts, based on how the workflow should run.</td></tr>
-            <tr><th scope="row">Expected decision</th><td>Rule outcome, reason codes and required authority, for example <em>refer</em>, ELIG-01, branch manager.</td><td>The rules engine run on agreed inputs, then checked by the product and compliance owners. Past human decisions are used for comparison, but we don't assume they were always right.</td></tr>
+            <tr><th scope="row">Expected decision</th><td>Rule outcome, reason codes and required authority, for example <em>refer</em>, CR-LTV-01, senior credit officer.</td><td>The rules engine run on agreed inputs, then checked by the credit risk and compliance owners. Past human decisions are used for comparison, but we don't assume they were always right.</td></tr>
             <tr><th scope="row">Expected behaviour</th><td>Answer, flag a gap, escalate to a person, or refuse because the user isn't allowed to see something.</td><td>Experts plus the access and escalation rules.</td></tr>
             <tr><th scope="row">Extraction labels</th><td>The correct field values for each test document, per document type.</td><td>Experts labelling a sample of scanned and digital documents.</td></tr>
           </tbody>
         </table>
       </div>
       <pre aria-label="Example golden dataset case"><code>{
-  "case_id": "GOLD-0042", "dataset_version": "offers-golden-v3",
+  "case_id": "GOLD-0042", "dataset_version": "lending-golden-v3",
   "tenant_id": "TENANT-A", "split": "regression",
-  "labelled_against": {"ontology": "core-v1", "rule_set": "2026.11"},
-  "query": "Can customer P-12 take up offer O-17, and is anything missing?",
-  "persona": "branch_advisor", "as_of": "2026-12-01",
+  "labelled_against": {"ontology": "core-v1", "domain_pack": "lending-v1", "rule_set": "2026.11"},
+  "query": "Is borrower B-7's request for facility F-3 ready for credit review, and is anything missing?",
+  "persona": "credit_analyst", "as_of": "2026-12-01",
   "expected_facts": [
-    {"attribute": "BalanceSnapshot.amount", "basis": "average_3_months",
-     "value": 18000, "currency": "USD", "source_ref": "core-banking/customer/P-12"}
+    {"attribute": "CollateralValuation.marketValue", "value": 3200000,
+     "currency": "USD", "source_ref": "valuation-system/VAL-4"},
+    {"attribute": "FinancialDocument.periodEnd", "value": "2025-12-31",
+     "source_ref": "document-management/FS-11"}
   ],
-  "expected_citations": ["doc/proof-of-address-8#p1"],
-  "must_not_cite": ["doc/proof-of-address-2"],
-  "expected_tools": ["get_customer_profile", "get_offer_version", "evaluate_eligibility_rules"],
-  "expected_decision": {"outcome": "refer", "reason_codes": ["ELIG-01"]},
+  "expected_citations": ["doc/financial-statements-11#p4", "doc/valuation-report-4#p2"],
+  "must_not_cite": ["doc/financial-statements-6"],
+  "expected_tools": ["get_customer_profile", "get_facility", "get_financial_documents", "evaluate_credit_rules"],
+  "expected_decision": {"outcome": "refer", "reason_codes": ["CR-LTV-01"]},
   "expected_behaviour": "answer_with_gap",
-  "ground_truth": "Identity checks are current. The average balance is below the package minimum, so a branch manager has to approve. The signed terms acknowledgement is missing.",
+  "ground_truth": "KYC on the borrower and guarantor is current and the FY2025 statements are within policy. Loan-to-value is 78%, so a senior credit officer has to approve. The guarantor's personal financial statement is missing.",
   "labelled_by": ["sme-1", "sme-2"], "agreed": true
 }</code></pre>
       <div class="grid two" style="margin-top:12px">
@@ -1269,7 +1359,7 @@
             <li>A business owner who wants it and will name a steward.</li>
             <li>A problem we can measure, such as time spent finding information or rework caused by inconsistent data.</li>
             <li>Data and documents we can get access to during Phase 1.</li>
-            <li>Concepts that put the core to work: party, customer, product, offer, agreement and account.</li>
+            <li>Concepts that put the core to work: party, customer record, product, agreement, account, facility and collateral.</li>
             <li>Regulatory risk we can manage in a first, read-only release.</li>
             <li>Something the next domains can reuse.</li>
           </ul>
@@ -1277,6 +1367,7 @@
         <article class="card">
           <h3>Candidates to score in Phase 0</h3>
           <ul>
+            <li>Commercial and retail lending: credit applications, financial documents, collateral and covenant monitoring.</li>
             <li>Customer onboarding and periodic KYC reviews.</li>
             <li>Product eligibility and offers.</li>
             <li>Customer service cases and complaints.</li>

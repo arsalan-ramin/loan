@@ -1,0 +1,21 @@
+Short Description: Establish an enterprise capability for publishing, governing and consuming the bank-wide ontology, including approved business definitions, concept relationships, source mappings and accountable ownership.
+
+Acceptance Criteria:
+
+Ontology concepts, definitions and relationships are available through the enterprise catalogue.
+Each concept includes an accountable owner, steward, status, version and effective date.
+Ontology changes follow a defined approval and publishing workflow.
+Source-system fields and technical assets can be mapped to approved ontology concepts.
+Ontology content is subject to role-based access controls.
+Published changes are versioned and do not disrupt active ontology consumers.
+Ontology updates are reflected in the catalogue and supporting APIs within five minutes.
+Deliverables:
+
+Core ontology model covering approved enterprise concepts and relationships.
+Controlled glossary with definitions, ownership, stewardship and status.
+Mapping specification between ontology concepts and source-system fields.
+Ontology publishing and change-management workflow.
+Versioned ontology catalogue and supporting API specifications.
+Role-based access configuration and governance controls.
+Change history, lineage and traceability records.
+Test cases and implementation evidence for publishing and consumption.

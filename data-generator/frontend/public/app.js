@@ -10,7 +10,7 @@ let file = null;
 function setFile(f) {
   file = f;
   drop.classList.toggle("has", !!f);
-  document.getElementById("dropTitle").textContent = f ? f.name : "Drop a CSV or JSON file here";
+  document.getElementById("dropTitle").textContent = f ? f.name : "Drop a CSV, JSON, or Excel file here";
   document.getElementById("dropHint").textContent = f ? `${(f.size / 1024).toFixed(1)} KB · click to replace` : "or click to browse · header row + optional sample rows";
 }
 
@@ -22,14 +22,26 @@ drop.addEventListener("drop", (e) => { if (e.dataTransfer.files[0]) setFile(e.da
 document.getElementById("chips").addEventListener("click", (e) => {
   const ex = e.target.dataset.ex;
   if (!ex) return;
-  instructions.value = (instructions.value.trim() + " " + ex).trim();
+  instructions.value = [instructions.value.trim(), ex].filter(Boolean).join("\n");
   instructions.focus();
 });
 
 async function payload(extra = {}) {
   if (!file) throw new Error("Choose a template file first");
   const d = Object.fromEntries(new FormData(form));
-  return { filename: file.name, content: await file.text(), instructions: d.instructions,
+  const isExcel = file.name.toLowerCase().endsWith(".xlsx");
+  let content;
+  if (isExcel) {
+    content = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result.split(",")[1]);
+      reader.onerror = () => reject(new Error("Could not read the Excel file"));
+      reader.readAsDataURL(file);
+    });
+  } else {
+    content = await file.text();
+  }
+  return { filename: file.name, content, content_encoding: isExcel ? "base64" : "text", instructions: d.instructions,
            rows: +d.rows || null, seed: d.seed === "" ? null : +d.seed, ...extra };
 }
 

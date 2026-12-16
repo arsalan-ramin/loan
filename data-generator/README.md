@@ -18,7 +18,9 @@ npm start        # http://localhost:3000 (BACKEND_URL overrides http://127.0.0.1
 ```
 
 ## Template
-- CSV: header row plus optional sample rows, or JSON: array of objects.
+- CSV/TSV: header row plus optional sample rows. JSON: an object, an array of objects, or JSON Lines.
+- Excel (`.xlsx`): the first worksheet is used, with unique column names in the first row and optional
+  sample rows below. Formula and error cells are not supported. Legacy `.xls` files must be saved as `.xlsx`.
 - Types are inferred from column names (email, phone, name, address, city, uuid...) and sample values
   (int, float, bool, date, datetime, category, ID-like patterns such as `AB-123`, sequential `*_id`).
 - Without sample values, names are the only hint; otherwise plain words are generated. More sample rows = better fidelity.
@@ -36,6 +38,8 @@ The UI lists which instructions were applied and which were not understood.
 ## API
 `POST /api/generate` (preview) and `POST /api/export` with JSON
 `{"filename":"t.csv","content":"<template text>","instructions":"...","rows":50,"seed":42,"format":"csv|json"}`.
+For `.xlsx`, set `content` to the base64-encoded workbook bytes and `content_encoding` to `base64`.
+Exports remain CSV or JSON.
 Python: `from generator import parse_template, generate`.
 Same template, instructions and seed give identical output.
 

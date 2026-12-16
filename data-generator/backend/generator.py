@@ -1,6 +1,6 @@
 """Template-driven synthetic data generator.
 
-A template (CSV with header + optional sample rows, or a JSON array of objects) defines the columns.
+A CSV, JSON, or Excel template defines the columns.
 Column types are inferred from names and sample values; plain-language instructions refine them.
 All output is fabricated.
 """
@@ -12,8 +12,11 @@ import re
 import string
 import uuid
 from datetime import date, datetime, timedelta
+from zipfile import BadZipFile
 
 from faker import Faker
+from openpyxl import load_workbook
+from openpyxl.utils.exceptions import InvalidFileException
 
 NAME_HINTS = [
     (r"e-?mail", "email"), (r"phone|mobile|fax", "phone"), (r"first.?name|given.?name", "first_name"),
@@ -31,7 +34,13 @@ def norm(s):
 
 
 def parse_template(filename, content):
-    """Return (columns, rows) where rows are dicts of raw template values."""
+    """Infer columns from a text template or the bytes of an XLSX workbook."""
+    if filename.lower().endswith(".xlsx"):
+        if not isinstance(content, bytes):
+            raise ValueError("Excel templates must be supplied as workbook bytes")
+        return _parse_excel(content)
+    if not isinstance(content, str):
+        raise ValueError("Text templates must be supplied as text")
     content = content.lstrip("\ufeff")
     if filename.lower().endswith((".json", ".jsonl", ".ndjson")) or content.lstrip()[:1] in "[{":
         data = _load_json(content)
@@ -45,6 +54,39 @@ def parse_template(filename, content):
             raise ValueError("CSV template needs a header row")
         rows = list(reader)
     return [infer_column(n, [r.get(n) for r in rows]) for n in names]
+
+
+def _parse_excel(content):
+    try:
+        workbook = load_workbook(io.BytesIO(content), read_only=True, data_only=False)
+    except (BadZipFile, InvalidFileException, OSError, ValueError, KeyError) as exc:
+        raise ValueError("Invalid or unsupported Excel workbook") from exc
+    try:
+        sheet = workbook.worksheets[0]
+        rows = sheet.iter_rows()
+        header = next(rows, ())
+        names = [str(cell.value).strip() if cell.value is not None else "" for cell in header]
+        while names and not names[-1]:
+            names.pop()
+        if not names or any(not name for name in names) or len(names) != len(set(names)):
+            raise ValueError("Excel first row must contain unique, non-empty column names")
+        values = [[] for _ in names]
+        for row in rows:
+            cells = row[:len(names)]
+            if all(cell.value is None for cell in cells):
+                continue
+            for index, cell in enumerate(cells):
+                if cell.data_type in ("f", "e"):
+                    raise ValueError("Excel templates cannot contain formula or error cells")
+                value = cell.value
+                if isinstance(value, datetime):
+                    value = value.date().isoformat() if value.time() == datetime.min.time() else value.isoformat()
+                elif isinstance(value, date):
+                    value = value.isoformat()
+                values[index].append(value)
+        return [infer_column(name, values[index]) for index, name in enumerate(names)]
+    finally:
+        workbook.close()
 
 
 def _load_json(content):
@@ -116,7 +158,7 @@ def apply_instructions(columns, text):
     """Parse plain-language instructions. Returns (options, applied, ignored)."""
     opts, applied, ignored = {"rows": None, "seed": None}, [], []
     by_name = sorted(columns, key=lambda c: -len(norm(c["name"])))
-    for seg in filter(None, (s.strip() for s in re.split(r"[\n;]|\.\s", text or ""))):
+    for seg in filter(None, (s.strip().removesuffix(".") for s in re.split(r"[\n;]|\.\s", text or ""))):
         low, done = seg.lower(), False
         if m := re.search(r"seed\s*[=:]?\s*(\d+)", low):
             opts["seed"], done = int(m[1]), True

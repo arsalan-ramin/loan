@@ -20,23 +20,30 @@
     <section>
       <h2><span class="step">1</span> Template</h2>
       <label id="drop" class="drop" for="file">
-        <input type="file" id="file" accept=".csv,.tsv,.json,.jsonl,.ndjson" hidden>
+        <input type="file" id="file" accept=".csv,.tsv,.json,.jsonl,.ndjson,.xlsx" hidden>
         <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0 4 4m-4-4-4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
-        <strong id="dropTitle">Drop a CSV or JSON file here</strong>
+        <strong id="dropTitle">Drop a CSV, JSON, or Excel file here</strong>
         <span id="dropHint">or click to browse · header row + optional sample rows</span>
       </label>
     </section>
 
     <section>
       <h2><span class="step">2</span> Instructions</h2>
-      <textarea name="instructions" id="instructions" rows="5" placeholder="Generate 200 rows. amount between 100 and 5000. status one of active, closed, pending. email unique."></textarea>
-      <div class="chips" id="chips">
-        <button type="button" data-ex="Generate 200 rows.">200 rows</button>
-        <button type="button" data-ex="amount between 100 and 5000.">numeric range</button>
-        <button type="button" data-ex="status one of active, closed, pending.">one of…</button>
-        <button type="button" data-ex="created between 2024-01-01 and 2024-12-31.">date range</button>
-        <button type="button" data-ex="email unique.">unique</button>
-        <button type="button" data-ex="5% blank phone.">5% blank</button>
+      <p class="instruction-hint" id="instruction-hint">Use the supported rules below, one per line or separated by semicolons. Replace example field names with names from your template.</p>
+      <textarea name="instructions" id="instructions" rows="5" aria-label="Generation instructions" aria-describedby="instruction-hint" placeholder="Generate 200 rows&#10;amount between 100 and 5000&#10;status one of active, closed, pending"></textarea>
+      <div class="instruction-guide">
+        <h3>Example instructions</h3>
+        <p>Click an example to add it, then edit its field name or values to fit your template.</p>
+        <div class="chips" id="chips">
+          <button type="button" data-ex="Generate 200 rows">Generate 200 rows</button>
+          <button type="button" data-ex="amount between 100 and 5000">amount between 100 and 5000</button>
+          <button type="button" data-ex="status one of active, closed, pending">status one of active, closed, pending</button>
+          <button type="button" data-ex="created between 2024-01-01 and 2024-12-31">created between 2024-01-01 and 2024-12-31</button>
+          <button type="button" data-ex="email unique">email unique</button>
+          <button type="button" data-ex="5% blank phone">5% blank phone</button>
+          <button type="button" data-ex="seed 7">seed 7</button>
+        </div>
+        <p>The generator is rule-based; unsupported instructions are shown as not understood after preview.</p>
       </div>
     </section>
 

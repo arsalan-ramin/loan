@@ -22,6 +22,11 @@ h2 { font-size: 1rem; margin: 0 0 12px; display: flex; align-items: center; gap:
 textarea, input[type=number] { width: 100%; font: inherit; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: #f8fdfa; transition: .15s; }
 textarea { resize: vertical; }
 textarea:focus, input:focus { outline: none; border-color: var(--a); box-shadow: 0 0 0 3px rgba(16,185,129,.2); background: #fff; }
+.instruction-hint { color: var(--muted); font-size: .85rem; line-height: 1.5; margin: 0 0 10px; }
+.instruction-guide { margin-top: 12px; padding: 16px; border: 1px solid #d5ecdf; border-radius: 12px; background: #f5fbf7; }
+.instruction-guide h3 { margin: 0; font-size: .9rem; }
+.instruction-guide p { color: var(--muted); font-size: .8rem; line-height: 1.5; margin: 6px 0 0; }
+.instruction-guide .chips + p { margin-top: 12px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .chips button { font: inherit; font-size: .8rem; padding: 5px 12px; border-radius: 99px; border: 1px solid var(--line); background: #fff; color: var(--muted); cursor: pointer; transition: .15s; }
 .chips button:hover { border-color: var(--a); color: var(--a); }

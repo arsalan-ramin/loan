@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synthetic Data Generator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <span class="badge">v0 · fabricated data only</span>
+    <h1>Synthetic Data <span class="grad">Generator</span></h1>
+    <p>Upload a template, describe what you need, and get realistic sample data in seconds.</p>
+  </div>
+</header>
+
+<main>
+  <form id="f" class="card">
+    <section>
+      <h2><span class="step">1</span> Template</h2>
+      <label id="drop" class="drop" for="file">
+        <input type="file" id="file" accept=".csv,.tsv,.json,.jsonl,.ndjson" hidden>
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0 4 4m-4-4-4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+        <strong id="dropTitle">Drop a CSV or JSON file here</strong>
+        <span id="dropHint">or click to browse · header row + optional sample rows</span>
+      </label>
+    </section>
+
+    <section>
+      <h2><span class="step">2</span> Instructions</h2>
+      <textarea name="instructions" id="instructions" rows="5" placeholder="Generate 200 rows. amount between 100 and 5000. status one of active, closed, pending. email unique."></textarea>
+      <div class="chips" id="chips">
+        <button type="button" data-ex="Generate 200 rows.">200 rows</button>
+        <button type="button" data-ex="amount between 100 and 5000.">numeric range</button>
+        <button type="button" data-ex="status one of active, closed, pending.">one of…</button>
+        <button type="button" data-ex="created between 2024-01-01 and 2024-12-31.">date range</button>
+        <button type="button" data-ex="email unique.">unique</button>
+        <button type="button" data-ex="5% blank phone.">5% blank</button>
+      </div>
+    </section>
+
+    <section class="opts">
+      <label>Rows <input name="rows" type="number" value="50" min="1" max="100000"></label>
+      <label>Seed <input name="seed" type="number" value="42"></label>
+    </section>
+
+    <div class="actions">
+      <button type="submit" class="primary" id="go">Generate preview</button>
+      <button type="button" class="ghost" data-fmt="json">Download JSON</button>
+      <button type="button" class="ghost" data-fmt="csv">Download CSV</button>
+    </div>
+  </form>
+
+  <section id="out" class="out"></section>
+</main>
+<footer>Instructions are rule-based. Output is entirely fabricated and not for production use.</footer>
+<script src="app.js"></script>
+</body>
+</html>
